@@ -152,14 +152,15 @@ The headline figures, the map, the council table and details, and the tax swap a
 
 ## Swapping other taxes for a land value tax
 
-The 'Swap other taxes for a land value tax' section works at Scotland level. It is separate from the share of land rent and the taxes replaced chosen for the map: you choose which taxes to cut, and it works out the share of land rent needed. It does use the map's valuation, allowance and exemption settings. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
+The 'Swap other taxes for a land value tax' section works at Scotland level. You choose which taxes to cut, and it works out the land value tax needed to keep revenue unchanged, as pounds and as a share of Scotland's annual land rent (Steps 1 to 5, after any allowance or exemption). Above 100%, land rent on those assumptions cannot replace the cuts, and the shortfall is shown. It uses the map's valuation, allowance and exemption settings, but not its share of land rent or taxes replaced. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
 
-- **What Holyrood could do now** offers sliders for the five taxes the Scottish Parliament controls: Scottish income tax on earnings and pensions (£20.3bn of liabilities), council tax (£3.3bn), non-domestic rates (£3.2bn), Land and Buildings Transaction Tax (£1.0bn) and Scottish Landfill Tax (£0.06bn). Together these are about 28% of revenue raised in Scotland.
-- **Independent Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn), as if Scotland set all of its own taxes. Today these are set at Westminster, so this view is a what-if. It is the full Georgist idea: replace taxes on work, trade and buildings with a tax on land. It uses today's taxes from GERS, which describes Scotland's finances as part of the UK. It is not a forecast of an independent Scotland's budget, which would depend on choices such as defence, pensions and how much UK debt Scotland took on (see [Public spending context](#public-spending-context)).
+- **What Holyrood could do now** offers sliders for the five taxes the Scottish Parliament controls: Scottish income tax on earnings and pensions (£20.3bn of liabilities), council tax (£3.3bn), non-domestic rates (£3.2bn), Land and Buildings Transaction Tax (£1.0bn) and Scottish Landfill Tax (£0.06bn). Together these are about 28% of revenue raised in Scotland. Knock-on changes to UK taxes are shown but don't count against Holyrood's revenue.
+- **Independent Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn), as if Scotland set all of its own taxes. Today these are set at Westminster, so this view is a what-if: the full Georgist idea of replacing taxes on work, trade and buildings with a tax on land. It uses today's taxes, so it is not a forecast of an independent Scotland's budget, which would depend on choices such as defence, pensions and how much UK debt Scotland took on (see [Public spending context](#public-spending-context)).
 - North Sea revenue, non-tax revenue and the VAT refunds accounting item are kept as they are.
-- The result leads with the land value tax needed in pounds, then gives it as a share of land rent. In the Holyrood view, knock-on changes to UK taxes are shown but don't count against Holyrood's revenue.
 
 Revenue adds up as follows: £27.8bn of devolved taxes, £51.0bn of UK taxes and the £2.7bn VAT refunds item make the £81.6bn of taxes. North Sea revenue adds £3.2bn and non-tax revenue £13.6bn, for £98.3bn in all. Non-tax revenue is mostly the gross operating surplus of public bodies and public corporations such as Scottish Water (£9.8bn), plus interest and dividends (£3.5bn).
+
+GERS measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The differences are small and do not affect the conclusions.
 
 ### Rent Scotland already collects
 
@@ -168,10 +169,6 @@ Some public revenue already works like a charge on land or natural resources. No
 - **North Sea oil and gas revenue**, £3.2bn in 2025-26 on a geographical share (GERS). These are taxes on extracting a natural resource, so economists treat them as resource rent. A geographical share means roughly the revenue from oil and gas fields in Scottish waters. It varies widely from year to year with oil and gas prices, so it is an uncertain base for any budget.
 - **Crown Estate Scotland** manages the seabed out to 12 nautical miles, most of the foreshore and four rural estates, and leases them out. Its net revenue profit was about £131m in 2024-25 (*Crown Estate Scotland Annual Report and Accounts to 31 March 2025*), and it is paid to the Scottish Government.
 - **ScotWind**, Crown Estate Scotland's 2022 auction of seabed areas for offshore wind, raised £755m in one-off option fees. The Scottish Government is spending them over several years (Scottish Government, FOI release 202600514906, and *Scottish Budget 2025-26*, Annex A).
-
-For any set of cuts, the site shows the share of Scotland's annual land rent (Steps 1 to 5, after any allowance or exemption) a land value tax would need to collect to keep total revenue unchanged. Above 100%, land rent on those assumptions cannot replace the cuts, and the shortfall is shown.
-
-GERS measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The differences are small and do not affect the conclusions.
 
 ### The deficit in the Independent Scotland view
 
@@ -200,7 +197,9 @@ The site therefore lets you choose what share of each £1 of tax cut becomes ext
 
 The 'Where the money goes' panel shows total managed expenditure for Scotland in 2025-26 from GERS (£123.6bn), by function and split between devolved spending (Scottish Government, councils and devolved public bodies, £75.1bn) and reserved spending by UK Government bodies (£48.5bn). With revenue of £98.3bn, including a geographical share of North Sea revenue, GERS estimates a net fiscal balance of −£25.3bn, or −10.9% of Scottish GDP, against −4.2% for the UK as a whole.
 
-It is there for context only.
+It is there for context only: a land value tax changes how money is raised, not how much is spent, so the site has no spending sliders.
+
+GERS is an official statistic, but it is contested. It describes Scotland's public finances as part of the UK: some reserved spending (such as defence and debt interest) and some revenue (such as corporation tax and North Sea revenue) are allocated to Scotland by population or modelled estimates rather than measured, and the figures say nothing directly about how finances would look under different constitutional arrangements. The site takes no position on that debate.
 
 Some category names are simplified from GERS: "Pensions, benefits and social care" is GERS "Social protection", "Police, courts, prisons and fire services" is "Public order and safety", "Interest on debt" is "Public sector debt interest", and "Accounting adjustments (mostly wear and tear on public assets)" is "Accounting adjustments", which is mainly depreciation of public sector assets.
 
@@ -210,9 +209,7 @@ The gap between spending and revenue (−£25.3bn in 2025-26) is a notional defi
 
 The Scottish Government's own borrowing powers are tightly limited by the Fiscal Framework. Capital borrowing is capped at £491.2m in 2026-27, within a total limit of £3.27bn; since the 2023 Fiscal Framework review both limits rise each year with inflation. Resource borrowing (for day-to-day spending) is capped at £600m a year in 2023-24 prices (£628.9m in 2025-26), and can be used only for cash management or to cover shortfalls when tax and social security forecasts turn out wrong (Scottish Government, *Fiscal framework outturn report: 2026*; *Scottish Budget 2025 to 2026: Scottish Government borrowing*). Holyrood therefore could not borrow to cover a shortfall from a tax swap, which makes the reliability of land value tax revenue as important as its size.
 
-Georgists also point to land value capture: public investment such as new roads, railways and housing schemes raises the value of nearby land, and a land value tax recovers part of that rise. It is a way of paying for infrastructure that would otherwise be paid for by borrowing. A land value tax changes how money is raised, not how much is spent, so the site has no spending sliders.
-
-GERS is an official statistic, but it is contested. It describes Scotland's public finances as part of the UK: some reserved spending (such as defence and debt interest) and some revenue (such as corporation tax and North Sea revenue) are allocated to Scotland by population or modelled estimates rather than measured, and the figures say nothing directly about how finances would look under different constitutional arrangements. The site takes no position on that debate.
+Georgists also point to land value capture: public investment such as new roads, railways and housing schemes raises the value of nearby land, and a land value tax recovers part of that rise. It is a way of paying for infrastructure that would otherwise be paid for by borrowing.
 
 ## Beyond the revenue
 
@@ -245,7 +242,7 @@ The site's revenue figures do not depend on who ends up paying. They estimate th
 
 **A national land value tax would need Westminster's agreement.** A land value tax paid to the Scottish Government, rather than to councils, would be a new national tax. Section 80B of the Scotland Act lets new taxes be devolved to Holyrood, but only by an Order in Council approved by both Houses of the UK Parliament and by the Scottish Parliament. The two Parliaments used this route in 2024 to devolve a building safety levy.
 
-**What this means for the site.** The map, and cutting council tax and business rates in the tax swap's "What Holyrood could do now" view, describe something Holyrood could do today. Using a land value tax to cut Scottish income tax could be done in one of two ways. The UK Parliament could agree to a national land value tax. Or councils could raise more from a local land value tax, so that the Scottish Government could cut its grants to them and use the savings to lower income tax. The "Independent Scotland" view assumes Scotland sets all its own taxes, so these limits would not apply there.
+**What this means for the site.** The map, and cutting council tax and business rates in the tax swap's "What Holyrood could do now" view, describe something Holyrood could do today. Cutting Scottish income tax would need either a national land value tax agreed by the UK Parliament, or councils raising more from a local one so the Scottish Government could cut its grants to them and lower income tax instead. The "Independent Scotland" view assumes Scotland sets all its own taxes, so these limits don't apply there.
 
 ### Local or national: the trade-offs
 
@@ -265,7 +262,7 @@ The site's revenue figures do not depend on who ends up paying. They estimate th
 
 **A middle route** is a national valuation and rate, with the money passed to councils. That is broadly how Scottish business rates work now: the Scottish Government sets the rate, councils collect it, and the total is pooled and shared out.
 
-**Where to see this on the site.** The map uses one rate for the whole of Scotland and shows each council keeping what its own land raises. On the "Net change per person" view, councils in red have a shortfall: their land would raise less than the council tax and business rates collected there today. Councils in blue have a surplus. With one national pot, surpluses would cover shortfalls, as Scottish Government grants to councils do today. If each council kept what it raised, councils with a shortfall would need a higher rate or money from elsewhere. The figures are about where the tax base is, not about who pays: a land value tax falls on landowners, while council tax falls on occupiers, so tenants can gain even where their council's figure is positive (see Who pays). The tax swap works at Scotland level, so it shows a national land value tax, or the middle route.
+**Where to see this on the site.** The map's net change view uses one rate across Scotland and compares what each council's land would raise with the council tax and business rates collected there today (see the note under the map). The figures are about where the tax base is, not about who pays: a land value tax falls on landowners, while council tax falls on occupiers, so tenants can gain even where their council's figure is positive (see Who pays). The tax swap works at Scotland level, so it shows a national land value tax, or the middle route.
 
 ## What the estimates do not do
 
@@ -280,7 +277,7 @@ The Scottish Land Commission's 2018 research report, *Land Value Tax Policy Opti
 
 ## What would make this more accurate
 
-The estimates are only as good as the data behind them. Here is what would improve them, in three groups. Everything listed is data the model does not use yet.
+Everything listed below is data the model does not use yet, in three groups.
 
 Already included since version 0.2: real floor areas from Domestic Energy Performance Certificates, the mix of flats and houses from the Scottish House Condition Survey, and the Scottish Vacant and Derelict Land Survey 2025 (see Steps 1 and 5).
 

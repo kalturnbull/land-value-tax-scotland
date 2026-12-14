@@ -53,7 +53,7 @@ select{max-width:100%;font:inherit;padding:4px 8px;border-radius:6px;border:1px 
 .legend .sw{display:inline-block;height:12px;width:42px}
 .legend{flex-direction:column;align-items:flex-start}
 .legend .ticks{display:flex;padding-left:22px;font-variant-numeric:tabular-nums}
-.legend .ticks span{width:44px;text-align:center;margin-right:0}
+.legend .ticks span{width:44px;display:flex;justify-content:center;white-space:nowrap;margin-right:0}
 .legend .lab{display:flex;justify-content:space-between;width:308px}
 .legend .sws{display:flex;gap:2px}
 .note{font-size:.8rem;color:var(--ink3);margin:.5em 0 0}
@@ -183,6 +183,7 @@ tr.total td{font-weight:700}
 .contents summary{cursor:pointer;font-weight:600;padding:4px 0}
 .contents ol{margin:.5em 0 0;padding-left:1.4em}
 .contents li{margin:.3em 0}
+.history summary{cursor:pointer;font-weight:600;padding:4px 0;color:var(--accent,inherit)}
 .doc .tablescroll table{margin:0}
 .doc .tablescroll{margin:1em 0}
 @media (max-width:680px){.doc{padding:8px 18px 24px}}
