@@ -1,0 +1,58 @@
+{
+  "agri_census_2025": {
+    "bytes": 150086,
+    "file": "agri_census_2025.xlsx",
+    "retrieved": "2026-12-14T00:50:58+00:00",
+    "sha256": "5acb138ac7f77dfad2eb20f5206787b134c7d739feb309ad4741a5ba10026d49",
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2025/10/results-from-the-scottish-agricultural-census-june-2025/documents/june-agricultural-census-2025---data-tables/june-agricultural-census-2025---data-tables/govscot%3Adocument/June%2BAgricultural%2BCensus%2B2025%2B-%2BData%2Btables%2BUpdated%2BFebruary%2B2026.xlsx"
+  },
+  "council_boundaries": {
+    "bytes": 388162,
+    "file": "council_boundaries.geojson",
+    "retrieved": "2026-12-14T00:51:04+00:00",
+    "sha256": "329ced650dee762a2da8bb3d0cd08a8b77f456f1c531e97e258b2d9d1fdb76c6",
+    "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2024_Boundaries_UK_BUC/FeatureServer/0/query?where=LAD24CD%20LIKE%20%27S%25%27&outFields=LAD24CD,LAD24NM&outSR=4326&f=geojson"
+  },
+  "ctax_by_band_2025_26": {
+    "bytes": 18890,
+    "file": "ctax_by_band_2025_26.xlsx",
+    "retrieved": "2026-12-14T00:50:57+00:00",
+    "sha256": "6b21e7e41c63cd4dc77b32114635864a0471973aa968c30f271055efc912bc70",
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2019/04/council-tax-datasets/documents/average-council-tax-per-dwelling/council-tax-by-band-2025-26/council-tax-by-band-2025-26/govscot%3Adocument/CTAS%2B2025%2B-%2BCouncil%2BTax%2BAssumptions%2B-%2BCouncil%2BTax%2Bby%2BBand%2B-%2B2025-26.xlsx"
+  },
+  "ctax_chargeable_dwellings_2025": {
+    "bytes": 18765,
+    "file": "ctax_chargeable_dwellings_2025.xlsx",
+    "retrieved": "2026-12-14T00:50:57+00:00",
+    "sha256": "8e431837aa37ee298c9a2b9b010b8ecbc7e3a817573a3a84f6251e6db00a591f",
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2019/04/council-tax-datasets/documents/number-of-chargeable-dwellings/chargeable-dwellings---september-2025-data/chargeable-dwellings---september-2025-data/govscot%3Adocument/CTAXBASE%2B2025%2B-%2BTables%2B-%2BChargeable%2BDwellings.xlsx"
+  },
+  "ctax_collection_2025_26": {
+    "bytes": 154209,
+    "file": "ctax_collection_2025_26.xlsx",
+    "retrieved": "2026-12-14T00:50:57+00:00",
+    "sha256": "3407ea125aad0781f951086b1f4daabe3019cd2b4d45ee4cdcf2b838073814cc",
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/06/council-tax-collection-statistics-2025-26/documents/council-tax-collection-statistics-2025-26-publication-tables/council-tax-collection-statistics-2025-26-publication-tables/govscot%3Adocument/council-tax-collection-statistics-2025-26-publication-tables.xlsx"
+  },
+  "ndr_income": {
+    "bytes": 336012,
+    "file": "ndr_income.xlsx",
+    "retrieved": "2026-12-14T00:50:57+00:00",
+    "sha256": "a458e6649bc2de523fec809e9116d28cfce71110e5210291b783c0f3f2fe0b21",
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2020/10/non-domestic-rates-income-statistics/documents/non-domestic-rates-income-excel-table/non-domestic-rates-income-excel-table/govscot%3Adocument/NDRI%2Bdata%2Brelease%2B-%2BAugust%2B2026%2Bupdate%2B-%2Btables.xlsx"
+  },
+  "ndr_revaluation_2026": {
+    "bytes": 294419,
+    "file": "ndr_revaluation_2026.xlsx",
+    "retrieved": "2026-12-14T00:50:57+00:00",
+    "sha256": "71a27f5a4fbd6a3d274fc50381e737368ab22ec13caff72036bee7d4af60d0b4",
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/04/non-domestic-rates-revaluation-2026-statistics/documents/non-domestic-rates-revaluation-2026-statistics-publication-tables/non-domestic-rates-revaluation-2026-statistics-publication-tables/govscot%3Adocument/Non-domestic%2Brates%2Brevaluation%2B2026%2Bstatistics%2B-%2Bpublication%2Btables.xlsx"
+  },
+  "nrs_household_estimates_2025": {
+    "bytes": 233665,
+    "file": "nrs_household_estimates_2025.xlsx",
+    "retrieved": "2026-12-14T00:50:56+00:00",
+    "sha256": "53711a0501b392530025f7af58dc92e24245e74ad7ca5d59c38d5acfc40b233d",
+    "url": "https://nrscotland.gov.uk/media/yzmpdfgd/household-est-25-data.xlsx"
+  }
+}
