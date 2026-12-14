@@ -426,4 +426,6 @@
   );
 
   read();
+  // sections filled in by script (such as the sources footer) didn't exist when the browser first jumped to a #link
+  if (/^#[\w-]+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView();
 })();

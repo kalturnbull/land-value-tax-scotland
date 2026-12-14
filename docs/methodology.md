@@ -2,7 +2,7 @@
 
 *Version 0.2 (prototype), December 2026. Council-area level only.*
 
-This page explains, in plain English, how the map's numbers are produced, where every input comes from, and how far they can be trusted. The code that does the calculation is in [`pipeline/build.py`](https://github.com/kalturnbull/land-value-tax-scotland/blob/main/pipeline/build.py) and every assumption is in [`pipeline/assumptions.json`](https://github.com/kalturnbull/land-value-tax-scotland/blob/main/pipeline/assumptions.json), so anyone can check or change them.
+This page explains, in plain English, how the map's numbers are produced, where every input comes from, and how far they can be trusted.
 
 ## In one paragraph
 
