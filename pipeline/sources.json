@@ -1,0 +1,77 @@
+{
+  "_comment": "Official open-data files the pipeline downloads into data/raw/. Run `python pipeline/fetch.py` to refresh. All are Crown copyright under the Open Government Licence v3.0 unless stated.",
+  "sources": [
+    {
+      "id": "nrs_household_estimates_2025",
+      "file": "nrs_household_estimates_2025.xlsx",
+      "title": "Households and dwellings in Scotland, 2025 (data tables)",
+      "publisher": "National Records of Scotland",
+      "page": "https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/",
+      "url": "https://nrscotland.gov.uk/media/yzmpdfgd/household-est-25-data.xlsx",
+      "licence": "OGL-3.0"
+    },
+    {
+      "id": "ctax_by_band_2025_26",
+      "file": "ctax_by_band_2025_26.xlsx",
+      "title": "Council Tax by band 2025-26",
+      "publisher": "Scottish Government",
+      "page": "https://www.gov.scot/publications/council-tax-datasets/",
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2019/04/council-tax-datasets/documents/average-council-tax-per-dwelling/council-tax-by-band-2025-26/council-tax-by-band-2025-26/govscot%3Adocument/CTAS%2B2025%2B-%2BCouncil%2BTax%2BAssumptions%2B-%2BCouncil%2BTax%2Bby%2BBand%2B-%2B2025-26.xlsx",
+      "licence": "OGL-3.0"
+    },
+    {
+      "id": "ctax_chargeable_dwellings_2025",
+      "file": "ctax_chargeable_dwellings_2025.xlsx",
+      "title": "Chargeable dwellings by council tax band, September 2025",
+      "publisher": "Scottish Government",
+      "page": "https://www.gov.scot/publications/council-tax-datasets/",
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2019/04/council-tax-datasets/documents/number-of-chargeable-dwellings/chargeable-dwellings---september-2025-data/chargeable-dwellings---september-2025-data/govscot%3Adocument/CTAXBASE%2B2025%2B-%2BTables%2B-%2BChargeable%2BDwellings.xlsx",
+      "licence": "OGL-3.0"
+    },
+    {
+      "id": "ctax_collection_2025_26",
+      "file": "ctax_collection_2025_26.xlsx",
+      "title": "Council Tax Collection Statistics 2025-26, publication tables",
+      "publisher": "Scottish Government",
+      "page": "https://www.gov.scot/publications/council-tax-collection-statistics-2025-26/",
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/06/council-tax-collection-statistics-2025-26/documents/council-tax-collection-statistics-2025-26-publication-tables/council-tax-collection-statistics-2025-26-publication-tables/govscot%3Adocument/council-tax-collection-statistics-2025-26-publication-tables.xlsx",
+      "licence": "OGL-3.0"
+    },
+    {
+      "id": "ndr_revaluation_2026",
+      "file": "ndr_revaluation_2026.xlsx",
+      "title": "Non-domestic rates revaluation 2026 statistics, publication tables",
+      "publisher": "Scottish Government",
+      "page": "https://www.gov.scot/publications/non-domestic-rates-revaluation-2026-statistics/",
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/04/non-domestic-rates-revaluation-2026-statistics/documents/non-domestic-rates-revaluation-2026-statistics-publication-tables/non-domestic-rates-revaluation-2026-statistics-publication-tables/govscot%3Adocument/Non-domestic%2Brates%2Brevaluation%2B2026%2Bstatistics%2B-%2Bpublication%2Btables.xlsx",
+      "licence": "OGL-3.0"
+    },
+    {
+      "id": "ndr_income",
+      "file": "ndr_income.xlsx",
+      "title": "Non-domestic rates income statistics (August 2026 update)",
+      "publisher": "Scottish Government",
+      "page": "https://www.gov.scot/publications/non-domestic-rates-income-statistics/",
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2020/10/non-domestic-rates-income-statistics/documents/non-domestic-rates-income-excel-table/non-domestic-rates-income-excel-table/govscot%3Adocument/NDRI%2Bdata%2Brelease%2B-%2BAugust%2B2026%2Bupdate%2B-%2Btables.xlsx",
+      "licence": "OGL-3.0"
+    },
+    {
+      "id": "agri_census_2025",
+      "file": "agri_census_2025.xlsx",
+      "title": "June Agricultural Census 2025, data tables",
+      "publisher": "Scottish Government",
+      "page": "https://www.gov.scot/publications/results-from-the-scottish-agricultural-census-june-2025/",
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2025/10/results-from-the-scottish-agricultural-census-june-2025/documents/june-agricultural-census-2025---data-tables/june-agricultural-census-2025---data-tables/govscot%3Adocument/June%2BAgricultural%2BCensus%2B2025%2B-%2BData%2Btables%2BUpdated%2BFebruary%2B2026.xlsx",
+      "licence": "OGL-3.0"
+    },
+    {
+      "id": "council_boundaries",
+      "file": "council_boundaries.geojson",
+      "title": "Local Authority Districts (December 2024) Boundaries UK BUC, Scottish council areas only",
+      "publisher": "Office for National Statistics (contains OS data)",
+      "page": "https://geoportal.statistics.gov.uk/",
+      "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2024_Boundaries_UK_BUC/FeatureServer/0/query?where=LAD24CD%20LIKE%20%27S%25%27&outFields=LAD24CD,LAD24NM&outSR=4326&f=geojson",
+      "licence": "OGL-3.0; Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+name: Fetch source data
+
+# Downloads the official open-data files listed in pipeline/sources.json
+# and commits them to data/raw/ on the branch that triggered the run.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - pipeline/sources.json
+      - pipeline/fetch.py
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download sources
+        run: python pipeline/fetch.py
+        continue-on-error: true
+      - name: Commit downloaded files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add data/raw
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update raw source data [automated]"
+          git push
