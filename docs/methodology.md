@@ -133,7 +133,15 @@ The site therefore lets you choose what share of each £1 of tax cut becomes ext
 
 The 'Where the money goes' panel shows total managed expenditure for Scotland in 2025-26 from GERS (£123.6bn), by function and split between devolved spending (Scottish Government, councils and devolved public bodies, £75.1bn) and reserved spending by UK Government bodies (£48.5bn). With revenue of £98.3bn, including a geographical share of North Sea revenue, GERS estimates a net fiscal balance of −£25.3bn, or −10.9% of Scottish GDP, against −4.2% for the UK as a whole.
 
-It is there for context only. A land value tax changes how money is raised, not how much is spent, so the site has no spending sliders.
+It is there for context only.
+
+### Borrowing
+
+The gap between spending and revenue (−£25.3bn in 2025-26) is a notional deficit. Scotland's share of public spending is funded through the UK, so in practice the gap is met by UK government borrowing.
+
+The Scottish Government's own borrowing powers are tightly limited by the Fiscal Framework. Capital borrowing is capped at £491.2m in 2026-27, within a total limit of £3.27bn; since the 2023 Fiscal Framework review both limits rise each year with inflation. Resource borrowing (for day-to-day spending) is capped at £600m a year in 2023-24 prices (£628.9m in 2025-26), and can be used only for cash management or to cover shortfalls when tax and social security forecasts turn out wrong (Scottish Government, *Fiscal framework outturn report: 2026*; *Scottish Budget 2025 to 2026: Scottish Government borrowing*). Holyrood therefore could not borrow to cover a shortfall from a tax swap, which makes the reliability of land value tax revenue as important as its size.
+
+Georgists also point to land value capture: public investment such as new roads, railways and housing schemes raises the value of nearby land, and a land value tax recovers part of that rise. It is a way of paying for infrastructure that would otherwise be paid for by borrowing. A land value tax changes how money is raised, not how much is spent, so the site has no spending sliders.
 
 GERS is an official statistic, but it is contested. It describes Scotland's public finances as part of the UK: some reserved spending (such as defence and debt interest) and some revenue (such as corporation tax and North Sea revenue) are allocated to Scotland by population or modelled estimates rather than measured, and the figures say nothing directly about how finances would look under different constitutional arrangements. The site takes no position on that debate.
 
@@ -212,6 +220,7 @@ All Crown copyright, used under the [Open Government Licence v3.0](https://www.n
 - Office for National Statistics, *Local Authority Districts (December 2024) Boundaries UK BUC*. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
 - Scottish Government, *Government Expenditure and Revenue Scotland 2025-26*.
 - Crown Estate Scotland, *Annual Report and Accounts to 31 March 2025* (cited).
+- Scottish Government, *Fiscal framework outturn report: 2026*, and *Scottish Budget 2025 to 2026: Scottish Government borrowing*.
 - Scottish Government, *Information relating to ScotWind option fees: FOI release* (202600514906), and *Scottish Budget 2025-26*, Annex A.
 - Strutt & Parker, *Scottish Farmland Market Review*, February 2026 (published prices, cited).
 - Scottish Land Commission, *Rural Land Market Data Report 2025* (cited).
