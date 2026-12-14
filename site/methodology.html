@@ -6,15 +6,29 @@
 <title>How it's calculated · Land Value Tax in Scotland</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="site-header"><div class="wrap"><p class="eyebrow"><a href="index.html">← Back to the map</a></p></div></header>
+<body id="top">
+<nav class="topnav" aria-label="Site">
+  <div class="wrap topnav-in">
+    <a class="brand" href="index.html#top">Land value tax in Scotland</a>
+    <button type="button" class="menubtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="index.html#explore">Map</a></li>
+      <li><a href="index.html#swap">Tax swap</a></li>
+      <li><a href="index.html#spending">Spending</a></li>
+      <li><a href="index.html#table">Councils</a></li>
+      <li><a href="index.html#caveats">Limitations</a></li>
+      <li><a href="methodology.html" aria-current="page">Method</a></li>
+      <li><a href="index.html#sources">Sources</a></li>
+    </ul>
+  </div>
+</nav>
 <main class="wrap"><article class="doc">
 <h1 id="how-land-value-and-land-value-tax-revenue-are-estimated">How land value and land value tax revenue are estimated</h1>
 <details class="contents"><summary>Contents</summary><ol><li><a href="#in-one-paragraph">In one paragraph</a></li><li><a href="#headline-results-central-estimate-with-range">Headline results (central estimate, with range)</a></li><li><a href="#why-annual-rental-value-not-capital-value">Why annual rental value, not capital value</a></li><li><a href="#step-1-homes-residual-valuation">Step 1: Homes (residual valuation)</a></li><li><a href="#step-2-non-domestic-property">Step 2: Non-domestic property</a></li><li><a href="#step-3-farmland">Step 3: Farmland</a></li><li><a href="#step-4-other-rural-land">Step 4: Other rural land</a></li><li><a href="#step-5-vacant-and-derelict-land-in-towns">Step 5: Vacant and derelict land in towns</a></li><li><a href="#step-6-existing-taxes-it-could-replace">Step 6: Existing taxes it could replace</a></li><li><a href="#swapping-other-taxes-for-a-land-value-tax">Swapping other taxes for a land value tax</a></li><li><a href="#optional-land-rent-uplift">Optional land rent uplift</a></li><li><a href="#public-spending-context">Public spending context</a></li><li><a href="#policy-settings-on-the-map">Policy settings on the map</a></li><li><a href="#what-the-estimates-do-not-do">What the estimates do not do</a></li><li><a href="#how-this-compares-with-earlier-work">How this compares with earlier work</a></li><li><a href="#what-would-make-this-more-accurate">What would make this more accurate</a></li><li><a href="#sources">Sources</a></li></ol></details>
 <p><em>Version 0.2 (prototype), December 2026. Council-area level only.</em></p>
 <p>This page explains, in plain English, how the map's numbers are produced, where every input comes from, and how far they can be trusted.</p>
 <h2 id="in-one-paragraph">In one paragraph</h2>
-<p>A land value tax, as proposed by Henry George, charges the annual rental value of land: what a site would rent for if it were bare, with no buildings or other improvements on it. Scotland has no official register of land values, so this site estimates them. For homes, the model takes average house prices and subtract the depreciated cost of rebuilding the house (the 'residual' method), using real floor areas from 1.3 million energy performance certificates. For shops, offices, factories and other non-domestic property, it takes a share of the official rateable value, which is already an annual rent. For farmland, it uses agents' published prices per acre by region, for other rural land a cautious bare-land value, and for vacant and derelict sites in towns a discounted housing land value. The model turns everything into an annual land rent, adds it up for each of the 32 council areas, and lets you choose what share a tax would collect and which existing taxes it would replace. Because each step needs judgement, the site shows a cautious, central and generous estimate.</p>
+<p>A land value tax, as proposed by Henry George, charges the annual rental value of land: what a site would rent for if it were bare, with no buildings or other improvements on it. Scotland has no official register of land values, so this site estimates them. For homes, the model takes average house prices and subtracts the depreciated cost of rebuilding the house (the 'residual' method), using real floor areas from 1.3 million energy performance certificates. For shops, offices, factories and other non-domestic property, it takes a share of the official rateable value, which is already an annual rent. For farmland, it uses agents' published prices per acre by region, for other rural land a cautious bare-land value, and for vacant and derelict sites in towns a discounted housing land value. The model turns everything into an annual land rent, adds it up for each of the 32 council areas, and lets you choose what share a tax would collect and which existing taxes it would replace. Because each step needs judgement, the site shows a cautious, central and generous estimate.</p>
 <h2 id="headline-results-central-estimate-with-range">Headline results (central estimate, with range)</h2>
 <div class="tablescroll"><table>
 <thead>
@@ -291,5 +305,6 @@
 <li>Council land areas from ONS Standard Area Measurements as listed on Wikipedia, to be replaced with the ONS file directly.</li>
 </ul>
 </article></main>
+<script src="nav.js"></script>
 </body>
 </html>

@@ -271,7 +271,7 @@
   function revealDetail() {
     if (!state.selected || !narrow.matches) return;
     const r = $("detail").getBoundingClientRect();
-    if (r.top > innerHeight * 0.55 || r.bottom < 0) scrollTo({ top: r.top + scrollY - 12, behavior: "smooth" });
+    if (r.top > innerHeight * 0.55 || r.bottom < 0) $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // ---------- controls

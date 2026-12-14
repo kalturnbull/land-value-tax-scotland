@@ -8,7 +8,22 @@
 <meta name="description" content="An open, interactive estimate of how much a Georgist land value tax could raise in each of Scotland's 32 council areas, built from official open data.">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+<nav class="topnav" aria-label="Site">
+  <div class="wrap topnav-in">
+    <a class="brand" href="#top">Land value tax in Scotland</a>
+    <button type="button" class="menubtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#explore">Map</a></li>
+      <li><a href="#swap">Tax swap</a></li>
+      <li><a href="#spending">Spending</a></li>
+      <li><a href="#table">Councils</a></li>
+      <li><a href="#caveats">Limitations</a></li>
+      <li><a href="methodology.html">Method</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </div>
+</nav>
 <header class="site-header">
   <div class="wrap">
     <p class="eyebrow">Prototype · estimates, not tax bills</p>
@@ -18,14 +33,13 @@
     <p class="lede">Economist Henry George argued that LVT could raise enough public revenue to replace all other forms of tax. Whether this 'single tax' approach is possible in modern times is up for debate.</p>
     <p class="lede">Using open data, this site estimates what LVT could raise in Scotland, and how far it could go towards replacing other taxes.</p>
     <p class="byline">By <a href="https://linktr.ee/kalturnbull">Kal Turnbull</a></p>
-    <nav class="links" aria-label="On this site"><a href="#swap">Swap other taxes</a> · <a href="#spending">Spending</a> · <a href="#table">All council areas</a> · <a href="#caveats">Caveats</a> · <a href="methodology.html">How it's calculated</a> · <a href="#sources">Sources</a></nav>
   </div>
 </header>
 
 <main class="wrap">
   <section class="stats" aria-label="Scotland totals" id="stats"></section>
 
-  <section class="layout">
+  <section class="layout" id="explore">
     <form class="controls" id="controls" aria-label="Policy settings" onsubmit="return false">
       <h2>Policy settings</h2>
 
@@ -197,6 +211,7 @@
 <footer class="site-footer">
   <div class="wrap" id="sources"></div>
 </footer>
+<script src="nav.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

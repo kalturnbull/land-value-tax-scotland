@@ -20,11 +20,26 @@ page = f"""<!DOCTYPE html>
 <title>How it's calculated · Land Value Tax in Scotland</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="site-header"><div class="wrap"><p class="eyebrow"><a href="index.html">← Back to the map</a></p></div></header>
+<body id="top">
+<nav class="topnav" aria-label="Site">
+  <div class="wrap topnav-in">
+    <a class="brand" href="index.html#top">Land value tax in Scotland</a>
+    <button type="button" class="menubtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="index.html#explore">Map</a></li>
+      <li><a href="index.html#swap">Tax swap</a></li>
+      <li><a href="index.html#spending">Spending</a></li>
+      <li><a href="index.html#table">Councils</a></li>
+      <li><a href="index.html#caveats">Limitations</a></li>
+      <li><a href="methodology.html" aria-current="page">Method</a></li>
+      <li><a href="index.html#sources">Sources</a></li>
+    </ul>
+  </div>
+</nav>
 <main class="wrap"><article class="doc">
 {body}
 </article></main>
+<script src="nav.js"></script>
 </body>
 </html>
 """
