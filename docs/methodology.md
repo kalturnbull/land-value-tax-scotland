@@ -13,10 +13,11 @@ A land value tax, as proposed by Henry George, charges the annual rental value o
 | | Cautious | Central | Generous |
 |---|---|---|---|
 | Capital value of land, all of Scotland | £165bn | £286bn | £410bn |
-| Annual rental value of land | £6.0bn | £11.3bn | £17.7bn |
-| Share of land rent needed to replace council tax and business rates (£6.5bn) | 108% | 57% | 37% |
+| Annual rental value of land today | £6.0bn | £11.3bn | £17.7bn |
+| Annual rental value once council tax and business rates are scrapped | £8.5bn | £15.7bn | £23.8bn |
+| Share of land rent needed to replace council tax and business rates (£6.5bn), after knock-on effects | 82% | 42% | 27% |
 
-Council tax billed in 2025-26 was £3.39bn and the non-domestic rates contributable amount for 2025-26 was £3.08bn. On the central estimate, a tax collecting a little over half of Scotland's land rent would raise the same as both taxes together. On the cautious estimate even all of it would fall slightly short.
+Council tax billed in 2025-26 was £3.39bn and the non-domestic rates contributable amount for 2025-26 was £3.08bn. On the central estimate, a tax collecting just over two-fifths of Scotland's land rent would raise the same as both taxes together, after the knock-on effects described below. On the cautious estimate it would take over four-fifths. Without the knock-on effects the shares would be 108%, 57% and 37%.
 
 ### What changed in version 0.2
 
@@ -97,6 +98,27 @@ This adds about £0.1bn a year to Scotland's land rent on the central estimate. 
 - **Council tax, 2025-26.** For each council: chargeable dwellings in each band (September 2025) × that council's charge for each band. This gives a gross figure before discounts and Council Tax Reduction. The model then scales every council by the same factor (0.82) so that the Scotland total matches the £3.39bn net amount actually billed (*Council Tax Collection Statistics 2025-26*). Councils with more single-person discounts or reductions will be slightly overstated, and others understated.
 - **Non-domestic rates, 2025-26.** The contributable amount for each council, which is the gross bill less reliefs (*Non-domestic rates income statistics*, Table 2). Non-domestic rates are pooled and redistributed nationally, so a council-level comparison shows where the tax base sits, not what each council keeps.
 
+## Knock-on effects
+
+A land value tax changes the rest of the tax system in two ways, and the site includes both by default. Each has cautious, central and generous values in `pipeline/assumptions.json`.
+
+**1. Land rent rises when council tax and business rates go.** Today's house prices and rateable values are measured with council tax and business rates in place, and both taxes are largely priced in: buyers pay less for a home with a higher council tax bill, and business tenants pay less rent where rates are higher. Scrap them and the same land is worth more. The site adds back 30% / 60% / 90% of council tax and 50% / 75% / 100% of business rates as extra land rent (cautious / central / generous), in proportion to how much of each tax is replaced.
+
+- Studies abroad often find property taxes priced in almost pound for pound (Oates, 1969; Palmon and Smith, 1998; Høj, Jørgensen and Schou, 2018). UK evidence points the same way but suggests buyers may under-weight council tax (Drayton, Levell and Sturrock, 2024). These are summarised in section 8 of the Scottish Government's *Revaluation and reform of council tax in Scotland: design considerations and potential impacts*.
+- For business rates, much of the burden passes to property owners through lower rents in the long run (Bond, Denny, Hall and McCluskey, 1996; Mirrlees Review, *Tax by Design*, 2011, chapter 16). A study for the British Property Federation (Regeneris, 2016) put it at about 75% within two to three years.
+
+On the central estimate this adds £4.3bn a year of land rent when both taxes are replaced (£2.6bn cautious, £6.1bn generous).
+
+**2. Other taxes on land shrink.** Some land rent is already taxed today, and those taxes fall as a land value tax takes more of the rent:
+
+- **Income tax on private landlords.** Landlords deduct the land value tax from their rental profits. 13% of households rent privately (*Scottish Household Survey 2023*); owner-occupied and social homes pay no tax on their land rent today. The lost tax is 35% / 30% / 25% of the land value tax on privately rented homes, less the tax on the higher rents landlords receive once council tax goes. As a check, HMRC's *Property rental income statistics* put Scotland at 5% of £59bn of unincorporated property income (about £3bn).
+- **Corporation tax and business income tax.** Businesses deduct the land value tax from profits, less the business rates it replaces, which were already deductible. 80% / 70% / 60% of non-domestic, farm and other land is assumed to belong to taxpaying businesses rather than public bodies and charities, taxed at 25% / 22% / 19%.
+- **LBTT, capital gains tax and inheritance tax.** These are charged on prices, and the land part of prices falls as the land value tax is priced in: land prices change by (1 − share collected) × (1 + the rise in land rent from part 1). The land part is the model's land share of house prices for LBTT and, with 40% / 33% / 25% of estates held as property, for inheritance tax; 35% / 25% / 15% of capital gains tax is assumed to come from land. GERS 2025-26 amounts are used and shared between councils by land value.
+
+On the central estimate, at the 42% needed to replace council tax and business rates, other taxes on land raise about £0.1bn less. At 100% they raise about £1.4bn less. The effect is smaller than it might seem because part 1 pushes land prices up, and because businesses no longer deduct business rates.
+
+The headline figures, the map, the council table and details, and the tax swap all include both effects. In the tax swap, part 1 scales with how much of council tax and business rates is cut, and part 2 leaves out any tax that is already cut. The optional land rent uplift below then applies only to the other taxes cut, so nothing is counted twice.
+
 ## Swapping other taxes for a land value tax
 
 The 'Swap other taxes' section works at Scotland level. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
@@ -127,7 +149,7 @@ Georgists argue that taxes on wages, trade and buildings are ultimately borne pa
 
 Mainstream evidence supports a partial version of this for property taxes. Business rates in the UK are largely passed back to property owners through lower rents over time (Bond, Denny, Hall and McCluskey, *Who pays business rates?*, Fiscal Studies, 1996; Mirrlees Review, *Tax by Design*, 2011, chapter 16). For taxes on wages and spending the effect is much less certain and is disputed.
 
-The site therefore lets you choose what share of each £1 of tax cut becomes extra land rent (0 to 100%, 50% when switched on). The extra rent is added to the land rent available to tax. Treat results with this switched on as an illustration of the Georgist argument, not a forecast.
+The site therefore lets you choose what share of each £1 of tax cut becomes extra land rent (0 to 100%, 50% when switched on). The extra rent is added to the land rent available to tax. Council tax and business rates are left out of this switch, because the knock-on effects above already cover them. Treat results with this switched on as an illustration of the Georgist argument, not a forecast.
 
 ## Public spending context
 
@@ -158,7 +180,7 @@ GERS is an official statistic, but it is contested. It describes Scotland's publ
 ## What the estimates do not do
 
 - **No individual properties.** Every figure is a council-area total or average. Nothing here is, or should be read as, a tax bill for any home, business or farm.
-- **Static.** Apart from the optional land rent uplift, the estimates do not model how prices, rents, building or behaviour would respond to a reform, how a transition would work, or deferral schemes for people who are asset-rich and income-poor.
+- **Mostly static.** Apart from the knock-on effects and the optional land rent uplift, the estimates do not model how prices, rents, building or behaviour would respond to a reform, how a transition would work, or deferral schemes for people who are asset-rich and income-poor.
 - **Averages hide variation.** A council's average house price hides big differences between neighbourhoods. The next version will work at data-zone level (neighbourhoods of a few hundred homes) to show this.
 - **Assumptions drive the answer.** The ranges are wide because the land share of non-domestic rents and the building value of homes (rebuild costs and depreciation) are genuinely uncertain. They are not statistical confidence intervals.
 

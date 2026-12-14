@@ -186,5 +186,59 @@
     }
   },
   "settled_land_ha_per_dwelling": 0.06,
-  "_settled_land_note": "Land assumed to be taken up by towns (homes, streets, shops, workplaces) per dwelling. It is valued through the residential and non-domestic estimates, so it is removed before sharing out agricultural and other rural land."
+  "_settled_land_note": "Land assumed to be taken up by towns (homes, streets, shops, workplaces) per dwelling. It is valued through the residential and non-domestic estimates, so it is removed before sharing out agricultural and other rural land.",
+  "knock_on": {
+    "_comment": "Knock-on effects of a land value tax on the rest of the tax system. Part 1: today's land values and rateable values are measured net of council tax and business rates, which are largely capitalised; scrapping those taxes raises land rent. Part 2: other taxes that fall on land rent or land prices shrink as the land value tax collects more of the rent. 'low' is the cautious case (less revenue): smaller gains in part 1, bigger losses in part 2.",
+    "capitalisation": {
+      "council_tax": {
+        "low": 0.3,
+        "central": 0.6,
+        "high": 0.9,
+        "source": "Share of each £1 of council tax that is priced into lower house prices and rents, and so returns as land rent when council tax is scrapped. Studies abroad often find property taxes capitalised almost pound for pound (Oates 1969; Palmon and Smith 1998; Høj, Jørgensen and Schou 2018). UK evidence points the same way but suggests buyers may under-weight council tax (Drayton, Levell and Sturrock 2024). Summarised in Scottish Government, Revaluation and reform of council tax in Scotland: design considerations and potential impacts, section 8."
+      },
+      "non_domestic_rates": {
+        "low": 0.5,
+        "central": 0.75,
+        "high": 1.0,
+        "source": "Share of each £1 of business rates borne by property owners through lower rents in the long run. Bond, Denny, Hall and McCluskey (1996, Fiscal Studies) find much of the burden shifts to owners; Regeneris for the British Property Federation (2016) estimates about 75% within two to three years."
+      }
+    },
+    "private_rented_share": {
+      "value": 0.13,
+      "source": "Share of Scottish households renting privately: 330,000 of 2.54 million (Scottish Household Survey 2023, Households in Scotland by housing tenure). Owner-occupied and social rented homes pay no income tax on their land rent today. Cross-check: HMRC Property rental income statistics 2026 put Scotland at 5% of £59bn of unincorporated property income (about £3bn), consistent with about £1.1bn of private rented land rent on the central estimate."
+    },
+    "landlord_tax_rate": {
+      "low": 0.35,
+      "central": 0.3,
+      "high": 0.25,
+      "source": "Average tax rate on private landlords' rental profit: Scottish income tax at 20% to 42% (most landlords have other income) or corporation tax at 19% to 25% for companies. The land value tax is a deductible expense, so this share of it comes back out of income tax."
+    },
+    "business_taxable_share": {
+      "low": 0.8,
+      "central": 0.7,
+      "high": 0.6,
+      "source": "Share of non-domestic, farm and other land held by taxpaying businesses rather than public bodies and charities, which pay no corporation tax."
+    },
+    "business_tax_rate": {
+      "low": 0.25,
+      "central": 0.22,
+      "high": 0.19,
+      "source": "Corporation tax main rate 25%, small profits rate 19%; unincorporated businesses pay income tax. Businesses deduct the land value tax from profits, less any business rates it replaces (which were already deductible)."
+    },
+    "price_taxes": {
+      "_comment": "Taxes charged on land prices fall in proportion to the land part of prices, which falls as the land value tax is priced in: land price after = (1 - share collected) x (1 + rise in land rent from part 2) x land price now. GERS 2025-26 amounts are used; the land part of LBTT and inheritance tax uses the model's own land share of house prices for each scenario.",
+      "cgt_land_share": {
+        "low": 0.35,
+        "central": 0.25,
+        "high": 0.15,
+        "source": "Share of capital gains tax that comes from gains on land (mostly the land part of second homes, let property and business property). A judgement: HMRC does not publish gains on land separately from other assets."
+      },
+      "iht_property_share": {
+        "low": 0.4,
+        "central": 0.33,
+        "high": 0.25,
+        "source": "Share of taxable estates held as property (approximate: HMRC Inheritance Tax statistics put UK residential property at roughly a third of the value of taxpaying estates). Multiplied by the land share of house prices."
+      }
+    }
+  }
 }
