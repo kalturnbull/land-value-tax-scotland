@@ -2,7 +2,7 @@
 
 An open, interactive estimate of how much a Georgist land value tax could raise in each of Scotland's 32 council areas, built entirely from official open data.
 
-**Status: prototype.** Council-area level only. Estimates, not tax bills. See [the methodology](docs/methodology.md) before quoting any number.
+**Status: beta.** Council-area level only. Estimates, not tax bills. See [the methodology](docs/methodology.md) before quoting any number.
 
 ## What it shows
 

@@ -1,6 +1,6 @@
 # How land value and land value tax revenue are estimated
 
-*Version 0.2 (prototype), December 2026. Council-area level only.*
+*Version 0.2 (beta), December 2026. Council-area level only.*
 
 This page explains, in plain English, how the map's numbers are produced, where every input comes from, and how far they can be trusted.
 

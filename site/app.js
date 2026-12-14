@@ -422,7 +422,7 @@
     el("h2", {}, "Sources and licences"),
     el("p", {}, `Built ${new Date(model.generated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} from official open data. Contains public sector information licensed under the Open Government Licence v3.0. Boundaries: Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024. Farmland prices: Strutt & Parker Scottish Farmland Market Review (February 2026) and Scottish Land Commission Rural Land Market Data Report 2025.`),
     el("ul", {}, ...model.sources.map((s) => el("li", {}, el("a", { href: s.page }, s.title), ` (${s.publisher})`)), el("li", {}, el("a", { href: model.gers.source }, `Government Expenditure and Revenue Scotland ${model.gers.year}`), " (Scottish Government)")),
-    el("p", {}, "This is an independent prototype for public information. It is not affiliated with the Scottish Government or any public body."),
+    el("p", {}, "This is an independent site for public information, currently in beta. It is not affiliated with the Scottish Government or any public body."),
   );
 
   read();
