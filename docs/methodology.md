@@ -86,6 +86,14 @@ Mainstream evidence supports a partial version of this for property taxes. Busin
 
 The site therefore lets you choose what share of each £1 of tax cut becomes extra land rent (0 to 100%, 50% when switched on). The extra rent is added to the land rent available to tax. Treat results with this switched on as an illustration of the Georgist argument, not a forecast.
 
+## Public spending context
+
+The "Where the money goes" panel shows total managed expenditure for Scotland in 2025-26 from GERS (£123.6bn), by function and split between devolved spending (Scottish Government, councils and devolved public bodies, £75.1bn) and reserved spending by UK Government bodies (£48.5bn). With revenue of £98.3bn, including a geographical share of North Sea revenue, GERS estimates a net fiscal balance of −£25.3bn, or −10.9% of Scottish GDP, against −4.2% for the UK as a whole.
+
+It is there for context only. A land value tax changes how money is raised, not how much is spent, so the site has no spending sliders.
+
+GERS is an official statistic, but it is contested. It describes Scotland's public finances as part of the UK: some reserved spending (such as defence and debt interest) and some revenue (such as corporation tax and North Sea revenue) are allocated to Scotland by population or modelled estimates rather than measured, and the figures say nothing directly about how finances would look under different constitutional arrangements. The site takes no position on that debate.
+
 ## Policy settings on the map
 
 - **Share of land rent collected:** 0 to 100%. 100% is full Georgist rent capture.

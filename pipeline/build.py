@@ -196,6 +196,9 @@ def main():
     with open(MANUAL / "gers_2025_26.csv") as f:
         gers = [{"id": r["id"], "label": r["label"], "amount": float(r["amount_m"]) * 1e6, "group": r["group"], "kind": r["kind"]}
                 for r in csv.DictReader(line for line in f if not line.startswith("#"))]
+    with open(MANUAL / "gers_spending_2025_26.csv") as f:
+        spending = [{"function": r["function"], "devolved": float(r["devolved_m"]) * 1e6, "reserved": float(r["reserved_m"]) * 1e6}
+                    for r in csv.DictReader(line for line in f if not line.startswith("#"))]
     manifest = json.loads((RAW / "manifest.json").read_text())
     model = {
         "generated": datetime.date.today().isoformat(),
@@ -206,7 +209,9 @@ def main():
         "assumptions": A,
         "councils": out,
         "inset": inset_box,
-        "gers": {"year": "2025-26", "source": "https://www.gov.scot/publications/government-expenditure-revenue-scotland-2025-26/", "lines": gers},
+        "gers": {"year": "2025-26", "source": "https://www.gov.scot/publications/government-expenditure-revenue-scotland-2025-26/", "lines": gers, "spending": spending,
+                 # GERS 2025-26 Table 5.1
+                 "net_fiscal_balance_pct_gdp": -10.9, "uk_net_fiscal_balance_pct_gdp": -4.2},
     }
     (ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)
     (ROOT / "site" / "data" / "model.json").write_text(json.dumps(model, separators=(",", ":")))

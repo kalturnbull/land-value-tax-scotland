@@ -1,0 +1,22 @@
+# Government Expenditure and Revenue Scotland (GERS) 2025-26, Scottish Government, August 2026. Total managed expenditure for Scotland by function, £ million. Open Government Licence v3.0.
+# Source: https://www.gov.scot/publications/government-expenditure-revenue-scotland-2025-26/pages/6/
+# devolved = Scottish Government, devolved local government and public corporations; reserved = UK government bodies
+function,devolved_m,reserved_m
+Social protection,12823,23679
+Health,20936,185
+Education and training,11955,21
+Public sector debt interest,2387,8868
+Accounting adjustments,10351,2824
+Transport,3233,1238
+Public order and safety,4423,579
+Defence,5,5229
+Public and common services,1951,1125
+Enterprise and economic development,1132,1569
+Housing and community amenities,2592,24
+Environment protection,1355,511
+"Recreation, culture and religion",1160,566
+International services,0,827
+"Agriculture, forestry and fisheries",802,56
+Science and technology,3,919
+Employment policies,0,277
+EU transactions,0,-38

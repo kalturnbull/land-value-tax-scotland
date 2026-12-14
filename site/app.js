@@ -358,6 +358,34 @@
   $("cutNone").addEventListener("click", () => setAll(0));
   renderTaxList();
 
+
+  // ---------- spending context (GERS)
+  {
+    const S = model.gers.spending;
+    const spend = S.reduce((s, x) => s + x.devolved + x.reserved, 0);
+    const revenue = G.reduce((s, l) => s + l.amount, 0);
+    const stat = (k, v, s) => el("div", { class: "stat" }, el("div", { class: "k" }, k), el("div", { class: "v" }, v), el("div", { class: "s" }, s));
+    $("spendstats").replaceChildren(
+      stat("Public spending for Scotland", money(spend), `${money(spend / C.reduce((s, c) => s + c.population, 0))} per person`),
+      stat("Revenue raised in Scotland", money(revenue), "Including a geographical share of North Sea revenue"),
+      stat("Gap between spending and revenue", money(revenue - spend), `${model.gers.net_fiscal_balance_pct_gdp}% of GDP (UK as a whole: ${model.gers.uk_net_fiscal_balance_pct_gdp}%)`),
+    );
+    const main = ["Social protection", "Health", "Education and training", "Public sector debt interest", "Accounting adjustments", "Defence", "Public order and safety", "Transport"];
+    const rows = S.filter((x) => main.includes(x.function)).sort((p, q) => q.devolved + q.reserved - p.devolved - p.reserved);
+    const rest = S.filter((x) => !main.includes(x.function));
+    rows.push({ function: "Everything else", devolved: rest.reduce((s, x) => s + x.devolved, 0), reserved: rest.reduce((s, x) => s + x.reserved, 0) });
+    const max = Math.max(...rows.map((x) => x.devolved + x.reserved));
+    const DEV = "#2370cd", RES = "#ec8a3a";
+    $("spendbars").replaceChildren(
+      ...rows.map((x) => el("div", { class: "srow" },
+        el("span", {}, x.function),
+        el("div", { class: "bar", role: "img", "aria-label": `${x.function}: devolved ${money(x.devolved)}, reserved ${money(x.reserved)}` },
+          ...[[x.devolved, DEV, "Devolved"], [x.reserved, RES, "Reserved"]].filter(([v]) => v > 0).map(([v, col, lab]) => { const s = el("span", { style: `width:${(100 * v) / max}%;background:${col}` }); s.title = `${lab} ${money(v)}`; return s; })),
+        el("span", { class: "sv" }, money(x.devolved + x.reserved)))),
+      el("div", { class: "keyrow" }, el("span", {}, el("i", { style: `background:${DEV}` }), "Devolved (Scottish Government and councils)"), el("span", {}, el("i", { style: `background:${RES}` }), "Reserved (UK Government)")),
+    );
+  }
+
   // ---------- sources footer
   const f = $("sources");
   f.replaceChildren(
