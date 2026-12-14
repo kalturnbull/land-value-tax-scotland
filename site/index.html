@@ -35,6 +35,7 @@
         <div class="panel">
           <p class="ptitle">Location</p>
           <svg viewBox="0 0 170 92" aria-hidden="true" focusable="false">
+            <defs><marker id="tipA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker></defs>
             <rect class="ground" x="0" y="76" width="170" height="10" rx="2"/>
             <rect class="landpart" x="58" y="74" width="54" height="14" rx="2"/>
             <g class="near">
@@ -43,8 +44,7 @@
               <rect x="128" y="48" width="38" height="28"/><path d="M125 50l22-14 22 14z"/><rect x="146" y="22" width="1.4" height="14"/><path d="M147.4 22h8l-2.5 3.5 2.5 3.5h-8z"/>
               <rect class="win" x="133" y="56" width="7" height="7"/><rect class="win" x="154" y="56" width="7" height="7"/><rect class="win" x="143" y="63" width="8" height="13"/>
             </g>
-            <path class="flow" d="M40 48 Q 52 34 64 48"/><path class="flow" d="M132 40 Q 118 28 106 46"/>
-            <path class="tip" d="M60 44l6 5-7 1.5z"/><path class="tip" d="M110 42l-6 5 7 1.5z"/>
+            <path class="flow" d="M30 50 Q 48 40 58 68" marker-end="url(#tipA)"/><path class="flow" d="M134 42 Q 120 46 112 68" marker-end="url(#tipA)"/>
             <g class="home"><rect x="70" y="50" width="30" height="24"/><path d="M66 52l19-16 19 16z"/><rect class="door" x="81" y="62" width="8" height="12"/></g>
           </svg>
           <p class="pnote">Home near a station and school</p>
@@ -54,8 +54,8 @@
           <svg viewBox="0 0 170 92" aria-hidden="true" focusable="false">
             <rect class="ground" x="0" y="76" width="170" height="10" rx="2"/>
             <path class="landpart" d="M50 88 Q 64 74 84 56 Q 102 42 120 56 Q 140 74 156 88 Z"/>
-            <path class="flow" d="M4 30 Q 24 22 44 30 T 84 30"/><path class="flow" d="M14 46 Q 30 40 46 46 T 78 46"/>
-            <path class="tip" d="M84 26l6 4-6 4z"/><path class="tip" d="M78 42l6 4-6 4z"/>
+            <defs><marker id="tipB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker></defs>
+            <path class="flow" d="M2 40 Q 22 34 40 42 T 70 66" marker-end="url(#tipB)"/><path class="flow" d="M2 58 Q 18 54 34 60 T 58 78" marker-end="url(#tipB)"/>
             <g class="home">
               <path d="M101 48l1.6-38h1.8l1.6 38z"/>
               <circle class="hub" cx="103.5" cy="10" r="2.2"/>
@@ -70,14 +70,14 @@
       <div class="splitrows">
         <div class="srow2">
           <i class="chip landchip"></i>
-          <p><strong>The land</strong> is valuable because of where it is or what nature put there: a nearby station, school and jobs, or strong wind, fertile soil and water. No owner created these. <span class="dest">A land value tax collects that value for the public.</span></p>
+          <p><strong>The land: its unimproved value.</strong> This comes from where the land is or what nature put there: a nearby station, school and jobs, or strong wind, fertile soil and water. No owner created these. <span class="dest">A land value tax collects that value for the public.</span></p>
         </div>
         <div class="srow2">
           <i class="chip homechip"></i>
-          <p><strong>What's built on it</strong>, like the home or the turbine, is valuable because someone paid to build it. <span class="dest">A land value tax leaves it alone, so its value stays with the owner.</span></p>
+          <p><strong>Improvements: what's built on it,</strong> like the home or the turbine. Someone paid to build these. <span class="dest">A land value tax leaves them alone, so their value stays with the owner.</span></p>
         </div>
       </div>
-      <figcaption id="splitfig-cap" class="vh">Two examples: a home on land near a station and a school, and a wind turbine on a windy hill. In both, the land's value comes from location or nature and goes to the public under a land value tax, while what's built on it stays with the owner.</figcaption>
+      <figcaption id="splitfig-cap" class="vh">Two examples: a home on land near a station and a school, and a wind turbine on a windy hill. In both, the land's unimproved value comes from location or nature and goes to the public under a land value tax, while improvements stay with the owner.</figcaption>
     </figure>
     <p class="lede">LVT is a rare kind of tax because it actually incentivises productivity. If landowners can no longer build wealth just by holding land, they are more inclined to use or improve it, for example by farming it or building houses, or to sell it to someone who will.</p>
     <figure class="lvtfig" aria-labelledby="lvtfig-cap">
