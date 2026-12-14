@@ -214,6 +214,17 @@ Georgists also point to land value capture: public investment such as new roads,
 
 GERS is an official statistic, but it is contested. It describes Scotland's public finances as part of the UK: some reserved spending (such as defence and debt interest) and some revenue (such as corporation tax and North Sea revenue) are allocated to Scotland by population or modelled estimates rather than measured, and the figures say nothing directly about how finances would look under different constitutional arrangements. The site takes no position on that debate.
 
+## Beyond the revenue
+
+The main page lists benefits of a land value tax beyond replacing other taxes. How strong the evidence is varies:
+
+- **It doesn't discourage building or improvement.** Well evidenced. Taxes on buildings, such as council tax and business rates, rise when a property is built or improved. A tax on land value does not, because the amount of land is fixed. The Mirrlees Review (*Tax by Design*, 2011, chapter 16) recommends replacing business rates with a land value tax for this reason. The OECD ranks recurring taxes on property as the least harmful to growth of the main taxes (*Tax Policy Reform and Economic Growth*, 2010), and a tax on land alone does better still.
+- **Empty and derelict land comes into use.** The direction is widely accepted, but the size of the effect is uncertain. Holding land idle costs the same as using it, so owners have a reason to develop, let or sell. Scotland has 8,591 hectares of derelict and urban vacant land (*Scottish Vacant and Derelict Land Survey 2025*). Evidence from US cities that taxed land more heavily than buildings, such as Pittsburgh, suggests more building followed (Oates and Schwab, 1997, *National Tax Journal*), but other changes happened at the same time, so the effect is disputed.
+- **Land gets cheaper to buy.** Well established: see Who pays, below. How much prices fall depends on the share of land rent collected. Buyers pay less up front and pay the tax instead. Today's owners take a one-off loss.
+- **It's fairer than council tax.** Well evidenced. Council tax bands are still based on 1991 values. In Scotland a Band H home pays 882/240, or about 3.7 times, the charge for a Band A home, although Band H started at £212,000 and Band A ended at £27,000 in 1991. A land value tax would use current values. How fair a switch is for people who own valuable land but have low incomes depends on deferral and relief schemes, which this site does not model.
+- **It's hard to avoid.** Widely accepted. Land can't be moved or hidden, and ownership in Scotland is registered. It does need an up-to-date land valuation, which doesn't exist yet (see What would make this more accurate).
+- **The overall boost to the economy is contested.** Supporters argue that replacing taxes on work and trade with a land value tax would bring large gains. Mainstream estimates are more modest and depend on which taxes are replaced.
+
 ## Who pays: can the tax be passed on?
 
 A common worry is that landlords would simply add a land value tax to rents. Economists broadly agree that, for a tax on land alone, they mostly can't. The amount of land is fixed, so a tax doesn't reduce how much is available, and landlords already charge what the market will bear. The tax is instead 'capitalised': buyers pay less for land that carries a tax, so the cost falls on whoever owns the land when the tax is introduced. Adam Smith made this point about taxes on ground rents (*The Wealth of Nations*, 1776, Book V, Chapter 2), and the Mirrlees Review reached the same view (*Tax by Design*, 2011, chapter 16).
@@ -361,6 +372,8 @@ All Crown copyright, used under the [Open Government Licence v3.0](https://www.n
 - Bond, S., Denny, K., Hall, J. and McCluskey, W. (1996), 'Who pays business rates?', *Fiscal Studies* 17(1) (cited).
 - Lockwood, B. and Tam, E. (2026), *Impacts of taxation on small businesses: business rates in the UK*, Parliamentary Office of Science and Technology research briefing RR102 (cited).
 - Mirrlees, J. and others (2011), *Tax by Design*, chapter 16 (cited).
+- OECD (2010), *Tax Policy Reform and Economic Growth*, OECD Tax Policy Studies No. 20 (cited).
+- Oates, W. and Schwab, R. (1997), 'The impact of urban land taxation: the Pittsburgh experience', *National Tax Journal* 50(1) (cited).
 - Drayton, E., Levell, P. and Sturrock, D. (2024), *The determinants of local housing supply in England*, IFS working paper (cited).
 - Scottish Government, *Scottish Vacant and Derelict Land Survey 2025*.
 - Office for National Statistics, *Local Authority Districts (December 2024) Boundaries UK BUC*. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.

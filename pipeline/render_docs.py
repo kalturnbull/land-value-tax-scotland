@@ -28,6 +28,7 @@ page = f"""<!DOCTYPE html>
     <ul class="navlinks" id="navlinks">
       <li><a href="index.html#explore">Map</a></li>
       <li><a href="index.html#table">Councils</a></li>
+      <li><a href="index.html#benefits">Benefits</a></li>
       <li><a href="index.html#swap">Tax swap</a></li>
       <li><a href="index.html#spending">Spending</a></li>
       <li><a href="index.html#passon">Who pays</a></li>
