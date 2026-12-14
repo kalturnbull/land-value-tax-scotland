@@ -14,7 +14,7 @@ An open, interactive estimate of how much a Georgist land value tax could raise 
 ## How it works
 
 ```
-pipeline/sources.json      official files we use (URL, publisher, licence)
+pipeline/sources.json      official files used (URL, publisher, licence)
 pipeline/fetch.py          downloads them into data/raw/ and records a SHA-256 manifest
 pipeline/epc_summary.py    downloads the ~190 MB energy performance certificate archive (not committed: it
                            contains addresses) and writes council-level floor areas to data/processed/epc_floor_area.csv
