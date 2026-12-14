@@ -12,22 +12,28 @@
   // highlight: only on the main page, where the sections live
   const links = [...nav.querySelectorAll('.navlinks a[href^="#"]')];
   const sections = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
-  if (sections.length && "IntersectionObserver" in window) {
-    const visible = new Set();
-    let pinned = null;
-    links.forEach((a) => a.addEventListener("click", () => { pinned = document.getElementById(a.getAttribute("href").slice(1)); }));
+  if (sections.length) {
+    let pinned = null; // the section just jumped to from the menu, until the reader scrolls by hand
     const mark = () => {
+      const line = nav.getBoundingClientRect().bottom + 24;
       const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-      // at the very bottom the last sections can't reach the middle of the screen: prefer the one just jumped to
-      const pinnedOk = pinned && pinned.getBoundingClientRect().top < innerHeight;
-      const cur = atEnd ? (pinnedOk ? pinned : sections[sections.length - 1]) : sections.find((s) => visible.has(s));
+      let cur = null;
+      if (pinned && pinned.getBoundingClientRect().top < innerHeight) cur = pinned;
+      else {
+        // the last section whose top has passed just under the header
+        for (const s of sections) if (s.getBoundingClientRect().top <= line) cur = s;
+        // at the very bottom, short last sections can never reach that line
+        if (atEnd) cur = sections[sections.length - 1];
+      }
       links.forEach((a) => a.classList.toggle("here", !!cur && a.getAttribute("href") === `#${cur.id}`));
     };
-    const io = new IntersectionObserver((entries) => {
-      for (const en of entries) en.isIntersecting ? visible.add(en.target) : visible.delete(en.target);
-      mark();
-    }, { rootMargin: "-45% 0px -54% 0px" });
-    sections.forEach((s) => io.observe(s));
-    addEventListener("scroll", mark, { passive: true });
+    links.forEach((a) => a.addEventListener("click", () => { pinned = document.getElementById(a.getAttribute("href").slice(1)); mark(); }));
+    const unpin = () => { pinned = null; };
+    ["wheel", "touchstart", "keydown"].forEach((t) => addEventListener(t, unpin, { passive: true }));
+    let raf = 0;
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; mark(); }); }, { passive: true });
+    addEventListener("resize", mark);
+    if (location.hash) pinned = sections.find((s) => `#${s.id}` === location.hash) || null;
+    mark();
   }
 }
