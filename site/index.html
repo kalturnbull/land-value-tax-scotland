@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land Value Tax in Scotland: what could it raise?</title>
+<meta name="description" content="An open, interactive estimate of how much a Georgist land value tax could raise in each of Scotland's 32 council areas, built from official open data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">Prototype · estimates, not tax bills</p>
+    <h1>What could a land value tax raise in Scotland?</h1>
+    <p class="lede">A land value tax charges the value of land itself, not the buildings on it. This map estimates the annual rental value of land in each council area from official open data, and lets you test how much a tax on it could raise and what it could replace.</p>
+    <nav class="links"><a href="methodology.html">How we calculated this</a> · <a href="#table">Data table</a> · <a href="https://github.com/kalturnbull/land-value-tax-scotland">Code and data</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Scotland totals" id="stats"></section>
+
+  <section class="layout">
+    <form class="controls" id="controls" aria-label="Policy settings" onsubmit="return false">
+      <h2>Policy settings</h2>
+
+      <label for="share">Share of land rent collected <output id="shareOut"></output></label>
+      <input type="range" id="share" min="0" max="100" step="1" value="50">
+      <p class="hint">100% is full Georgist rent capture. <button type="button" id="neutral" class="linkish">Set to replace the selected taxes exactly</button></p>
+
+      <fieldset>
+        <legend>Valuation assumptions</legend>
+        <label class="radio"><input type="radio" name="scenario" value="low"> Cautious</label>
+        <label class="radio"><input type="radio" name="scenario" value="central" checked> Central</label>
+        <label class="radio"><input type="radio" name="scenario" value="high"> Generous</label>
+        <p class="hint">Land values are uncertain. Cautious and generous use the low and high ends of every assumption.</p>
+      </fieldset>
+
+      <label for="allowance">Tax-free land value per home <output id="allowanceOut"></output></label>
+      <input type="range" id="allowance" min="0" max="100000" step="5000" value="0">
+
+      <fieldset>
+        <legend>Exemptions</legend>
+        <label class="check"><input type="checkbox" id="exemptRural"> Exempt farmland, forestry and other rural land</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Taxes the land value tax replaces</legend>
+        <label class="check"><input type="checkbox" id="replaceCT" checked> Council tax</label>
+        <label class="check"><input type="checkbox" id="replaceNDR" checked> Non-domestic (business) rates</label>
+      </fieldset>
+    </form>
+
+    <section class="mapcard" aria-label="Map">
+      <div class="maphead">
+        <label for="metric">Show on map</label>
+        <select id="metric">
+          <option value="net_pp">Change vs taxes replaced, per person</option>
+          <option value="rev_pp">Land value tax per person</option>
+          <option value="rev">Land value tax revenue</option>
+          <option value="lv_ha">Land value per hectare</option>
+          <option value="lph">Average land value per home</option>
+        </select>
+      </div>
+      <div class="mapwrap">
+        <svg id="map" role="group" aria-label="Map of Scotland's council areas"></svg>
+        <div id="tooltip" class="tooltip" hidden></div>
+      </div>
+      <div id="legend" class="legend" aria-hidden="true"></div>
+      <p class="note">Shetland is shown in a box, moved south to fit. Tap or click a council for details.</p>
+    </section>
+
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </section>
+
+  <section id="table" class="tablecard">
+    <h2>All council areas</h2>
+    <p class="note">Under the current settings. Ranges show the cautious to generous valuation. Click a column heading to sort.</p>
+    <div class="tablescroll"><table id="tbl"></table></div>
+  </section>
+
+  <section class="caveats">
+    <h2>Read this before quoting a number</h2>
+    <ul>
+      <li><strong>These are modelled estimates.</strong> Scotland has no official land-only valuation. We separate land from buildings using the residual method (property value minus the depreciated cost of rebuilding), with stated assumptions. See <a href="methodology.html">the methodology</a>.</li>
+      <li><strong>Council-area averages only.</strong> Nothing here is an estimate for any individual property or household.</li>
+      <li><strong>Revenue is static.</strong> It does not model how prices, rents or behaviour would change after a reform, nor transition arrangements or reliefs beyond those shown.</li>
+      <li><strong>Non-domestic rates are pooled nationally,</strong> so the council-level comparison shows where the tax base is, not what each council keeps.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap" id="sources"></div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

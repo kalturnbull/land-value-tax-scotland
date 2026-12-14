@@ -1,0 +1,35 @@
+{
+  "_comment": "Valuation assumptions. Every number here is a judgement, documented in docs/methodology.md. 'low', 'central' and 'high' refer to the resulting LAND VALUE (so 'low' uses the highest building values).",
+  "residential": {
+    "floor_area_m2":            {"low": 95,   "central": 90,   "high": 85,   "source": "Assumed average Scottish dwelling size; Scottish House Condition Survey reports averages by type (refine per council in a later version)."},
+    "rebuild_cost_per_m2":      {"low": 2000, "central": 1800, "high": 1600, "source": "BCIS-based new-build costs Q2 2025-Q1 2026 (estate housing £1,475-£1,699/m2, flats £1,742-£2,092/m2; City of Edinburgh Council 'Cost of works'), plus roughly 10-15% for fees and external works."},
+    "depreciation":             {"low": 0.20, "central": 0.30, "high": 0.40, "source": "Average depreciation of the existing stock relative to a new building; most Scottish homes were built before 1982 (Scottish House Condition Survey)."},
+    "min_land_share":           {"low": 0.05, "central": 0.10, "high": 0.15, "source": "Floor so that every home's plot has some land value even where prices are below rebuild cost."},
+    "rent_yield":               {"low": 0.035,"central": 0.040,"high": 0.045,"source": "Net rental yield used to turn capital land value into an annual land rent."}
+  },
+  "non_domestic": {
+    "land_share_of_rent":       {"low": 0.20, "central": 0.30, "high": 0.40, "source": "Share of a non-domestic property's rateable (annual rental) value attributable to the site rather than the building. Assumption; varies strongly by location and property type."},
+    "capital_yield":            {"low": 0.065,"central": 0.060,"high": 0.055,"source": "Yield used only to show a capital value for non-domestic land."}
+  },
+  "agricultural": {
+    "_comment": "Prices per hectare of bare land (houses and buildings excluded). Strutt & Parker Scottish Farmland Market Review, February 2026: arable and pasture £/acre by region, bottom quartile / average / top quartile, converted at 2.471 acres per hectare.",
+    "regions": {
+      "Highland and Islands": {"arable": [3750, 4500, 6500],  "pasture": [1500, 2500, 3500]},
+      "Lothians":             {"arable": [6750, 10000, 15000],"pasture": [2750, 5000, 5500]},
+      "Central Scotland":     {"arable": [5500, 7000, 10000], "pasture": [2000, 3750, 5000]},
+      "North East Scotland":  {"arable": [4750, 7500, 13000], "pasture": [2000, 3750, 5000]},
+      "Scottish Borders":     {"arable": [5000, 7000, 11500], "pasture": [2000, 3250, 5500]},
+      "South West Scotland":  {"arable": [4250, 4500, 6250],  "pasture": [2000, 3250, 4500]},
+      "West Scotland":        {"arable": [3750, 4500, 5500],  "pasture": [2000, 3500, 4500]}
+    },
+    "acres_per_hectare": 2.471,
+    "rough_grazing_per_ha":     {"low": 500,  "central": 1250, "high": 2500, "source": "Hill and rough grazing. No published average; agents describe values as very location-specific. Range spans typical hill ground sales; SLC 2024 estate sales imply about £2,400/ha including houses and sporting value."},
+    "rent_yield":               {"low": 0.010,"central": 0.015,"high": 0.020,"source": "Farmland rents are a small share of capital value; Scottish arable rents are roughly 1-2% of vacant possession prices."}
+  },
+  "other_rural": {
+    "value_per_ha":             {"low": 1000, "central": 2500, "high": 5000, "source": "Bare land under woodland, moorland and other rural land outside agricultural holdings. Trees are an improvement and are excluded. SLC Rural Land Market Data Report 2025 gives forestry sales (with trees) a 2024 median of £10,345/ha, so the bare land is valued well below that."},
+    "rent_yield":               {"low": 0.010,"central": 0.015,"high": 0.020}
+  },
+  "settled_land_ha_per_dwelling": 0.06,
+  "_settled_land_note": "Land assumed to be taken up by towns (homes, streets, shops, workplaces) per dwelling. It is valued through the residential and non-domestic estimates, so it is removed before sharing out agricultural and other rural land."
+}
