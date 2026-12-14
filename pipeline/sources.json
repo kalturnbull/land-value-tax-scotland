@@ -72,6 +72,24 @@
       "page": "https://geoportal.statistics.gov.uk/",
       "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2024_Boundaries_UK_BUC/FeatureServer/0/query?where=LAD24CD%20LIKE%20%27S%25%27&outFields=LAD24CD,LAD24NM&outSR=4326&f=geojson",
       "licence": "OGL-3.0; Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024"
+    },
+    {
+      "id": "shcs_la_tables_2022_2024",
+      "file": "shcs_la_tables_2022_2024.ods",
+      "title": "Scottish House Condition Survey: Local Authority Analysis 2022-2024, tables",
+      "publisher": "Scottish Government",
+      "page": "https://www.gov.scot/publications/scottish-house-condition-survey-local-authority-tables-2022-2024/",
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/06/scottish-house-condition-survey-local-authority-tables-2022-2024/documents/tables/tables/govscot%3Adocument/LA_Tables_2024.ods",
+      "licence": "OGL-3.0"
+    },
+    {
+      "id": "svdls_2025",
+      "file": "svdls_2025_tables.ods",
+      "title": "Scottish Vacant and Derelict Land Survey 2025, tables",
+      "publisher": "Scottish Government",
+      "page": "https://www.gov.scot/publications/scottish-vacant-and-derelict-land-survey-2025/",
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/09/scottish-vacant-and-derelict-land-survey-2025/documents/scottish-vacant-and-derelict-land-survey-2025---tables/scottish-vacant-and-derelict-land-survey-2025---tables/govscot%3Adocument/SVDLS_2025_Tables.ods",
+      "licence": "OGL-3.0"
     }
   ]
 }
