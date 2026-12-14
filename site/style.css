@@ -236,3 +236,23 @@ html{scroll-padding-top:60px}
 .lvtfig .fv{font-size:.82rem;color:var(--ink2);white-space:nowrap}
 .lvtfig figcaption{margin-top:10px;font-size:.82rem;color:var(--ink2)}
 .lvtfig .pname span{font-weight:400;font-size:.8rem;color:var(--ink3)}
+/* intro figure: land part vs building part */
+.splitfig svg{max-width:440px;margin:0 auto}
+.splitfig .ground{fill:var(--soil)}
+.splitfig .landpart{fill:var(--lvt)}
+.splitfig .near rect,.splitfig .near path{fill:var(--ink3);opacity:.55}
+.splitfig .near .win{fill:var(--bg);opacity:1}
+.splitfig .flow{fill:none;stroke:var(--lvt);stroke-width:1.6;stroke-dasharray:3 3}
+.splitfig .tip{fill:var(--lvt)}
+.splitfig .home rect{fill:var(--home)}
+.splitfig .home path{fill:var(--roof)}
+.splitfig .home .door{fill:var(--bg)}
+.splitrows{margin-top:10px;border-top:1px solid var(--rule)}
+.srow2{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;padding:8px 0 0}
+.srow2 p{margin:0;font-size:.86rem;color:var(--ink2);line-height:1.4}
+.srow2 strong{color:var(--ink)}
+.srow2 .dest{display:block;color:var(--ink);font-weight:600;margin-top:2px}
+.chip{display:block;width:14px;height:14px;border-radius:3px;margin-top:3px}
+.landchip{background:var(--lvt)}
+.homechip{background:var(--home)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
