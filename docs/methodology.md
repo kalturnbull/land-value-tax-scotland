@@ -6,7 +6,7 @@ This page explains, in plain English, how the map's numbers are produced, where 
 
 ## In one paragraph
 
-A land value tax, as proposed by Henry George, charges the annual rental value of land: what a site would rent for if it were bare, with no buildings or other improvements on it. Scotland has no official register of land values, so we estimate them. For homes we take average house prices and subtract the depreciated cost of rebuilding the house (the "residual" method). For shops, offices, factories and other non-domestic property we take a share of the official rateable value, which is already an annual rent. For farmland we use agents' published prices per acre by region, and for other rural land a cautious bare-land value. We turn everything into an annual land rent, add it up for each of the 32 council areas, and let you choose what share a tax would collect and which existing taxes it would replace. Because each step needs judgement, we show a cautious, central and generous estimate.
+A land value tax, as proposed by Henry George, charges the annual rental value of land: what a site would rent for if it were bare, with no buildings or other improvements on it. Scotland has no official register of land values, so we estimate them. For homes we take average house prices and subtract the depreciated cost of rebuilding the house (the 'residual' method). For shops, offices, factories and other non-domestic property we take a share of the official rateable value, which is already an annual rent. For farmland we use agents' published prices per acre by region, and for other rural land a cautious bare-land value. We turn everything into an annual land rent, add it up for each of the 32 council areas, and let you choose what share a tax would collect and which existing taxes it would replace. Because each step needs judgement, we show a cautious, central and generous estimate.
 
 ## Headline results (central estimate, with range)
 
@@ -49,7 +49,7 @@ Some councils contain very large individual properties, which makes their non-do
 
 ## Step 3: Farmland
 
-- **Areas:** June Agricultural Census 2025 (Scottish Government), Table 16, for 14 agricultural sub-regions: crops, fallow and short-term grass ("arable"), permanent grassland ("pasture"), and rough and common grazing.
+- **Areas:** June Agricultural Census 2025 (Scottish Government), Table 16, for 14 agricultural sub-regions: crops, fallow and short-term grass ('arable'), permanent grassland ('pasture'), and rough and common grazing.
 - **Sharing out between councils:** sub-regions cover several councils (for example Clyde Valley covers eight), so each sub-region's farmland is shared out in proportion to each council's rural area. Rural area is the council's land area minus 0.06 hectares of settled land per dwelling, which roughly matches the share of Scotland that is built up.
 - **Prices:** Strutt & Parker, *Scottish Farmland Market Review*, February 2026. Arable and pasture prices per acre by region, using the bottom quartile, average and top quartile for the three estimates. These are agents' opinions of bare land values, excluding houses and buildings.
 - **Hill and rough grazing:** £500 / £1,250 / £2,500 per hectare. No published average exists, and agents describe these values as very location-specific.
@@ -66,7 +66,7 @@ Woodland, moorland and other land outside agricultural holdings is valued at £1
 
 ## Swapping other taxes for a land value tax
 
-The "Swap other taxes" section works at Scotland level. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
+The 'Swap other taxes' section works at Scotland level. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
 
 - **What Holyrood could do now** offers sliders for the five taxes the Scottish Parliament controls: Scottish income tax on earnings and pensions (£20.3bn of liabilities), council tax (£3.3bn), non-domestic rates (£3.2bn), Land and Buildings Transaction Tax (£1.0bn) and Scottish Landfill Tax (£0.06bn). Together these are about 28% of revenue raised in Scotland.
 - **Full Georgist Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn). Cutting these would need powers held at Westminster, so this view is a thought experiment.
@@ -80,7 +80,7 @@ GERS measures council tax and non-domestic rates on a slightly different account
 
 Off by default and clearly labelled on the site.
 
-Georgists argue that taxes on wages, trade and buildings are ultimately borne partly by landowners: a business or household can only pay so much for a location, so the more they pay in other taxes, the less they can pay in rent. Remove those taxes and competition for good locations pushes land rents up. Some Georgist writers take this to its limit as "all taxes come out of rent" (for example Mason Gaffney, *The Hidden Taxable Capacities of Land*, 2009, and Fred Harrison's work for the Land Research Trust), which would mean cutting £1 of other taxes adds £1 to land rent.
+Georgists argue that taxes on wages, trade and buildings are ultimately borne partly by landowners: a business or household can only pay so much for a location, so the more they pay in other taxes, the less they can pay in rent. Remove those taxes and competition for good locations pushes land rents up. Some Georgist writers take this to its limit as 'all taxes come out of rent' (for example Mason Gaffney, *The Hidden Taxable Capacities of Land*, 2009, and Fred Harrison's work for the Land Research Trust), which would mean cutting £1 of other taxes adds £1 to land rent.
 
 Mainstream evidence supports a partial version of this for property taxes. Business rates in the UK are largely passed back to property owners through lower rents over time (Bond, Denny, Hall and McCluskey, *Who pays business rates?*, Fiscal Studies, 1996; Mirrlees Review, *Tax by Design*, 2011, chapter 16). For taxes on wages and spending the effect is much less certain and is disputed.
 
@@ -88,7 +88,7 @@ The site therefore lets you choose what share of each £1 of tax cut becomes ext
 
 ## Public spending context
 
-The "Where the money goes" panel shows total managed expenditure for Scotland in 2025-26 from GERS (£123.6bn), by function and split between devolved spending (Scottish Government, councils and devolved public bodies, £75.1bn) and reserved spending by UK Government bodies (£48.5bn). With revenue of £98.3bn, including a geographical share of North Sea revenue, GERS estimates a net fiscal balance of −£25.3bn, or −10.9% of Scottish GDP, against −4.2% for the UK as a whole.
+The 'Where the money goes' panel shows total managed expenditure for Scotland in 2025-26 from GERS (£123.6bn), by function and split between devolved spending (Scottish Government, councils and devolved public bodies, £75.1bn) and reserved spending by UK Government bodies (£48.5bn). With revenue of £98.3bn, including a geographical share of North Sea revenue, GERS estimates a net fiscal balance of −£25.3bn, or −10.9% of Scottish GDP, against −4.2% for the UK as a whole.
 
 It is there for context only. A land value tax changes how money is raised, not how much is spent, so the site has no spending sliders.
 
