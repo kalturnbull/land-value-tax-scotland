@@ -27,12 +27,12 @@ page = f"""<!DOCTYPE html>
     <button type="button" class="menubtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <ul class="navlinks" id="navlinks">
       <li><a href="index.html#explore">Map</a></li>
+      <li><a href="index.html#table">Councils</a></li>
       <li><a href="index.html#swap">Tax swap</a></li>
       <li><a href="index.html#spending">Spending</a></li>
-      <li><a href="index.html#table">Councils</a></li>
+      <li><a href="index.html#passon">Who pays</a></li>
       <li><a href="index.html#caveats">Limitations</a></li>
-      <li><a href="index.html#sources">Sources</a></li>
-      <li><a href="methodology.html" aria-current="page">Method</a></li>
+      <li><a href="methodology.html" aria-current="page">Methodology</a></li>
     </ul>
   </div>
 </nav>

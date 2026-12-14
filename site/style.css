@@ -89,7 +89,7 @@ tr.total td{font-weight:700}
 .doc h2{font-size:1.3rem;margin-top:1.6em}
 .doc h3{font-size:1.05rem;margin-top:1.3em}
 .doc code{font-size:.88em}
-@media (max-width:680px){.stats{grid-template-columns:1fr 1fr}.stat .v{font-size:1.3rem}}
+@media (max-width:680px){.stats{grid-template-columns:1fr 1fr}.stat .v{font-size:1.3rem}#stats{grid-template-columns:1fr}}
 
 .swapcard{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;margin-top:16px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
@@ -204,3 +204,7 @@ html{scroll-padding-top:60px}
   .navlinks li:last-child a{border-bottom:0}
   .navlinks a.here,.navlinks a[aria-current=page]{border-bottom-color:var(--rule)}
 }
+/* map legend title */
+.legend .lt{font-size:.78rem;color:var(--ink2);margin-bottom:4px}
+/* tax swap on phones: name on its own line, slider and amount below */
+@media (max-width:520px){.taxrow{grid-template-columns:minmax(0,1fr) 64px}.taxrow .tl{grid-column:1 / -1}}
