@@ -1,0 +1,38 @@
+# Domestic Energy Performance Certificates, Scottish Government (data.gov.scot), current certificates Q4 2016 to Q3 2026.
+# Source: https://data.gov.scot/dataset/domestic_energy_performance_certificates___dataset_to_q1_2026 . Non-address fields used under the Open Government Licence v3.0. Council-level summary only.
+# Retrieved 2026-12-14, archive sha256 e6127d8aad4817faf5b0f581bac060c3cbe5dbf7fc6ef95115890d37fd8ebd76. Built by pipeline/epc_summary.py.
+# Latest certificate per building; floor areas outside 15-1000 m2 dropped; houses include bungalows, flats include maisonettes.
+# certificates 1,493,274, no_council 174,306, other_type 885, out_of_range 153, stray_label 5, used 1,317,917
+council,certificates,houses,flats,house_mean_m2,flat_mean_m2,house_median_m2,flat_median_m2,flat_share_in_epc
+Aberdeen City,60636,21765,38871,107.5,60.1,91.0,57.0,0.641
+Aberdeenshire,54576,46239,8337,116.8,63.0,97.0,59.0,0.153
+Angus,27277,18320,8957,110.4,63.5,91.0,60.0,0.328
+Argyll and Bute,29108,19166,9942,116.1,69.6,96.0,65.0,0.342
+Clackmannanshire,13937,9096,4841,95.4,63.9,85.0,63.0,0.347
+Dumfries and Galloway,41749,33691,8058,104.5,64.2,88.0,61.0,0.193
+Dundee City,40783,15136,25647,100.9,62.5,89.0,61.0,0.629
+East Ayrshire,27845,19064,8781,99.9,67.2,88.0,67.0,0.315
+East Dunbartonshire,17228,12224,5004,111.5,67.8,95.0,64.0,0.29
+East Lothian,21800,14091,7709,108.6,69.0,90.0,64.0,0.354
+East Renfrewshire,19110,12019,7091,117.8,69.3,98.0,66.0,0.371
+Edinburgh City,136149,33101,103048,114.8,71.0,94.0,65.0,0.757
+Eilean Siar,8749,8067,682,108.9,59.9,98.0,56.5,0.078
+Falkirk,38409,23025,15384,96.5,63.2,87.0,64.0,0.401
+Fife,84531,56089,28442,101.0,66.9,89.0,65.0,0.336
+Glasgow City,173838,34836,139002,100.2,68.5,89.0,66.0,0.8
+Highland,57333,47991,9342,113.7,62.9,96.0,59.0,0.163
+Inverclyde,20669,8633,12036,100.3,67.9,87.0,65.0,0.582
+Midlothian,17391,12429,4962,95.7,65.5,84.0,64.0,0.285
+Moray,24994,20880,4114,107.3,63.7,92.0,62.0,0.165
+North Ayrshire,29946,20629,9317,98.6,65.4,86.0,64.0,0.311
+North Lanarkshire,74695,44252,30443,91.4,65.9,84.0,67.0,0.408
+Orkney Islands,6444,5926,518,111.5,60.9,96.0,53.0,0.08
+Perth and Kinross,40147,27182,12965,119.2,63.6,95.0,61.0,0.323
+Renfrewshire,42544,19081,23463,96.6,62.4,85.0,61.0,0.551
+Scottish Borders,34179,22540,11639,117.9,64.4,95.0,61.0,0.341
+Shetland Islands,6263,5508,755,105.3,59.4,93.0,58.0,0.121
+South Ayrshire,27493,17496,9997,108.1,67.1,90.0,65.0,0.364
+South Lanarkshire,63195,39677,23518,106.7,65.2,90.0,66.0,0.372
+Stirling,23274,14942,8332,117.4,67.8,92.0,63.0,0.358
+West Dunbartonshire,18202,7772,10430,93.0,64.3,86.0,64.0,0.573
+West Lothian,35423,25978,9445,96.8,63.2,88.0,63.0,0.267
