@@ -182,6 +182,15 @@
   // ---------- render
   function render() {
     $("shareOut").textContent = `${Math.round(state.share * 100)}%`;
+    // mark the share that exactly replaces the selected taxes, so the plain swap is one move away
+    const repl = totals(state.scenario).replaced;
+    const even = repl ? Math.ceil(100 * shareNeeded(repl, state.scenario).x) : null;
+    const mk = $("shareMark");
+    mk.hidden = !(even && even <= 100);
+    if (!mk.hidden) mk.style.left = `calc(8px + (100% - 16px) * ${even / 100})`;
+    $("neutral").hidden = !repl;
+    $("neutral").textContent = even > 100 ? "Even 100% would not replace the selected taxes" : `Set to ${even}% (marked), which replaces the selected taxes exactly`;
+    $("neutral").disabled = even > 100;
     $("allowanceOut").textContent = state.allowance ? money(state.allowance) : "None";
 
     const res = new Map(C.map((c) => [c.code, calc(c)]));
@@ -548,8 +557,6 @@
     el("p", {}, "This is an independent site for public information, currently in beta. It is not affiliated with the Scottish Government or any public body."),
   );
 
-  // the default settings replace council tax and business rates, so start at the share that replaces them exactly
-  $("share").value = Math.min(100, Math.ceil(100 * shareNeeded(totals("central").replaced, "central").x));
   read();
   // sections filled in by script (such as the sources footer) didn't exist when the browser first jumped to a #link
   if (/^#[\w-]+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView();

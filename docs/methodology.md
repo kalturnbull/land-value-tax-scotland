@@ -47,7 +47,7 @@ Council tax billed in 2025-26 was £3.39bn and business rates bills after relief
 
 These settings control the headline figures, the map and the council table.
 
-- **Share of land rent collected:** 0 to 100%. 100% means the tax takes all of the land's yearly rent, the full Georgist idea. It starts at the share that exactly replaces council tax and business rates on the central estimate (52%).
+- **Share of land rent collected:** 0 to 100%. 100% means the tax takes all of the land's yearly rent, the full Georgist idea. It starts at 90%, the level many Georgists propose: most of the rent goes to the public, while land keeps a small selling price. A mark on the slider shows the share that exactly replaces the selected taxes (52% on the central estimate with both taxes replaced), and the link under it sets the slider there.
 - **Valuation assumptions:** cautious, central or generous. Cautious uses low land values throughout, generous high ones.
 - **Tax-free land value per home:** each taxable home's first slice of land value, up to this amount, is not taxed. It uses the council's average land value per home.
 - **Exempt farmland and rural land:** removes Steps 3 and 4 from the tax base. Vacant and derelict land in towns stays in.

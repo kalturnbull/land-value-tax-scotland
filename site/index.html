@@ -44,8 +44,8 @@
       <h2>Policy settings</h2>
 
       <label for="share">Share of land rent collected <output id="shareOut"></output></label>
-      <input type="range" id="share" min="0" max="100" step="1" value="50">
-      <p class="hint">100% means the tax takes all of the land's yearly rent. <button type="button" id="neutral" class="linkish">Set to replace the selected taxes exactly</button></p>
+      <div class="sharewrap"><input type="range" id="share" min="0" max="100" step="1" value="90"><span class="sharemark" id="shareMark" aria-hidden="true"></span></div>
+      <p class="hint">100% means the tax takes all of the land's yearly rent. It starts at 90%, the level many Georgists propose. <button type="button" id="neutral" class="linkish"></button></p>
 
       <fieldset>
         <legend>Valuation assumptions</legend>
