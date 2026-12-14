@@ -90,6 +90,24 @@
       "page": "https://www.gov.scot/publications/scottish-vacant-and-derelict-land-survey-2025/",
       "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/09/scottish-vacant-and-derelict-land-survey-2025/documents/scottish-vacant-and-derelict-land-survey-2025---tables/scottish-vacant-and-derelict-land-survey-2025---tables/govscot%3Adocument/SVDLS_2025_Tables.ods",
       "licence": "OGL-3.0"
+    },
+    {
+      "id": "stock_by_tenure_2025",
+      "file": "stock_by_tenure_2025.xlsx",
+      "title": "Housing statistics: stock by tenure, 2025",
+      "publisher": "Scottish Government",
+      "page": "https://www.gov.scot/publications/housing-statistics-stock-by-tenure/",
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2018/09/housing-statistics-stock-by-tenure/documents/stock-by-tenure-2017/stock-by-tenure-2017/govscot%3Adocument/2025%2B-%2BStock%2Bby%2Btenure.xlsx",
+      "licence": "OGL-3.0"
+    },
+    {
+      "id": "ndr_revaluation_2026_additional",
+      "file": "ndr_revaluation_2026_additional.xlsx",
+      "title": "Non-domestic rates revaluation 2026 statistics, additional tables",
+      "publisher": "Scottish Government",
+      "page": "https://www.gov.scot/publications/non-domestic-rates-revaluation-2026-statistics/",
+      "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/04/non-domestic-rates-revaluation-2026-statistics/documents/non-domestic-rates-revaluation-2026-statistics-additional-tables/non-domestic-rates-revaluation-2026-statistics-additional-tables/govscot%3Adocument/Non-domestic%2Brates%2Brevaluation%2B2026%2Bstatistics%2B-%2Badditional%2Btables.xlsx",
+      "licence": "OGL-3.0"
     }
   ]
 }

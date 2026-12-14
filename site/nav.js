@@ -22,8 +22,8 @@
       else {
         // the last section whose top has passed just under the header
         for (const s of sections) if (s.getBoundingClientRect().top <= line) cur = s;
-        // at the very bottom, short last sections can never reach that line
-        if (atEnd) cur = sections[sections.length - 1];
+        // at the very bottom, short sections can't reach that line: use the middle of the screen instead
+        if (atEnd) for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight * 0.5) cur = s;
       }
       links.forEach((a) => a.classList.toggle("here", !!cur && a.getAttribute("href") === `#${cur.id}`));
     };

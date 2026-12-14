@@ -1,6 +1,6 @@
 # How land value and land value tax revenue are estimated
 
-*Version 0.2 (beta), December 2026. Council-area level only.*
+*Version 0.3 (beta), December 2026. Council-area level only.*
 
 This page explains, in plain English, how the map's numbers are produced, where every input comes from, and how far they can be trusted.
 
@@ -12,13 +12,41 @@ A land value tax, as proposed by Henry George, charges the annual rental value o
 
 | | Cautious | Central | Generous |
 |---|---|---|---|
-| Capital value of land, all of Scotland | £165bn | £286bn | £410bn |
-| Annual rental value of land | £6.0bn | £11.3bn | £17.7bn |
-| Share of land rent needed to replace council tax and business rates (£6.5bn) | 108% | 57% | 37% |
+| Land value tax needed each year to replace council tax and business rates (£6.5bn), after knock-on effects | More than all land rent: £0.3bn short at 100% | £6.7bn | £6.5bn |
+| That as a share of land rent once both taxes are scrapped | Over 100% | 52% | 33% |
+| That as a share of today's taxable land rent | Over 100% | 65% | 41% |
+| Annual rental value of taxable land today | £5.6bn | £10.4bn | £16.1bn |
+| Annual rental value of taxable land once council tax and business rates are scrapped | £6.9bn | £13.1bn | £20.0bn |
+| Annual rental value of all land today, including council housing | £6.0bn | £11.3bn | £17.5bn |
+| Capital value of all land in Scotland | £169bn | £286bn | £405bn |
 
-Council tax billed in 2025-26 was £3.39bn and the non-domestic rates contributable amount for 2025-26 was £3.08bn. On the central estimate, a tax collecting a little over half of Scotland's land rent would raise the same as both taxes together. On the cautious estimate even all of it would fall slightly short.
+Council tax billed in 2025-26 was £3.39bn and the non-domestic rates contributable amount for 2025-26 was £3.08bn. On the central estimate, a land value tax raising £6.7bn a year would replace both, after the knock-on effects described below. That is about half of Scotland's land rent once the two taxes are gone, or about two-thirds of today's. On the cautious estimate, even collecting all land rent would fall about £0.3bn short. Without the knock-on effects the shares of today's taxable land rent would be 116%, 62% and 40%.
 
-### What changed in version 0.2
+"Taxable" land leaves out land under council-owned homes, because a tax councils paid on their own housing would be the public sector paying itself (see Knock-on effects).
+
+### What changed in version 0.3
+
+Version 0.3 corrects the knock-on effects after an independent review. The money needed is about the same (£6.5bn to £6.7bn), but the land rent available to pay it is smaller.
+
+| Central estimate | Version 0.2 | Version 0.3 |
+|---|---|---|
+| Land rent added back when council tax and business rates go | £4.3bn | £2.6bn |
+| Taxable land rent once both taxes are scrapped | £15.7bn | £13.1bn |
+| Share of that land rent needed to replace both taxes | 42% | 52% |
+| Range of that share, generous to cautious | 27% to 82% | 33% to over 100% |
+
+What changed:
+
+- **The uplift now applies only where rents are set in a market.** Social rents are set by policy, so scrapping council tax would leave social tenants better off rather than raise rents. Schools, hospitals, police stations and other public buildings pay no market rent. Rates on Scottish Water and railway property, and on national utility networks, are passed on to customers under price regulation. None of these now get the uplift. In version 0.2 the utilities' rates also got the uplift even though their land is left out of the base.
+- **The business rates capitalisation rate is now 25% / 50% / 75%,** not 50% / 75% / 100%, based on independent studies (see below).
+- **Land under council-owned homes is left out of the base.**
+- **Farmland ranges are narrower** (Step 3).
+- **Only devolved tax changes count against Holyrood** in the tax swap's Holyrood view.
+- The methodology text had cautious and generous reversed for the land value floor and the rental yield. The code was right; the text is now corrected. Two citations for council tax capitalisation are also corrected.
+
+Leaving social homes, public buildings and utilities out of the uplift, and council housing out of the base, moves the central share from 42% to about 49%. The lower business rates capitalisation rate takes it to 52%.
+
+### What changed in version 0.2 (earlier)
 
 Version 0.2 replaces the single house-size assumption with real floor areas, prices flats and houses separately, and adds vacant and derelict land in towns.
 
@@ -27,7 +55,7 @@ Version 0.2 replaces the single house-size assumption with real floor areas, pri
 | Annual rental value of land, central | £11.8bn | £11.3bn | −£0.4bn (−4%) |
 | Range, cautious to generous | £6.3bn to £18.2bn | £6.0bn to £17.7bn | about −£0.3bn to −£0.5bn |
 | Capital value of land, central | £297bn | £286bn | −£11bn |
-| Share of land rent to replace council tax and business rates, central | 55% | 57% | +2 points |
+| Share of land rent to replace council tax and business rates, central, before knock-on effects | 55% | 57% | +2 points |
 
 Why it moved:
 
@@ -40,7 +68,9 @@ The range is still wide. Better floor areas improve the pattern between councils
 
 ## Why annual rental value, not capital value
 
-Georgist land value tax is a charge on land rent. Measuring rent directly has a second advantage: when a land value tax is introduced, the selling price of land falls, because buyers pay less for land that carries a tax. Annual rental value is far less affected by this, so a revenue estimate based on rent is more robust than one based on today's selling prices. The map still shows capital values because they are easier to picture.
+Georgist land value tax is a charge on land rent. When a land value tax is introduced, the selling price of land falls, because buyers pay less for land that carries a tax, while the rent a site could earn does not. So the tax base is the annual rent, not the selling price.
+
+For homes, though, this site has no direct measure of land rent. It works out land values from today's house prices and turns them into rent with an assumed yield (Step 1). The rent estimate therefore inherits any error in prices, building costs and the yield. The yield matters a lot: on the central estimate, a 3% yield instead of 4% would raise the share needed from 52% to 62%, and a 5% yield would lower it to 44%. The map still shows capital values because they are easier to picture.
 
 ## Step 1: Homes (residual valuation)
 
@@ -53,11 +83,13 @@ For each council area:
    - The result is an average floor area per home for each council, from 77 m² in Glasgow to 111 m² in Aberdeenshire and Orkney (92 m² across Scotland). The three estimates multiply it by 1.05 / 1.00 / 0.95 (cautious / central / generous), to allow for the gap between EPC floor area and the gross internal area that build costs are quoted on, and for homes with EPCs differing in size from those without.
    - Rebuild cost, houses: £1,900 / £1,750 / £1,600 per m². Flats: £2,300 / £2,100 / £1,900 per m². BCIS-based new-build costs for Q2 2025 to Q1 2026 are £1,475 to £1,699 per m² for estate housing and £1,742 to £2,092 for flats (City of Edinburgh Council, *Cost of works*), plus roughly 10 to 15% for fees and external works.
    - Depreciation of the existing stock: 20% / 30% / 40% (cautious / central / generous). Most Scottish homes were built before 1982. This is still one figure for all of Scotland (see 'What would make this more accurate').
-3. **Land value per home** = house price − building value, but never less than 15% / 10% / 5% of the price. That floor reflects that every plot has some value, even where homes sell for less than it would cost to build them.
+3. **Land value per home** = house price − building value, but never less than 5% / 10% / 15% of the price (cautious / central / generous). That floor reflects that every plot has some value, even where homes sell for less than it would cost to build them.
 4. **Total residential land value** = land value per home × number of dwellings (National Records of Scotland, 2025).
-5. **Annual land rent** = land value × a net rental yield of 4.5% / 4% / 3.5%.
+5. **Annual land rent** = land value × a net rental yield of 3.5% / 4% / 4.5% (cautious / central / generous). Scottish gross rental yields of about 6 to 7%, less running costs, suggest about 4 to 5% net for a whole property. A land yield could be lower, because land does not wear out and its rent tends to grow. The cautious estimate uses the lower yield, because for a given price it gives a lower rent.
 
 On the central estimate this gives an average land share of house prices of about 40% across Scotland, ranging from around 10% in Inverclyde and the Western Isles to around 60% in Edinburgh and Midlothian. That pattern is what land economics predicts: building costs are similar everywhere, so price differences between places are mostly differences in land value.
+
+The floor matters in the cautious case: there, 9 of the 32 councils (Aberdeen, Dundee, Dumfries and Galloway, East and North Ayrshire, Inverclyde, the Western Isles, the Borders and West Dunbartonshire) have land values set by the 5% floor rather than by the data. In the central case, Inverclyde and the Western Isles do.
 
 ## Step 2: Non-domestic property
 
@@ -65,6 +97,7 @@ Rateable value is the assessors' estimate of a property's annual rent. The model
 
 - **Land share of rent:** 20% / 30% / 40%. This is the least evidenced assumption in the model. The share is much higher in city centres than on industrial estates, and a later version should vary it by property type and location.
 - £962m of rateable value for designated utilities (networks such as electricity, gas, water and rail, valued nationally) is not assigned to any council and is left out. This makes the estimate more cautious.
+- About a fifth of business rates bills come from publicly funded property such as schools, hospitals and police stations, or from price-regulated property such as Scottish Water's. Its land is in the base, because it would pay the tax just as it pays business rates now. On the central estimate that is about £0.4bn of land rent. Both today's rates and a land value tax on this property are largely public money moving between public bodies.
 - Capital values for display use a yield of 6.5% / 6% / 5.5%.
 
 Some councils contain very large individual properties, which makes their non-domestic base unusually large for their size.
@@ -73,7 +106,7 @@ Some councils contain very large individual properties, which makes their non-do
 
 - **Areas:** June Agricultural Census 2025 (Scottish Government), Table 16, for 14 agricultural sub-regions: crops, fallow and short-term grass ('arable'), permanent grassland ('pasture'), and rough and common grazing.
 - **Sharing out between councils:** sub-regions cover several councils (for example Clyde Valley covers eight), so each sub-region's farmland is shared out in proportion to each council's rural area. Rural area is the council's land area minus 0.06 hectares of settled land per dwelling, which roughly matches the share of Scotland that is built up.
-- **Prices:** Strutt & Parker, *Scottish Farmland Market Review*, February 2026. Arable and pasture prices per acre by region, using the bottom quartile, average and top quartile for the three estimates. These are agents' opinions of bare land values, excluding houses and buildings.
+- **Prices:** Strutt & Parker, *Scottish Farmland Market Review*, February 2026. Arable and pasture prices per acre by region, These are agents' opinions of bare land values, excluding houses and buildings. The central estimate uses the average. The quartiles show how much individual farms differ, not how uncertain the regional average is, so the cautious and generous estimates go halfway from the average to the bottom and top quartiles.
 - **Hill and rough grazing:** £500 / £1,250 / £2,500 per hectare. No published average exists, and agents describe these values as very location-specific.
 - **Annual rent:** 1% / 1.5% / 2% of capital value. Farmland sells for far more than its farming rent justifies, partly because of tax advantages and non-farming demand, so a low yield is appropriate.
 
@@ -87,7 +120,7 @@ The *Scottish Vacant and Derelict Land Survey 2025* (Scottish Government, Septem
 
 - **Area:** urban vacant land (Table 2) plus derelict land within settlements (Table 7) for each council: 4,972 hectares in all, with the most in North Lanarkshire (854 ha), Glasgow (741 ha) and Dumfries and Galloway (539 ha). Derelict land in the countryside, such as former opencast coal sites, is already counted as other rural land in Step 4. The 7 hectares in Loch Lomond and the Trossachs National Park are added to Stirling.
 - **Value:** what the land would be worth as housing land (the council's land value per home from Step 1 × 30 homes per hectare), times 15% / 30% / 45%. The discount reflects clearing and decontamination costs and the fact that much of it will not be built on soon: of the land with known potential, 21% is developable within 5 years, 35% in 5 to 10 years, 30% is undetermined and 13% is uneconomic to develop (Table 16).
-- **Annual rent:** the residential yield of 4.5% / 4% / 3.5%.
+- **Annual rent:** the residential yield of 3.5% / 4% / 4.5%.
 - Four councils (Clackmannanshire, Falkirk, Inverclyde and West Lothian) did not send a 2025 return, and Orkney's figures date from 2022. The survey carries their earlier figures forward.
 
 This adds about £0.1bn a year to Scotland's land rent on the central estimate. Small nationally, but a land value tax would give owners of these sites a reason to use or sell them, which is one of its main arguments.
@@ -97,6 +130,39 @@ This adds about £0.1bn a year to Scotland's land rent on the central estimate. 
 - **Council tax, 2025-26.** For each council: chargeable dwellings in each band (September 2025) × that council's charge for each band. This gives a gross figure before discounts and Council Tax Reduction. The model then scales every council by the same factor (0.82) so that the Scotland total matches the £3.39bn net amount actually billed (*Council Tax Collection Statistics 2025-26*). Councils with more single-person discounts or reductions will be slightly overstated, and others understated.
 - **Non-domestic rates, 2025-26.** The contributable amount for each council, which is the gross bill less reliefs (*Non-domestic rates income statistics*, Table 2). Non-domestic rates are pooled and redistributed nationally, so a council-level comparison shows where the tax base sits, not what each council keeps.
 
+## Knock-on effects
+
+A land value tax changes the rest of the tax system in two ways, and the site includes both by default. Each has cautious, central and generous values in `pipeline/assumptions.json`.
+
+**1. Land rent rises when council tax and business rates go, where rents are set in a market.** Today's house prices and rateable values are measured with council tax and business rates in place, and both taxes are largely priced in: buyers pay less for a home with a higher council tax bill, and business tenants pay less rent where rates are higher. Scrap them and the same land can command more rent. The site adds back 30% / 60% / 90% of council tax and 25% / 50% / 75% of business rates as extra land rent (cautious / central / generous), in proportion to how much of each tax is replaced. It does this only where a market rent could actually rise:
+
+- **Homes:** owner-occupied and privately rented homes only. Council and housing association rents are set by policy, so scrapping council tax would leave their tenants better off rather than raise rents. Tenure by council comes from the Scottish Government's *Housing statistics: stock by tenure* (2025): 11.9% of homes are council-owned and 11.3% belong to housing associations.
+- **Business property:** not property with no market rent or with regulated prices. Using each council's business rates bills by type of property (*Non-domestic rates revaluation 2026 statistics*, additional tables, Table B.1), the site leaves out education, health and public service property (schools, universities, hospitals, clinics, police and fire stations, courts, prisons, military sites, libraries and council halls), plus Scottish Water and railway property. Across Scotland that is about a fifth of rates bills.
+- **Utility networks:** rates on the designated utilities (£454m of bills in 2025-26) are left out of the uplift. These are paid to one council for each assessor area, mainly South Lanarkshire (£279m) and West Dunbartonshire (£57m), and the site infers which council from the gap between each council's rates income and its own rateable value. Network utilities are price-regulated, and their regulators treat rates as a cost passed on to customers, so scrapping them would lower bills, not raise land rents.
+
+The evidence:
+
+- **Council tax.** Studies abroad often find property taxes priced in almost pound for pound (Oates, 1969; Palmon and Smith, 1998; Høj, Jørgensen and Schou, 2018), and housing supply in the UK responds little to prices (Drayton, Levell and Sturrock, 2024), which makes this more likely. The Scottish Government's *Revaluation and reform of council tax in Scotland: design considerations and potential impacts* (2025) summarises this evidence in section 5 and assumes full capitalisation. The central 60% is lower because these studies measure how differences in tax between places show up in prices. Scrapping the tax everywhere is a bigger change, so 60% is a judgement.
+- **Business rates.** Bond, Denny, Hall and McCluskey (1996, *Fiscal Studies*) found that a £1 change in rates was followed by a 45p to 85p opposite change in rents within two years, for institutionally owned commercial property in 1987 to 1992. Studies of Small Business Rate Relief find 15p to 32p for small properties (summarised in Lockwood and Tam, *Impacts of taxation on small businesses: business rates in the UK*, POST research briefing RR102, 2026). The Mirrlees Review (*Tax by Design*, 2011, chapter 16) expects most of the burden to fall on owners in the long run. A study for the British Property Federation (Regeneris, 2016) put it at about 75%. The central 50% sits at the lower end of the Bond range because small properties pass through less and the evidence is about changes in rates, not abolition. It also keeps the share of business rent that is land, before rates, at about 39% on the central estimate, close to the top of the 20% to 40% range in Step 2. A 75% rate would push it to about 47%.
+
+On the central estimate this adds £2.6bn a year of land rent when both taxes are replaced: £1.6bn from council tax and £1.1bn from business rates (£1.3bn cautious, £4.0bn generous).
+
+**Council housing.** Land under council-owned homes is left out of the land value tax base. A tax councils paid on their own housing would be the public sector paying itself, and it would have to come out of council rents or grants. On the central estimate that land would otherwise add £0.9bn a year of land rent. Housing association land stays in the base, because housing associations are independent landlords, but the tax would put pressure on their rents. Both are valued at the council's average land value per home, which probably overstates them, because social housing is more often in lower-value areas.
+
+Public buildings such as schools and hospitals stay in the base (about £0.4bn of land rent on the central estimate). They pay business rates today, so replacing those rates with a land value tax swaps one transfer between public bodies for another.
+
+**2. Other taxes on land shrink.** Some land rent is already taxed today, and those taxes fall as a land value tax takes more of the rent:
+
+- **Income tax on private landlords.** Landlords deduct the land value tax from their rental profits. 13.4% of homes are rented privately (*Stock by tenure 2025*, by council); owner-occupied and social homes pay no tax on their land rent today. The lost tax is 35% / 30% / 25% of the land value tax on privately rented homes, less the tax on the higher rents landlords receive once council tax goes. As a check, HMRC's *Property rental income statistics* put Scotland at 5% of £59bn of unincorporated property income (about £3bn).
+- **Corporation tax and business income tax.** Businesses deduct the land value tax from profits, less the business rates it replaces, which were already deductible. 80% / 70% / 60% of non-domestic, farm and other land is assumed to belong to taxpaying businesses rather than public bodies and charities, taxed at 25% / 22% / 19%.
+- **LBTT, capital gains tax and inheritance tax.** These are charged on prices, and the land part of prices falls as the land value tax is priced in: land prices change by (1 − share collected) × (1 + the rise in land rent from part 1). The land part is the model's land share of house prices for LBTT and, with 40% / 33% / 25% of estates held as property, for inheritance tax; 35% / 25% / 15% of capital gains tax is assumed to come from land. GERS 2025-26 amounts are used and shared between councils by land value.
+
+On the central estimate, at the 52% needed to replace council tax and business rates, other taxes on land raise about £0.3bn less, almost all of it devolved: Scottish income tax on landlords and LBTT. At 100% they raise about £1.2bn less.
+
+Income tax on landlords and LBTT are devolved. Corporation tax, capital gains tax and inheritance tax go to Westminster. The map and council table count both, as GERS does for revenue raised in Scotland. In the tax swap's "What Holyrood could do now" view, only the devolved changes count against Holyrood's budget, and the change in UK taxes is shown separately. Unincorporated businesses' income tax is treated as UK tax here; for Scottish taxpayers it is partly devolved, but the amount is small.
+
+The headline figures, the map, the council table and details, and the tax swap all include both effects. In the tax swap, part 1 scales with how much of council tax and business rates is cut, and part 2 leaves out any tax that is already cut. The optional land rent uplift below then applies only to the other taxes cut, so nothing is counted twice.
+
 ## Swapping other taxes for a land value tax
 
 The 'Swap other taxes' section works at Scotland level. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
@@ -104,6 +170,7 @@ The 'Swap other taxes' section works at Scotland level. It uses *Government Expe
 - **What Holyrood could do now** offers sliders for the five taxes the Scottish Parliament controls: Scottish income tax on earnings and pensions (£20.3bn of liabilities), council tax (£3.3bn), non-domestic rates (£3.2bn), Land and Buildings Transaction Tax (£1.0bn) and Scottish Landfill Tax (£0.06bn). Together these are about 28% of revenue raised in Scotland.
 - **Full Georgist Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn). Cutting these would need powers held at Westminster, so this view is a thought experiment.
 - North Sea revenue, non-tax revenue and the VAT refunds accounting item are kept as they are.
+- The result leads with the land value tax needed in pounds, then gives it as a share of land rent. In the Holyrood view, knock-on changes to UK taxes are shown but don't count against Holyrood's revenue.
 
 Revenue adds up as follows: £27.8bn of devolved taxes, £51.0bn of UK taxes and the £2.7bn VAT refunds item make the £81.6bn of taxes. North Sea revenue adds £3.2bn and non-tax revenue £13.6bn, for £98.3bn in all. Non-tax revenue is mostly the gross operating surplus of public bodies and public corporations such as Scottish Water (£9.8bn), plus interest and dividends (£3.5bn).
 
@@ -127,13 +194,15 @@ Georgists argue that taxes on wages, trade and buildings are ultimately borne pa
 
 Mainstream evidence supports a partial version of this for property taxes. Business rates in the UK are largely passed back to property owners through lower rents over time (Bond, Denny, Hall and McCluskey, *Who pays business rates?*, Fiscal Studies, 1996; Mirrlees Review, *Tax by Design*, 2011, chapter 16). For taxes on wages and spending the effect is much less certain and is disputed.
 
-The site therefore lets you choose what share of each £1 of tax cut becomes extra land rent (0 to 100%, 50% when switched on). The extra rent is added to the land rent available to tax. Treat results with this switched on as an illustration of the Georgist argument, not a forecast.
+The site therefore lets you choose what share of each £1 of tax cut becomes extra land rent (0 to 100%, 50% when switched on). The extra rent is added to the land rent available to tax. Council tax and business rates are left out of this switch, because the knock-on effects above already cover them. Treat results with this switched on as an illustration of the Georgist argument, not a forecast.
 
 ## Public spending context
 
 The 'Where the money goes' panel shows total managed expenditure for Scotland in 2025-26 from GERS (£123.6bn), by function and split between devolved spending (Scottish Government, councils and devolved public bodies, £75.1bn) and reserved spending by UK Government bodies (£48.5bn). With revenue of £98.3bn, including a geographical share of North Sea revenue, GERS estimates a net fiscal balance of −£25.3bn, or −10.9% of Scottish GDP, against −4.2% for the UK as a whole.
 
 It is there for context only.
+
+Two category names are simplified from GERS: "Pensions, benefits and social care" is GERS "Social protection", and "Police, courts, prisons and fire services" is GERS "Public order and safety".
 
 ### Borrowing
 
@@ -149,16 +218,16 @@ GERS is an official statistic, but it is contested. It describes Scotland's publ
 
 - **Share of land rent collected:** 0 to 100%. 100% is full Georgist rent capture.
 - **Valuation assumptions:** cautious, central or generous, as above.
-- **Tax-free land value per home:** removes up to this much land value from each home before tax, using the council's average land value per home.
+- **Tax-free land value per home:** removes up to this much land value from each taxable home before tax, using the council's average land value per home.
 - **Exempt farmland and rural land:** removes Steps 3 and 4 from the tax base. Vacant and derelict land in towns stays in.
 - **Taxes replaced:** council tax and/or non-domestic rates.
 
 ## What the estimates do not do
 
 - **No individual properties.** Every figure is a council-area total or average. Nothing here is, or should be read as, a tax bill for any home, business or farm.
-- **Static.** Apart from the optional land rent uplift, the estimates do not model how prices, rents, building or behaviour would respond to a reform, how a transition would work, or deferral schemes for people who are asset-rich and income-poor.
+- **Mostly static.** Apart from the knock-on effects and the optional land rent uplift, the estimates do not model how prices, rents, building or behaviour would respond to a reform, how a transition would work, or deferral schemes for people who are asset-rich and income-poor.
 - **Averages hide variation.** A council's average house price hides big differences between neighbourhoods. The next version will work at data-zone level (neighbourhoods of a few hundred homes) to show this.
-- **Assumptions drive the answer.** The ranges are wide because the land share of non-domestic rents and the building value of homes (rebuild costs and depreciation) are genuinely uncertain. They are not statistical confidence intervals.
+- **Assumptions drive the answer.** The ranges are wide because the land share of non-domestic rents, the building value of homes (rebuild costs and depreciation), the yield that turns land values into rents, and how much of council tax and business rates returns to land are all genuinely uncertain. They are not statistical confidence intervals.
 
 ## How this compares with earlier work
 
@@ -208,6 +277,13 @@ All Crown copyright, used under the [Open Government Licence v3.0](https://www.n
 - Scottish Government, *Results from the Scottish Agricultural Census: June 2025*.
 - Scottish Government, *Domestic Energy Performance Certificates*, data.gov.scot, current certificates Q4 2016 to Q3 2026. Non-address fields only, under the Open Government Licence v3.0; addresses are not used or stored.
 - Scottish Government, *Scottish House Condition Survey: Local Authority Analysis 2022-2024*.
+- Scottish Government, *Housing statistics: stock by tenure*, 2025.
+- Scottish Government, *Non-domestic rates revaluation 2026 statistics*, additional tables (gross bills by council, property class and core description).
+- Scottish Government, *Revaluation and reform of council tax in Scotland: design considerations and potential impacts* (2025), section 5 (cited).
+- Bond, S., Denny, K., Hall, J. and McCluskey, W. (1996), 'Who pays business rates?', *Fiscal Studies* 17(1) (cited).
+- Lockwood, B. and Tam, E. (2026), *Impacts of taxation on small businesses: business rates in the UK*, Parliamentary Office of Science and Technology research briefing RR102 (cited).
+- Mirrlees, J. and others (2011), *Tax by Design*, chapter 16 (cited).
+- Drayton, E., Levell, P. and Sturrock, D. (2024), *The determinants of local housing supply in England*, IFS working paper (cited).
 - Scottish Government, *Scottish Vacant and Derelict Land Survey 2025*.
 - Office for National Statistics, *Local Authority Districts (December 2024) Boundaries UK BUC*. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
 - Scottish Government, *Government Expenditure and Revenue Scotland 2025-26*.
