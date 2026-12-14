@@ -8,23 +8,38 @@
 <meta name="description" content="An open, interactive estimate of how much a Georgist land value tax could raise in each of Scotland's 32 council areas, built from official open data.">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+<nav class="topnav" aria-label="Site">
+  <div class="wrap topnav-in">
+    <a class="brand" href="#top">Land value tax in Scotland</a>
+    <button type="button" class="menubtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#explore">Map</a></li>
+      <li><a href="#swap">Tax swap</a></li>
+      <li><a href="#spending">Spending</a></li>
+      <li><a href="#table">Councils</a></li>
+      <li><a href="#caveats">Limitations</a></li>
+      <li><a href="#sources">Sources</a></li>
+      <li><a href="methodology.html">Method</a></li>
+    </ul>
+  </div>
+</nav>
 <header class="site-header">
   <div class="wrap">
-    <p class="eyebrow">Prototype · estimates, not tax bills</p>
+    <p class="eyebrow">Beta · independent estimates from open data</p>
     <h1>What could a land value tax raise in Scotland?</h1>
     <p class="lede">Every piece of land has an unimproved value: the yearly rent its location and natural resources could earn, regardless of any buildings. A Land Value Tax (LVT) is the idea that this value should go to the public, because the landowner didn't create the land or the demand that makes it valuable.</p>
     <p class="lede">LVT is a rare kind of tax because it actually incentivises productivity. If landowners can no longer build wealth just by holding land, they are more inclined to improve it, for example by building houses.</p>
     <p class="lede">Economist Henry George argued that LVT could raise enough public revenue to replace all other forms of tax. Whether this 'single tax' approach is possible in modern times is up for debate.</p>
-    <p class="lede">This site estimates what LVT could raise in Scotland, and how far it could go towards replacing other taxes.</p>
-    <nav class="links"><a href="methodology.html">How we calculated this</a> · <a href="#swap">Swap other taxes</a> · <a href="#spending">Spending</a> · <a href="#table">Data table</a> · <a href="https://github.com/kalturnbull/land-value-tax-scotland">Code and data</a></nav>
+    <p class="lede">Using open data, this site estimates what LVT could raise in Scotland, and how far it could go towards replacing other taxes.</p>
+    <p class="byline">By <a href="https://linktr.ee/kalturnbull">Kal Turnbull</a></p>
   </div>
 </header>
 
 <main class="wrap">
   <section class="stats" aria-label="Scotland totals" id="stats"></section>
 
-  <section class="layout">
+  <section class="layout" id="explore">
     <form class="controls" id="controls" aria-label="Policy settings" onsubmit="return false">
       <h2>Policy settings</h2>
 
@@ -65,6 +80,8 @@
           <option value="lv_ha">Land value per hectare</option>
           <option value="lph">Average land value per home</option>
         </select>
+        <label for="council" class="pickcouncil">Council</label>
+        <select id="council" class="pickcouncil"><option value="">Choose a council…</option></select>
       </div>
       <div class="mapwrap">
         <svg id="map" role="group" aria-label="Map of Scotland's council areas"></svg>
@@ -97,6 +114,7 @@
           <input type="range" id="uplift" min="0" max="100" step="5" value="50" disabled>
           <p class="hint">Georgists argue that taxes on work and trade end up reducing land rents, so cutting them raises rents ('all taxes come out of rent'). Economists dispute how large this effect is. Off by default. <a href="methodology.html#optional-land-rent-uplift">Why</a></p>
         </fieldset>
+        <div id="swapsticky" class="swapsticky" aria-hidden="true"></div>
       </div>
       <div>
         <div id="swapresult"></div>
@@ -136,7 +154,8 @@
   <section id="table" class="tablecard">
     <h2>All council areas</h2>
     <p class="note">Under the current settings. Ranges show the cautious to generous valuation. Click a column heading to sort.</p>
-    <div class="tablescroll"><table id="tbl"></table></div>
+    <p class="note swipehint" id="swipehint" hidden>Swipe sideways to see all eight columns →</p>
+    <div class="tablescroll" id="tablescroll"><table id="tbl"></table></div>
   </section>
 
 
@@ -144,17 +163,12 @@
     <h2>What would make this more accurate</h2>
     <div class="acc">
       <div>
-        <h3>Open data</h3>
-        <p class="note">Added in December 2026:</p>
-        <ul>
-          <li><strong>Energy performance certificates</strong>: real floor areas from 1.3 million homes, replacing our single house-size assumption.</li>
-          <li><strong>House condition survey tables</strong>: the mix of flats and houses in each council, so each is costed separately.</li>
-          <li><strong>Vacant and derelict land survey</strong>: about 5,000 hectares in towns, mostly paying no property tax today, now in the tax base.</li>
-        </ul>
-        <p class="note">Still to add:</p>
+        <h3>Open data not yet used</h3>
         <ul>
           <li><strong>Age of homes</strong>, so building depreciation can vary by council.</li>
           <li><strong>Neighbourhood data</strong> for a data-zone version of the map.</li>
+          <li><strong>Site-by-site vacant and derelict land</strong>, so each site is valued by its location.</li>
+          <li><strong>Official land areas</strong> from the ONS, replacing figures from a secondary source.</li>
         </ul>
       </div>
       <div>
@@ -175,14 +189,14 @@
         <p class="note">A land value tax would need a public land valuation, and having one would make estimates like these far more reliable.</p>
       </div>
     </div>
-    <p class="note">Details and sources in <a href="methodology.html#what-would-make-this-more-accurate">the methodology</a>.</p>
+    <p class="note">Already included: real floor areas from 1.3 million energy performance certificates, the mix of flats and houses in each council, and about 5,000 hectares of vacant and derelict land in towns. Details and sources in <a href="methodology.html#what-would-make-this-more-accurate">the methodology</a>.</p>
   </section>
 
-  <section class="caveats">
+  <section class="caveats" id="caveats">
     <h2>Read this before quoting a number</h2>
     <ul>
-      <li><strong>These are modelled estimates.</strong> Scotland has no official land-only valuation. We separate land from buildings using the residual method (property value minus the depreciated cost of rebuilding), with stated assumptions. See <a href="methodology.html">the methodology</a>.</li>
-      <li><strong>Council-area averages only.</strong> Nothing here is an estimate for any individual property or household.</li>
+      <li><strong>These are modelled estimates.</strong> Scotland has no official land-only valuation. The estimates separate land from buildings using the residual method (property value minus the depreciated cost of rebuilding), with stated assumptions. See <a href="methodology.html">the methodology</a>.</li>
+      <li><strong>Council-area averages only.</strong> Nothing here is an estimate for any individual property or household, or anyone's tax bill.</li>
       <li><strong>Revenue is static.</strong> It does not model how prices, rents or behaviour would change after a reform, nor transition arrangements or reliefs beyond those shown.</li>
       <li><strong>Non-domestic rates are pooled nationally,</strong> so the council-level comparison shows where the tax base is, not what each council keeps.</li>
     </ul>
@@ -192,6 +206,7 @@
 <footer class="site-footer">
   <div class="wrap" id="sources"></div>
 </footer>
+<script src="nav.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
