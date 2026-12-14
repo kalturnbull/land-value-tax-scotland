@@ -166,19 +166,11 @@ The Scottish Land Commission's 2018 research report, *Land Value Tax Policy Opti
 
 ## What would make this more accurate
 
-The estimates are only as good as the data behind them. Here is what would improve them, in three groups.
+The estimates are only as good as the data behind them. Here is what would improve them, in three groups. Everything listed is data the model does not use yet.
 
-### 1. Open data
+Already included since version 0.2: real floor areas from Domestic Energy Performance Certificates, the mix of flats and houses from the Scottish House Condition Survey, and the Scottish Vacant and Derelict Land Survey 2025 (see Steps 1 and 5).
 
-**Added in version 0.2:**
-
-| Data | What it improved |
-|---|---|
-| Domestic Energy Performance Certificates (Scottish Government, data.gov.scot, to Q3 2026; non-address fields under the Open Government Licence) | Real average floor areas of houses and of flats for every council, replacing the single 85 to 95 m² assumption. |
-| Scottish House Condition Survey local authority tables 2022-2024 | The share of flats in each council's homes, used to weight the EPC floor areas and to cost flats and houses separately. |
-| Scottish Vacant and Derelict Land Survey 2025 | 4,972 hectares of vacant and derelict land in towns, added to the tax base (Step 5). |
-
-**Still to add:**
+### 1. Open data not yet used
 
 | Data | What it would improve | Status |
 |---|---|---|
