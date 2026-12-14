@@ -10,12 +10,13 @@
 <header class="site-header"><div class="wrap"><p class="eyebrow"><a href="index.html">← Back to the map</a></p></div></header>
 <main class="wrap"><article class="doc">
 <h1 id="how-we-estimate-land-value-and-land-value-tax-revenue">How we estimate land value and land value tax revenue</h1>
+<details class="contents"><summary>Contents</summary><ol><li><a href="#in-one-paragraph">In one paragraph</a></li><li><a href="#headline-results-central-estimate-with-range">Headline results (central estimate, with range)</a></li><li><a href="#why-annual-rental-value-not-capital-value">Why annual rental value, not capital value</a></li><li><a href="#step-1-homes-residual-valuation">Step 1: Homes (residual valuation)</a></li><li><a href="#step-2-non-domestic-property">Step 2: Non-domestic property</a></li><li><a href="#step-3-farmland">Step 3: Farmland</a></li><li><a href="#step-4-other-rural-land">Step 4: Other rural land</a></li><li><a href="#step-5-vacant-and-derelict-land-in-towns">Step 5: Vacant and derelict land in towns</a></li><li><a href="#step-6-existing-taxes-it-could-replace">Step 6: Existing taxes it could replace</a></li><li><a href="#swapping-other-taxes-for-a-land-value-tax">Swapping other taxes for a land value tax</a></li><li><a href="#optional-land-rent-uplift">Optional land rent uplift</a></li><li><a href="#public-spending-context">Public spending context</a></li><li><a href="#policy-settings-on-the-map">Policy settings on the map</a></li><li><a href="#what-the-estimates-do-not-do">What the estimates do not do</a></li><li><a href="#how-this-compares-with-earlier-work">How this compares with earlier work</a></li><li><a href="#what-would-make-this-more-accurate">What would make this more accurate</a></li><li><a href="#sources">Sources</a></li></ol></details>
 <p><em>Version 0.2 (prototype), December 2026. Council-area level only.</em></p>
 <p>This page explains, in plain English, how the map's numbers are produced, where every input comes from, and how far they can be trusted. The code that does the calculation is in <a href="https://github.com/kalturnbull/land-value-tax-scotland/blob/main/pipeline/build.py"><code>pipeline/build.py</code></a> and every assumption is in <a href="https://github.com/kalturnbull/land-value-tax-scotland/blob/main/pipeline/assumptions.json"><code>pipeline/assumptions.json</code></a>, so anyone can check or change them.</p>
 <h2 id="in-one-paragraph">In one paragraph</h2>
 <p>A land value tax, as proposed by Henry George, charges the annual rental value of land: what a site would rent for if it were bare, with no buildings or other improvements on it. Scotland has no official register of land values, so we estimate them. For homes we take average house prices and subtract the depreciated cost of rebuilding the house (the 'residual' method), using real floor areas from 1.3 million energy performance certificates. For shops, offices, factories and other non-domestic property we take a share of the official rateable value, which is already an annual rent. For farmland we use agents' published prices per acre by region, for other rural land a cautious bare-land value, and for vacant and derelict sites in towns a discounted housing land value. We turn everything into an annual land rent, add it up for each of the 32 council areas, and let you choose what share a tax would collect and which existing taxes it would replace. Because each step needs judgement, we show a cautious, central and generous estimate.</p>
 <h2 id="headline-results-central-estimate-with-range">Headline results (central estimate, with range)</h2>
-<table>
+<div class="tablescroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -44,11 +45,11 @@
 <td>37%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Council tax billed in 2025-26 was £3.39bn and the non-domestic rates contributable amount for 2025-26 was £3.08bn. On the central estimate, a tax collecting a little over half of Scotland's land rent would raise the same as both taxes together. On the cautious estimate even all of it would fall slightly short.</p>
 <h3 id="what-changed-in-version-02">What changed in version 0.2</h3>
 <p>Version 0.2 replaces the single house-size assumption with real floor areas, prices flats and houses separately, and adds vacant and derelict land in towns.</p>
-<table>
+<div class="tablescroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -83,7 +84,7 @@
 <td>+2 points</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Why it moved:</p>
 <ul>
 <li><strong>Homes are slightly bigger than we assumed.</strong> The average across Scotland's stock is about 92 m², against the 90 m² we assumed. Rural homes are much bigger (about 106 to 111 m² in Aberdeenshire, Orkney and the Western Isles) and city homes smaller (77 m² in Glasgow).</li>
@@ -192,7 +193,7 @@
 <p>The estimates are only as good as the data behind them. Here is what would improve them, in three groups.</p>
 <h3 id="1-open-data">1. Open data</h3>
 <p><strong>Added in version 0.2:</strong></p>
-<table>
+<div class="tablescroll"><table>
 <thead>
 <tr>
 <th>Data</th>
@@ -213,9 +214,9 @@
 <td>4,972 hectares of vacant and derelict land in towns, added to the tax base (Step 5).</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Still to add:</strong></p>
-<table>
+<div class="tablescroll"><table>
 <thead>
 <tr>
 <th>Data</th>
@@ -250,7 +251,7 @@
 <td>Open, easy fix.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="2-data-that-exists-but-is-paid-for-or-restricted">2. Data that exists but is paid for or restricted</h3>
 <ul>
 <li><strong>Sale-by-sale property prices</strong> from Registers of Scotland. Published averages are free, but full transaction data with property details is sold commercially. It would allow land values to be estimated statistically from prices, rather than by subtracting building costs.</li>

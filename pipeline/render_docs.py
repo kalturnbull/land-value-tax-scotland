@@ -3,7 +3,15 @@ import pathlib
 import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-body = markdown.markdown((ROOT / "docs" / "methodology.md").read_text(), extensions=["tables", "toc"])
+md = markdown.Markdown(extensions=["tables", "toc"])
+body = md.convert((ROOT / "docs" / "methodology.md").read_text())
+# wide tables scroll sideways on small screens instead of squashing or overflowing
+body = body.replace("<table>", '<div class="tablescroll"><table>').replace("</table>", "</table></div>")
+# contents list of the main sections, inserted after the page title
+items = "".join(f'<li><a href="#{c["id"]}">{c["name"]}</a></li>' for t in md.toc_tokens for c in t["children"])
+contents = f'<details class="contents"><summary>Contents</summary><ol>{items}</ol></details>'
+h1_end = body.index("</h1>") + len("</h1>")
+body = body[:h1_end] + "\n" + contents + body[h1_end:]
 page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>

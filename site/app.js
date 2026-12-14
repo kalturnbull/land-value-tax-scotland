@@ -92,9 +92,9 @@
     p.setAttribute("d", c.path);
     p.setAttribute("tabindex", "0");
     p.setAttribute("role", "button");
-    p.addEventListener("click", () => select(c.code));
+    p.addEventListener("click", (e) => { if (e.pointerType !== "mouse") hideTip(); select(c.code); revealDetail(); });
     p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(c.code); } });
-    p.addEventListener("pointermove", (e) => showTip(c, e));
+    p.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") showTip(c, e); });
     p.addEventListener("focus", () => showTip(c, null));
     p.addEventListener("pointerleave", hideTip);
     p.addEventListener("blur", hideTip);
@@ -176,6 +176,8 @@
   function renderDetail(res) {
     const d = $("detail");
     const c = C.find((x) => x.code === state.selected);
+    d.classList.toggle("empty", !c);
+    $("council").value = c ? c.code : "";
     if (!c) {
       d.replaceChildren(el("h2", {}, "Pick a council"), el("p", { class: "sub" }, "Click or tap an area on the map, or a row in the table, to see how its estimate is built up."));
       return;
@@ -242,7 +244,11 @@
         return td;
       }));
       tr.style.cursor = "pointer";
-      tr.addEventListener("click", () => { select(c.code); $("map").scrollIntoView({ behavior: "smooth", block: "center" }); });
+      tr.addEventListener("click", () => {
+        select(c.code);
+        if (narrow.matches) $("map").closest(".mapcard").scrollIntoView({ behavior: "smooth", block: "start" });
+        else $("map").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
       return tr;
     }));
     const T = totals(state.scenario), lo = totals("low"), hi = totals("high");
@@ -251,9 +257,22 @@
       el("td", {}, "Scotland"), el("td", {}, money(T.base)), el("td", {}, money(T.revenue)), el("td", {}, `${money(lo.revenue)} – ${money(hi.revenue)}`),
       el("td", {}, money(T.replaced)), el("td", {}, money(T.revenue - T.replaced, { sign: true })), el("td", {}, money((T.revenue - T.replaced) / pop, { sign: true })), el("td", {}, "")));
     $("tbl").replaceChildren(thead, tbody, tfoot);
+    updateSwipeHint();
   }
+  function updateSwipeHint() {
+    const sc = $("tablescroll");
+    $("swipehint").hidden = !(sc.scrollWidth > sc.clientWidth + 4);
+  }
+  addEventListener("resize", updateSwipeHint);
 
   function select(code) { state.selected = state.selected === code ? null : code; render(); }
+  // phones and tablets: map, details and settings are stacked, so bring the details into view after a pick
+  const narrow = matchMedia("(max-width:1080px)");
+  function revealDetail() {
+    if (!state.selected || !narrow.matches) return;
+    const r = $("detail").getBoundingClientRect();
+    if (r.top > innerHeight * 0.55 || r.bottom < 0) scrollTo({ top: r.top + scrollY - 12, behavior: "smooth" });
+  }
 
   // ---------- controls
   const read = () => {
@@ -267,6 +286,8 @@
     render();
   };
   $("controls").addEventListener("input", read);
+  $("council").append(...[...C].sort((a, b) => a.name.localeCompare(b.name)).map((c) => el("option", { value: c.code }, c.name)));
+  $("council").addEventListener("change", () => { state.selected = null; if ($("council").value) select($("council").value); else render(); revealDetail(); });
   $("metric").addEventListener("change", read);
   $("neutral").addEventListener("click", () => {
     state.share = 1;
@@ -285,6 +306,7 @@
     holyrood: "Taxes the Scottish Parliament already controls. Cutting Scottish income tax is within its powers; replacing council tax and business rates with a land value tax would need new Scottish legislation but no new powers from Westminster.",
     full: "Every tax raised in Scotland. Cutting UK taxes such as VAT and National Insurance would need powers held at Westminster, so this view is a thought experiment about full Georgism, not something Holyrood could do today.",
   };
+  const cutLabel = (v) => (v ? `−${v}%` : "0%");
   function renderTaxList() {
     const list = $("taxlist");
     const rows = [];
@@ -294,8 +316,8 @@
       for (const l of G.filter((x) => x.group === g)) {
         const id = `cut-${l.id}`;
         const inp = el("input", { type: "range", id, min: "0", max: "100", step: "5", value: String(Math.round(swap.cuts[l.id] * 100)), "aria-label": `Cut ${l.label}` });
-        inp.addEventListener("input", () => { swap.cuts[l.id] = +inp.value / 100; out.textContent = `−${inp.value}%`; renderSwap(); });
-        const out = el("output", { for: id }, `−${Math.round(swap.cuts[l.id] * 100)}%`);
+        inp.addEventListener("input", () => { swap.cuts[l.id] = +inp.value / 100; out.textContent = cutLabel(+inp.value); renderSwap(); });
+        const out = el("output", { for: id }, cutLabel(Math.round(swap.cuts[l.id] * 100)));
         rows.push(el("div", { class: "taxrow" }, el("label", { for: id, class: "tl" }, l.label, el("span", { class: "ta" }, money(l.amount))), inp, out));
       }
     }
@@ -332,6 +354,10 @@
         ...(k ? [["of which extra rent from tax cuts", money(k * cut)]] : []),
         [r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total - Math.max(cut - r.avail, 0))],
       ])));
+    // compact summary pinned under the sliders on phones and tablets
+    $("swapsticky").replaceChildren(...(cut
+      ? [el("span", {}, "Land rent needed ", el("b", {}, pct(r.share))), el("span", {}, `Taxes cut ${money(cut)}`), el("span", { class: r.share <= 1 ? "" : "neg" }, r.share <= 1 ? "Fully replaced" : `Gap ${money(cut - r.avail)}`)]
+      : [el("span", {}, "Move a slider to cut a tax.")]));
     // before / after bars
     const sumG = (g, after) => G.filter((l) => l.group === g).reduce((s, l) => s + l.amount * (after && adjustable(l) ? 1 - swap.cuts[l.id] : 1), 0);
     const other = G.filter((l) => ["northsea", "nontax", "accounting"].includes(l.group)).reduce((s, l) => s + l.amount, 0);
@@ -398,6 +424,13 @@
     el("ul", {}, ...model.sources.map((s) => el("li", {}, el("a", { href: s.page }, s.title), ` (${s.publisher})`)), el("li", {}, el("a", { href: model.gers.source }, `Government Expenditure and Revenue Scotland ${model.gers.year}`), " (Scottish Government)")),
     el("p", {}, "This is an independent prototype for public information. It is not affiliated with the Scottish Government or any public body."),
   );
+
+  // phones: shorter intro, with the rest one tap away
+  if (matchMedia("(max-width:680px)").matches) {
+    const hdr = document.querySelector(".site-header"), btn = $("readmore");
+    hdr.classList.add("collapsed"); btn.hidden = false;
+    btn.addEventListener("click", () => { hdr.classList.remove("collapsed"); btn.hidden = true; btn.setAttribute("aria-expanded", "true"); });
+  }
 
   read();
 })();
