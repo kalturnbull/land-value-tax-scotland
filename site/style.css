@@ -132,3 +132,8 @@ tr.total td{font-weight:700}
 .acc ul{margin:0;padding-left:1.1em;font-size:.88rem;color:var(--ink2)}
 .acc li{margin:.35em 0}
 .acc strong{color:var(--ink)}
+.resourcerent{border-top:1px solid var(--rule);margin-top:18px;padding-top:6px;font-size:.88rem;color:var(--ink2)}
+.resourcerent h3{font-size:.95rem;margin:.4em 0;color:var(--ink)}
+.resourcerent ul{margin:.3em 0;padding-left:1.1em}
+.resourcerent li{margin:.35em 0}
+.resourcerent strong{color:var(--ink)}

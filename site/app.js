@@ -301,7 +301,8 @@
     rows.push(el("div", { class: "taxgroup" }, "Kept as they are"));
     if (swap.view === "holyrood") rows.push(el("div", { class: "fixedrow" }, el("span", {}, "UK taxes (VAT, National Insurance and others)"), el("span", {}, money(sumBy((l) => l.group === "uk")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "North Sea revenue"), el("span", {}, money(sumBy((l) => l.group === "northsea")))));
-    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Non-tax receipts and accounting items"), el("span", {}, money(sumBy((l) => l.group === "nontax" || l.group === "accounting")))));
+    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Non-tax revenue (operating surpluses of public bodies such as Scottish Water, interest and dividends)"), el("span", {}, money(sumBy((l) => l.group === "nontax")))));
+    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "VAT refunds to public bodies (accounting item)"), el("span", {}, money(sumBy((l) => l.group === "accounting")))));
     list.replaceChildren(...rows);
   }
   function renderSwap() {
