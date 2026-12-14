@@ -168,7 +168,7 @@ The headline figures, the map, the council table and details, and the tax swap a
 The 'Swap other taxes' section works at Scotland level. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
 
 - **What Holyrood could do now** offers sliders for the five taxes the Scottish Parliament controls: Scottish income tax on earnings and pensions (£20.3bn of liabilities), council tax (£3.3bn), non-domestic rates (£3.2bn), Land and Buildings Transaction Tax (£1.0bn) and Scottish Landfill Tax (£0.06bn). Together these are about 28% of revenue raised in Scotland.
-- **Full Georgist Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn). Cutting these would need powers held at Westminster, so this view is a thought experiment.
+- **Independent Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn), as if Scotland set all of its own taxes. Today these are set at Westminster, so this view is a what-if. It still uses GERS figures, which describe Scotland's finances as part of the UK; the revenue and spending of an independent Scotland could differ (see [Public spending context](#public-spending-context)).
 - North Sea revenue, non-tax revenue and the VAT refunds accounting item are kept as they are.
 - The result leads with the land value tax needed in pounds, then gives it as a share of land rent. In the Holyrood view, knock-on changes to UK taxes are shown but don't count against Holyrood's revenue.
 

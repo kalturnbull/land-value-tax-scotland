@@ -367,13 +367,13 @@
   const adjustable = (l) => l.group === "holyrood" || (swap.view === "full" && l.group === "uk");
   const VIEWNOTE = {
     holyrood: "Taxes the Scottish Parliament already controls. Cutting Scottish income tax is within its powers; replacing council tax and business rates with a land value tax would need new Scottish legislation but no new powers from Westminster.",
-    full: "Every tax raised in Scotland. Cutting UK taxes such as VAT and National Insurance would need powers held at Westminster, so this view is a thought experiment about full Georgism, not something Holyrood could do today.",
+    full: "Every tax raised in Scotland, as if Scotland set all of its own taxes. Today VAT, National Insurance and other UK taxes are set at Westminster, so this is a what-if, not something Holyrood could do now. Figures are from GERS, which describes Scotland as part of the UK; an independent Scotland's finances could differ.",
   };
   const cutLabel = (v) => (v ? `−${v}%` : "0%");
   function renderTaxList() {
     const list = $("taxlist");
     const rows = [];
-    const groups = swap.view === "full" ? [["holyrood", "Devolved taxes"], ["uk", "UK taxes (need Westminster powers)"]] : [["holyrood", "Devolved taxes"]];
+    const groups = swap.view === "full" ? [["holyrood", "Devolved taxes"], ["uk", "Taxes now set at Westminster"]] : [["holyrood", "Devolved taxes"]];
     for (const [g, title] of groups) {
       rows.push(el("div", { class: "taxgroup" }, title));
       for (const l of G.filter((x) => x.group === g)) {
@@ -387,7 +387,7 @@
     const fixed = G.filter((l) => !adjustable(l));
     const sumBy = (f) => fixed.filter(f).reduce((s, l) => s + l.amount, 0);
     rows.push(el("div", { class: "taxgroup" }, "Kept as they are"));
-    if (swap.view === "holyrood") rows.push(el("div", { class: "fixedrow" }, el("span", {}, "UK taxes (VAT, National Insurance, corporation tax and others; cut them in Full Georgist Scotland)"), el("span", {}, money(sumBy((l) => l.group === "uk")))));
+    if (swap.view === "holyrood") rows.push(el("div", { class: "fixedrow" }, el("span", {}, "UK taxes (VAT, National Insurance, corporation tax and others; cut them in Independent Scotland)"), el("span", {}, money(sumBy((l) => l.group === "uk")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "North Sea revenue"), el("span", {}, money(sumBy((l) => l.group === "northsea")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Non-tax revenue (operating surpluses of public bodies such as Scottish Water, interest and dividends)"), el("span", {}, money(sumBy((l) => l.group === "nontax")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "VAT refunds to public bodies (accounting item)"), el("span", {}, money(sumBy((l) => l.group === "accounting")))));
