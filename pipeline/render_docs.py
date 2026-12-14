@@ -31,8 +31,8 @@ page = f"""<!DOCTYPE html>
       <li><a href="index.html#spending">Spending</a></li>
       <li><a href="index.html#table">Councils</a></li>
       <li><a href="index.html#caveats">Limitations</a></li>
-      <li><a href="methodology.html" aria-current="page">Method</a></li>
       <li><a href="index.html#sources">Sources</a></li>
+      <li><a href="methodology.html" aria-current="page">Method</a></li>
     </ul>
   </div>
 </nav>
