@@ -406,10 +406,12 @@
     rows.push({ function: "Everything else", devolved: rest.reduce((s, x) => s + x.devolved, 0), reserved: rest.reduce((s, x) => s + x.reserved, 0) });
     const max = Math.max(...rows.map((x) => x.devolved + x.reserved));
     const DEV = "#2370cd", RES = "#ec8a3a";
+    // plain names for GERS's technical spending categories; the official name is shown underneath so figures can be matched to GERS
+    const PLAIN = { "Social protection": "Pensions, benefits and social care", "Public order and safety": "Police, courts, prisons and fire services" };
     $("spendbars").replaceChildren(
       ...rows.map((x) => el("div", { class: "srow" },
-        el("span", {}, x.function),
-        el("div", { class: "bar", role: "img", "aria-label": `${x.function}: devolved ${money(x.devolved)}, reserved ${money(x.reserved)}` },
+        el("span", {}, PLAIN[x.function] || x.function, ...(PLAIN[x.function] ? [el("span", { class: "gersname" }, `GERS: ${x.function}`)] : [])),
+        el("div", { class: "bar", role: "img", "aria-label": `${PLAIN[x.function] || x.function}: devolved ${money(x.devolved)}, reserved ${money(x.reserved)}` },
           ...[[x.devolved, DEV, "Devolved"], [x.reserved, RES, "Reserved"]].filter(([v]) => v > 0).map(([v, col, lab]) => { const s = el("span", { style: `width:${(100 * v) / max}%;background:${col}` }); s.title = `${lab} ${money(v)}`; return s; })),
         el("span", { class: "sv" }, money(x.devolved + x.reserved)))),
       el("div", { class: "keyrow" }, el("span", {}, el("i", { style: `background:${DEV}` }), "Devolved (Scottish Government and councils)"), el("span", {}, el("i", { style: `background:${RES}` }), "Reserved (UK Government)")),
