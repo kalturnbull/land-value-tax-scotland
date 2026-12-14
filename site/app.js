@@ -55,7 +55,8 @@
   };
 
   // ---------- colour (validated reference ramps: blue sequential; blue/red diverging, grey midpoint)
-  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const theme = document.documentElement.dataset.theme;
+  const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   const SEQ = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
   const NEG = ["#b52a2b", "#ec4647", "#f3a0a0"]; // strongest first
   const POS = ["#9dc8f7", "#338ced", "#0f4a96"];
