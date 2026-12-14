@@ -2,12 +2,9 @@ name: Fetch source data
 
 # Downloads the official open-data files listed in pipeline/sources.json
 # and commits them to data/raw/ on the branch that triggered the run.
+# Run it by hand from the Actions tab when sources change.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - pipeline/sources.json
-      - pipeline/fetch.py
 
 permissions:
   contents: write
