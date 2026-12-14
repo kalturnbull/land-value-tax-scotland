@@ -372,7 +372,7 @@
   const SWAP_COL = { holyrood: "#2370cd", uk: "#ec8a3a", lvt: "#3c9a5f", other: dark ? "#6b6b66" : "#b9b9b2" };
   const adjustable = (l) => l.group === "holyrood" || (swap.view === "full" && l.group === "uk");
   const VIEWNOTE = {
-    holyrood: "Taxes the Scottish Parliament already controls. Cutting Scottish income tax is within its powers; replacing council tax and business rates with a land value tax would need new Scottish legislation but no new powers from Westminster.",
+    holyrood: "Taxes the Scottish Parliament already controls. Holyrood can already replace council tax and business rates with a land value tax collected by councils, because local taxes are devolved; it would need a new Scottish law but no new powers. A national land value tax, paid to the Scottish Government, would need Westminster's agreement, so using one to cut Scottish income tax would mean either getting that agreement or councils raising more so the Scottish Government can cut its grants to them.",
     full: "Every tax raised in Scotland, as if Scotland set all of its own taxes. Today VAT, National Insurance and other UK taxes are set at Westminster, so this is a what-if, not something Holyrood could do now. This is the full Georgist idea: replace taxes on work, trade and buildings with a tax on land. The figures are today's taxes from GERS, which describes Scotland as part of the UK. They are not a forecast of an independent Scotland's budget, which would depend on choices such as defence, pensions and a share of UK debt.",
   };
   const cutLabel = (v) => (v ? `−${v}%` : "0%");
