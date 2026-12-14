@@ -182,6 +182,15 @@
   // ---------- render
   function render() {
     $("shareOut").textContent = `${Math.round(state.share * 100)}%`;
+    // mark the share that exactly replaces the selected taxes, so the plain swap is one move away
+    const repl = totals(state.scenario).replaced;
+    const even = repl ? Math.ceil(100 * shareNeeded(repl, state.scenario).x) : null;
+    const mk = $("shareMark");
+    mk.hidden = !(even && even <= 100);
+    if (!mk.hidden) mk.style.left = `calc(8px + (100% - 16px) * ${even / 100})`;
+    $("neutral").hidden = !repl;
+    $("neutral").textContent = even > 100 ? "Even 100% would not replace the selected taxes" : `Set to ${even}% (marked), which replaces the selected taxes exactly`;
+    $("neutral").disabled = even > 100;
     $("allowanceOut").textContent = state.allowance ? money(state.allowance) : "None";
 
     const res = new Map(C.map((c) => [c.code, calc(c)]));
@@ -324,6 +333,10 @@
       el("td", {}, "Scotland"), el("td", {}, money(T.base)), el("td", {}, money(T.revenue)), el("td", {}, `${money(lo.revenue)} – ${money(hi.revenue)}`),
       el("td", {}, money(T.replaced)), el("td", {}, money(T.net, { sign: true })), el("td", {}, money(T.net / pop, { sign: true })), el("td", {}, "")));
     $("tbl").replaceChildren(thead, tbody, tfoot);
+    const nShort = C.filter((c) => res.get(c.code).net < 0).length, nSur = C.length - nShort;
+    $("tablesummary").textContent = !nShort ? `At these settings, all ${C.length} councils have a surplus.`
+      : !nSur ? `At these settings, all ${C.length} councils have a shortfall.`
+      : `At these settings, ${nSur} ${nSur === 1 ? "council has" : "councils have"} a surplus and ${nShort} a shortfall.`;
     $("utilnote").hidden = !state.replaceNDR;
     $("utilnote").textContent = `Council figures leave out ${money(UTILITIES)} of business rates on national networks such as electricity, gas and rail. These are charged nationally, so they are counted only in the Scotland total.`;
     updateSwipeHint();
@@ -333,6 +346,17 @@
     $("swipehint").hidden = !(sc.scrollWidth > sc.clientWidth + 4);
   }
   addEventListener("resize", updateSwipeHint);
+  // the council table starts collapsed; links to it (the menu, a #table address) open it
+  function setTableOpen(open) {
+    $("tablebody").hidden = !open;
+    $("tabletoggle").setAttribute("aria-expanded", String(open));
+    $("tabletoggle").textContent = open ? "Hide the table" : `Show all ${C.length} councils`;
+    if (open) updateSwipeHint();
+  }
+  $("tabletoggle").addEventListener("click", () => setTableOpen($("tablebody").hidden));
+  document.querySelectorAll('a[href="#table"]').forEach((a) => a.addEventListener("click", () => setTableOpen(true)));
+  addEventListener("hashchange", () => { if (location.hash === "#table") setTableOpen(true); });
+  if (location.hash === "#table") setTableOpen(true);
 
   function select(code) { state.selected = state.selected === code ? null : code; render(); }
   // phones and tablets: map, details and settings are stacked, so bring the details into view after a pick
@@ -533,8 +557,6 @@
     el("p", {}, "This is an independent site for public information, currently in beta. It is not affiliated with the Scottish Government or any public body."),
   );
 
-  // the default settings replace council tax and business rates, so start at the share that replaces them exactly
-  $("share").value = Math.min(100, Math.ceil(100 * shareNeeded(totals("central").replaced, "central").x));
   read();
   // sections filled in by script (such as the sources footer) didn't exist when the browser first jumped to a #link
   if (/^#[\w-]+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView();
