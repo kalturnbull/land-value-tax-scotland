@@ -425,12 +425,5 @@
     el("p", {}, "This is an independent prototype for public information. It is not affiliated with the Scottish Government or any public body."),
   );
 
-  // phones: shorter intro, with the rest one tap away
-  if (matchMedia("(max-width:680px)").matches) {
-    const hdr = document.querySelector(".site-header"), btn = $("readmore");
-    hdr.classList.add("collapsed"); btn.hidden = false;
-    btn.addEventListener("click", () => { hdr.classList.remove("collapsed"); btn.hidden = true; btn.setAttribute("aria-expanded", "true"); });
-  }
-
   read();
 })();
