@@ -163,6 +163,20 @@ Income tax on landlords and LBTT are devolved. Corporation tax, capital gains ta
 
 The headline figures, the map, the council table and details, and the tax swap all include both effects. In the tax swap, part 1 scales with how much of council tax and business rates is cut, and part 2 leaves out any tax that is already cut. The optional land rent uplift below then applies only to the other taxes cut, so nothing is counted twice.
 
+## Who pays: can the tax be passed on?
+
+A common worry is that landlords would simply add a land value tax to rents. Economists broadly agree that, for a tax on land alone, they mostly can't. The amount of land is fixed, so a tax doesn't reduce how much is available, and landlords already charge what the market will bear. The tax is instead 'capitalised': buyers pay less for land that carries a tax, so the cost falls on whoever owns the land when the tax is introduced. Adam Smith made this point about taxes on ground rents (*The Wealth of Nations*, 1776, Book V, Chapter 2), and the Mirrlees Review reached the same view (*Tax by Design*, 2011, chapter 16).
+
+The evidence on business rates points the same way, even though rates fall on buildings as well as land: a £1 change in rates was followed by a 45p to 85p opposite change in rents within two years (Bond, Denny, Hall and McCluskey, 1996; see Knock-on effects above). Tenants also pay council tax today, so replacing it with a land value tax on owners would leave them better off. In market lets the site assumes rents rise to take back part of that saving (60% on the central estimate); social tenants keep all of it.
+
+The caveats are about timing and contracts, not the principle:
+
+- Many commercial leases make the tenant responsible for all taxes on the property, so a tenant could carry the cost until the lease is renegotiated or the rent is reviewed.
+- Rents change slowly while leases run, so the shift to owners takes time.
+- The fall in land prices is a one-off loss for today's owners, including home owners with mortgages. This is the main argument for phasing a land value tax in and for transitional relief.
+
+The site's revenue figures do not depend on who ends up paying. They estimate the land rent available to tax.
+
 ## Who could bring in a land value tax today
 
 **A local land value tax is within Holyrood's powers now.** Under the Scotland Act 1998, tax is mostly reserved to Westminster, but local taxes that pay for council spending are devolved. The Scottish Parliament could therefore pass a law replacing council tax and business rates with a land value tax collected by councils, without asking Westminster. It has used this power before: the Visitor Levy (Scotland) Act 2024 created a new local tax.
