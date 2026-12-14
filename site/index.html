@@ -98,10 +98,14 @@
 
   <section id="table" class="tablecard">
     <h2>All councils</h2>
+    <p class="tablesummary" id="tablesummary" aria-live="polite"></p>
+    <button type="button" class="btn" id="tabletoggle" aria-expanded="false" aria-controls="tablebody">Show all 32 councils</button>
+    <div id="tablebody" hidden>
     <p class="note">Using the policy settings above. Net change is what the area's land would raise, minus the taxes it replaces and any fall in other taxes on land: a minus is a shortfall, a plus a surplus. Click a column heading to sort, or a row to see that council's details.</p>
     <p class="note" id="utilnote" hidden></p>
     <p class="note swipehint" id="swipehint" hidden>Swipe sideways to see all eight columns →</p>
     <div class="tablescroll" id="tablescroll"><table id="tbl"></table></div>
+    </div>
   </section>
 
   <section id="swap" class="swapcard">

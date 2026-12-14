@@ -208,3 +208,5 @@ html{scroll-padding-top:60px}
 .legend .lt{font-size:.78rem;color:var(--ink2);margin-bottom:4px}
 /* tax swap on phones: name on its own line, slider and amount below */
 @media (max-width:520px){.taxrow{grid-template-columns:minmax(0,1fr) 64px}.taxrow .tl{grid-column:1 / -1}}
+.tablesummary{margin:.3em 0 0}
+#tabletoggle{margin:8px 0 4px}

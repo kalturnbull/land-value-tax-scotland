@@ -324,6 +324,10 @@
       el("td", {}, "Scotland"), el("td", {}, money(T.base)), el("td", {}, money(T.revenue)), el("td", {}, `${money(lo.revenue)} – ${money(hi.revenue)}`),
       el("td", {}, money(T.replaced)), el("td", {}, money(T.net, { sign: true })), el("td", {}, money(T.net / pop, { sign: true })), el("td", {}, "")));
     $("tbl").replaceChildren(thead, tbody, tfoot);
+    const nShort = C.filter((c) => res.get(c.code).net < 0).length, nSur = C.length - nShort;
+    $("tablesummary").textContent = !nShort ? `At these settings, all ${C.length} councils have a surplus.`
+      : !nSur ? `At these settings, all ${C.length} councils have a shortfall.`
+      : `At these settings, ${nSur} ${nSur === 1 ? "council has" : "councils have"} a surplus and ${nShort} a shortfall.`;
     $("utilnote").hidden = !state.replaceNDR;
     $("utilnote").textContent = `Council figures leave out ${money(UTILITIES)} of business rates on national networks such as electricity, gas and rail. These are charged nationally, so they are counted only in the Scotland total.`;
     updateSwipeHint();
@@ -333,6 +337,17 @@
     $("swipehint").hidden = !(sc.scrollWidth > sc.clientWidth + 4);
   }
   addEventListener("resize", updateSwipeHint);
+  // the council table starts collapsed; links to it (the menu, a #table address) open it
+  function setTableOpen(open) {
+    $("tablebody").hidden = !open;
+    $("tabletoggle").setAttribute("aria-expanded", String(open));
+    $("tabletoggle").textContent = open ? "Hide the table" : `Show all ${C.length} councils`;
+    if (open) updateSwipeHint();
+  }
+  $("tabletoggle").addEventListener("click", () => setTableOpen($("tablebody").hidden));
+  document.querySelectorAll('a[href="#table"]').forEach((a) => a.addEventListener("click", () => setTableOpen(true)));
+  addEventListener("hashchange", () => { if (location.hash === "#table") setTableOpen(true); });
+  if (location.hash === "#table") setTableOpen(true);
 
   function select(code) { state.selected = state.selected === code ? null : code; render(); }
   // phones and tablets: map, details and settings are stacked, so bring the details into view after a pick
