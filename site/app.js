@@ -36,13 +36,14 @@
     const resRent = Math.max(s.residential[1] - exemptPerHome * y * c.dwellings, 0);
     const ndRent = s.non_domestic[1];
     const ruralRent = state.exemptRural ? 0 : s.agricultural[1] + s.other_rural[1];
-    const base = resRent + ndRent + ruralRent;
+    const vdRent = s.vacant_derelict[1];
+    const base = resRent + ndRent + ruralRent + vdRent;
     const revenue = base * state.share;
     const replaced = (state.replaceCT ? c.council_tax : 0) + (state.replaceNDR ? c.ndr_income : 0);
-    const landValue = s.residential[0] + s.non_domestic[0] + s.agricultural[0] + s.other_rural[0];
+    const landValue = s.residential[0] + s.non_domestic[0] + s.agricultural[0] + s.other_rural[0] + s.vacant_derelict[0];
     return {
       base, revenue, replaced, net: revenue - replaced,
-      parts: { Homes: resRent * state.share, "Business and other non-domestic": ndRent * state.share, "Farmland and rural": ruralRent * state.share },
+      parts: { Homes: resRent * state.share, "Business and other non-domestic": ndRent * state.share, "Farmland and rural": ruralRent * state.share, "Vacant and derelict land": vdRent * state.share },
       landValue, lph: s.land_per_home,
     };
   }
@@ -171,7 +172,7 @@
     );
   }
 
-  const COLORS3 = ["#2370cd", "#ec8a3a", "#3c9a5f"];
+  const COLORS3 = ["#2370cd", "#ec8a3a", "#3c9a5f", "#8a5cc2"];
   function renderDetail(res) {
     const d = $("detail");
     const c = C.find((x) => x.code === state.selected);
@@ -195,18 +196,20 @@
         ["Per person", money(r.net / c.population, { sign: true })],
       ]),
       el("h3", {}, "Where the land value tax comes from"),
-      el("div", { class: "bar", role: "img", "aria-label": parts.map(([k, v]) => `${k} ${money(v)}`).join(", ") }, ...parts.filter(([, v]) => v > 0).map(([, v], i) => el("span", { style: `width:${(100 * v) / sum}%;background:${COLORS3[i]}` }))),
+      el("div", { class: "bar", role: "img", "aria-label": parts.map(([k, v]) => `${k} ${money(v)}`).join(", ") }, ...parts.map(([, v], i) => [v, COLORS3[i]]).filter(([v]) => v > 0).map(([v, col]) => el("span", { style: `width:${(100 * v) / sum}%;background:${col}` }))),
       el("div", { class: "keyrow" }, ...parts.map(([k, v], i) => el("span", {}, el("i", { style: `background:${COLORS3[i]}` }), `${k} ${money(v)}`))),
       el("h3", {}, "Inputs"),
       dl([
         ["Average house price", money(c.avg_price)],
         ["Est. land value per home", money(r.lph)],
         ["Land share of price", pct(r.lph / c.avg_price)],
+        ["Average floor area per home", `${Math.round(c.floor_m2)} m² (${pct(c.flat_share)} flats)`],
         ["Council tax (est. billed)", money(c.council_tax)],
         ["Band D charge", money(c.band_d)],
         ["Business rates income", money(c.ndr_income)],
         ["Rateable value 2026", money(c.rateable_value)],
         ["Farmland (est.)", `${Math.round((c.ag_ha.arable + c.ag_ha.pasture + c.ag_ha.rough) / 100).toLocaleString("en-GB")} km²`],
+        ["Vacant and derelict land in towns", `${c.vacant_derelict_ha.toLocaleString("en-GB")} ha`],
       ]),
     );
   }
@@ -301,7 +304,8 @@
     rows.push(el("div", { class: "taxgroup" }, "Kept as they are"));
     if (swap.view === "holyrood") rows.push(el("div", { class: "fixedrow" }, el("span", {}, "UK taxes (VAT, National Insurance and others)"), el("span", {}, money(sumBy((l) => l.group === "uk")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "North Sea revenue"), el("span", {}, money(sumBy((l) => l.group === "northsea")))));
-    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Non-tax receipts and accounting items"), el("span", {}, money(sumBy((l) => l.group === "nontax" || l.group === "accounting")))));
+    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Non-tax revenue (operating surpluses of public bodies such as Scottish Water, interest and dividends)"), el("span", {}, money(sumBy((l) => l.group === "nontax")))));
+    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "VAT refunds to public bodies (accounting item)"), el("span", {}, money(sumBy((l) => l.group === "accounting")))));
     list.replaceChildren(...rows);
   }
   function renderSwap() {
@@ -390,7 +394,7 @@
   const f = $("sources");
   f.replaceChildren(
     el("h2", {}, "Sources and licences"),
-    el("p", {}, `Built ${model.generated} from official open data. Contains public sector information licensed under the Open Government Licence v3.0. Boundaries: Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024. Farmland prices: Strutt & Parker Scottish Farmland Market Review (February 2026) and Scottish Land Commission Rural Land Market Data Report 2025.`),
+    el("p", {}, `Built ${new Date(model.generated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} from official open data. Contains public sector information licensed under the Open Government Licence v3.0. Boundaries: Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024. Farmland prices: Strutt & Parker Scottish Farmland Market Review (February 2026) and Scottish Land Commission Rural Land Market Data Report 2025.`),
     el("ul", {}, ...model.sources.map((s) => el("li", {}, el("a", { href: s.page }, s.title), ` (${s.publisher})`)), el("li", {}, el("a", { href: model.gers.source }, `Government Expenditure and Revenue Scotland ${model.gers.year}`), " (Scottish Government)")),
     el("p", {}, "This is an independent prototype for public information. It is not affiliated with the Scottish Government or any public body."),
   );

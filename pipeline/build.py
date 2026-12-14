@@ -1,7 +1,8 @@
 """Build council-area land value estimates for the website.
 
 Reads the official files in data/raw/ (see pipeline/sources.json), the hand-transcribed
-tables in data/manual/, and the assumptions in pipeline/assumptions.json. Writes:
+tables in data/manual/, the council-level EPC summary in data/processed/epc_floor_area.csv
+(made by pipeline/epc_summary.py), and the assumptions in pipeline/assumptions.json. Writes:
   data/processed/councils.csv     one row per council, central estimates, for inspection
   site/data/model.json            everything the website needs (all three scenarios)
 
@@ -12,6 +13,8 @@ import csv, datetime, json, math, pathlib, re
 import openpyxl
 from shapely.geometry import shape, mapping
 
+from ods import read_ods
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW, MANUAL = ROOT / "data" / "raw", ROOT / "data" / "manual"
 SCEN = ("low", "central", "high")
@@ -21,7 +24,7 @@ def norm(name):
     n = str(name).lower().replace("&", "and")
     n = re.sub(r"\(.*?\)|\*|\[.*?\]", "", n)
     n = re.sub(r"\s+", " ", n).strip()
-    return {"edinburgh, city of": "city of edinburgh", "eilean siar": "na h-eileanan siar"}.get(n, n)
+    return {"edinburgh, city of": "city of edinburgh", "edinburgh city": "city of edinburgh", "eilean siar": "na h-eileanan siar"}.get(n, n)
 
 
 def rows(path, sheet):
@@ -29,9 +32,9 @@ def rows(path, sheet):
     return [list(r) for r in wb[sheet].iter_rows(values_only=True)]
 
 
-def read_manual(name, col):
+def read_manual(name, col, folder=MANUAL):
     out = {}
-    with open(MANUAL / name) as f:
+    with open(folder / name) as f:
         for r in csv.DictReader(line for line in f if not line.startswith("#")):
             out[norm(r["council"])] = float(r[col])
     return out
@@ -100,6 +103,35 @@ def main():
     put("population", read_manual("population.csv", "population"), "population")
     put("area_ha", {c: v * 100 for c, v in read_manual("land_area.csv", "area_km2").items()}, "area")
 
+    # --- floor area per home: EPC means by type, weighted by the whole-stock flat share (SHCS 2022-2024 Table 4)
+    PROC = ROOT / "data" / "processed"
+    put("epc_house_m2", read_manual("epc_floor_area.csv", "house_mean_m2", PROC), "EPC house floor area")
+    put("epc_flat_m2", read_manual("epc_floor_area.csv", "flat_mean_m2", PROC), "EPC flat floor area")
+    put("epc_certificates", read_manual("epc_floor_area.csv", "certificates", PROC), "EPC certificates")
+    put("epc_flat_share", read_manual("epc_floor_area.csv", "flat_share_in_epc", PROC), "EPC flat share")
+    t = read_ods(RAW / "shcs_la_tables_2022_2024.ods")["Table_4"]
+    h = header_index(t, "Local Authority")
+    put("flat_share", {norm(r[0]): float(str(r[1]).rstrip("%")) / 100 for r in t[h + 1:] if r and r[0] and norm(r[0]) in councils}, "SHCS flat share")
+    for d in councils.values():
+        d["floor_m2"] = d["flat_share"] * d["epc_flat_m2"] + (1 - d["flat_share"]) * d["epc_house_m2"]
+
+    # --- vacant and derelict land in settlements (SVDLS 2025): urban vacant (Table 2) + derelict in settlements (Table 7)
+    VD = A["vacant_derelict"]
+    pa = {norm(k): norm(v) for k, v in VD["planning_authority_to_council"].items()}
+    sv = read_ods(RAW / "svdls_2025_tables.ods")
+    def by_council(table, col):
+        t = sv[table]; h = header_index(t, "Planning Authority"); out = {c: 0.0 for c in councils}
+        for r in t[h + 1:]:
+            if r and r[0] and norm(r[0]) != "scotland":
+                out[pa.get(norm(r[0]), norm(r[0]))] += float(r[col] or 0)
+        assert len(out) == 32, sorted(set(out) - set(councils))
+        return out
+    t2 = sv["Table_2"][header_index(sv["Table_2"], "Planning Authority")]
+    t7 = sv["Table_7"][header_index(sv["Table_7"], "Planning Authority")]
+    assert t2[4].startswith("Urban Vacant Land") and "Area" in t2[4] and t7[1].startswith("In Settlements") and "Area" in t7[1], (t2, t7)
+    put("urban_vacant_ha", by_council("Table_2", 4), "urban vacant land")
+    put("derelict_settlement_ha", by_council("Table_7", 1), "derelict land in settlements")
+
     # --- agricultural land by census sub-region (JAC 2025 Table 16), shared out by rural area
     t = rows(RAW / "agri_census_2025.xlsx", "Table_16")
     h = header_index(t, "Land use by category")
@@ -132,11 +164,14 @@ def main():
 
     # --- valuation, three scenarios
     R, N, G, O = A["residential"], A["non_domestic"], A["agricultural"], A["other_rural"]
+    cost = R["rebuild_cost_per_m2"]
     acre = G["acres_per_hectare"]
     for c, d in councils.items():
         d["scenarios"] = {}
         for i, s in enumerate(SCEN):
-            building = R["floor_area_m2"][s] * R["rebuild_cost_per_m2"][s] * (1 - R["depreciation"][s])
+            fs = d["flat_share"]
+            building = (R["floor_area"]["factor"][s] * (1 - R["depreciation"][s])
+                        * (fs * d["epc_flat_m2"] * cost["flat"][s] + (1 - fs) * d["epc_house_m2"] * cost["house"][s]))
             land_per_home = max(d["avg_price"] - building, d["avg_price"] * R["min_land_share"][s])
             res_cap = land_per_home * d["dwellings"]
             res_rent = res_cap * R["rent_yield"][s]
@@ -149,12 +184,15 @@ def main():
             ag_rent = ag_cap * G["rent_yield"][s]
             or_cap = d["other_rural_ha"] * O["value_per_ha"][s]
             or_rent = or_cap * O["rent_yield"][s]
+            vd_cap = (d["urban_vacant_ha"] + d["derelict_settlement_ha"]) * land_per_home * VD["homes_per_ha"] * VD["value_share"][s]
+            vd_rent = vd_cap * R["rent_yield"][s]
             d["scenarios"][s] = {
                 "land_per_home": round(land_per_home),
                 "residential": [round(res_cap), round(res_rent)],
                 "non_domestic": [round(nd_cap), round(nd_rent)],
                 "agricultural": [round(ag_cap), round(ag_rent)],
                 "other_rural": [round(or_cap), round(or_rent)],
+                "vacant_derelict": [round(vd_cap), round(vd_rent)],
             }
 
     # --- geometry: simplify and project to SVG coordinates (simple equirectangular at 57N)
@@ -186,6 +224,8 @@ def main():
             "rateable_value": round(d["rateable_value"]), "nd_properties": int(d["nd_properties"]),
             "ag_ha": {k: round(d[f"ag_{k}_ha"]) for k in ("arable", "pasture", "rough")},
             "other_rural_ha": round(d["other_rural_ha"]),
+            "floor_m2": round(d["floor_m2"], 1), "flat_share": d["flat_share"], "epc_certificates": int(d["epc_certificates"]),
+            "vacant_derelict_ha": round(d["urban_vacant_ha"] + d["derelict_settlement_ha"]),
             "price_region": d["price_region"],
             "scenarios": d["scenarios"],
         })
@@ -206,6 +246,8 @@ def main():
         "ndr_year": ndr_year,
         "sources": json.loads((ROOT / "pipeline" / "sources.json").read_text())["sources"],
         "retrieved": {k: v["retrieved"] for k, v in manifest.items()},
+        "epc": {"page": "https://data.gov.scot/dataset/domestic_energy_performance_certificates___dataset_to_q1_2026", "period": "Q4 2016 to Q3 2026",
+                "certificates_used": int(sum(d["epc_certificates"] for d in councils.values()))},
         "assumptions": A,
         "councils": out,
         "inset": inset_box,
@@ -220,20 +262,24 @@ def main():
     with open(ROOT / "data" / "processed" / "councils.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["code", "council", "population", "dwellings", "area_ha", "avg_price", "council_tax_est", "ndr_income", "rateable_value_2026",
-                    "land_per_home_central", "residential_land_value_central", "non_domestic_land_value_central", "agricultural_land_value_central", "other_rural_land_value_central",
+                    "floor_m2", "flat_share", "vacant_derelict_ha",
+                    "land_per_home_central", "residential_land_value_central", "non_domestic_land_value_central", "agricultural_land_value_central", "other_rural_land_value_central", "vacant_derelict_land_value_central",
                     "annual_land_rent_low", "annual_land_rent_central", "annual_land_rent_high"])
         for o in out:
             sc = o["scenarios"]
             rent = {s: sum(v[1] for k, v in sc[s].items() if k != "land_per_home") for s in SCEN}
             cen = sc["central"]
             w.writerow([o["code"], o["name"], o["population"], o["dwellings"], o["area_ha"], o["avg_price"], o["council_tax"], o["ndr_income"], o["rateable_value"],
-                        cen["land_per_home"], cen["residential"][0], cen["non_domestic"][0], cen["agricultural"][0], cen["other_rural"][0],
+                        o["floor_m2"], o["flat_share"], o["vacant_derelict_ha"],
+                        cen["land_per_home"], cen["residential"][0], cen["non_domestic"][0], cen["agricultural"][0], cen["other_rural"][0], cen["vacant_derelict"][0],
                         rent["low"], rent["central"], rent["high"]])
 
     # --- console summary
+    dw = sum(o["dwellings"] for o in out)
+    print(f"Floor area per home (dwelling-weighted) {sum(o['floor_m2'] * o['dwellings'] for o in out) / dw:.1f} m2; vacant and derelict land in settlements {sum(o['vacant_derelict_ha'] for o in out):,} ha")
     print(f"Council tax billed {billed_total/1e9:.2f}bn (scale factor {k:.3f}); NDR income {ndr_year}: {sum(o['ndr_income'] for o in out)/1e9:.2f}bn")
     for s in SCEN:
-        tot = {k: sum(o["scenarios"][s][k][0] for o in out) for k in ("residential", "non_domestic", "agricultural", "other_rural")}
+        tot = {k: sum(o["scenarios"][s][k][0] for o in out) for k in ("residential", "non_domestic", "agricultural", "other_rural", "vacant_derelict")}
         rent = {k: sum(o["scenarios"][s][k][1] for o in out) for k in tot}
         print(f"{s:8s} capital " + "  ".join(f"{k} £{v/1e9:,.0f}bn" for k, v in tot.items()) + f"  | annual rent £{sum(rent.values())/1e9:.1f}bn (" + ", ".join(f"{k} {v/1e9:.2f}" for k, v in rent.items()) + ")")
 

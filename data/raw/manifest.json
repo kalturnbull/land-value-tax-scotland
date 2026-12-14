@@ -54,5 +54,19 @@
     "retrieved": "2026-12-14T00:50:56+00:00",
     "sha256": "53711a0501b392530025f7af58dc92e24245e74ad7ca5d59c38d5acfc40b233d",
     "url": "https://nrscotland.gov.uk/media/yzmpdfgd/household-est-25-data.xlsx"
+  },
+  "shcs_la_tables_2022_2024": {
+    "bytes": 181099,
+    "file": "shcs_la_tables_2022_2024.ods",
+    "retrieved": "2026-12-14T12:27:21+00:00",
+    "sha256": "9c11c712ae71b59fae4041386d2c2f3b7553e359389cbf748c6fb6189d1ce4b3",
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/06/scottish-house-condition-survey-local-authority-tables-2022-2024/documents/tables/tables/govscot%3Adocument/LA_Tables_2024.ods"
+  },
+  "svdls_2025": {
+    "bytes": 111832,
+    "file": "svdls_2025_tables.ods",
+    "retrieved": "2026-12-14T12:27:21+00:00",
+    "sha256": "7caf8ab7d129d18ce92ea24718caaea06ec3f7f128d2dd7e9873472f84c712f9",
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/09/scottish-vacant-and-derelict-land-survey-2025/documents/scottish-vacant-and-derelict-land-survey-2025---tables/scottish-vacant-and-derelict-land-survey-2025---tables/govscot%3Adocument/SVDLS_2025_Tables.ods"
   }
 }

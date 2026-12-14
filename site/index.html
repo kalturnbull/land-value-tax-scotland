@@ -13,7 +13,10 @@
   <div class="wrap">
     <p class="eyebrow">Prototype · estimates, not tax bills</p>
     <h1>What could a land value tax raise in Scotland?</h1>
-    <p class="lede">A land value tax charges the value of land itself, not the buildings on it. This map estimates the annual rental value of land in each council area from official open data, and lets you test how much a tax on it could raise and what it could replace.</p>
+    <p class="lede">Every piece of land has an unimproved value: the yearly rent its location and natural resources could earn, regardless of any buildings. A Land Value Tax (LVT) is the idea that this value should go to the public, because the landowner didn't create the land or the demand that makes it valuable.</p>
+    <p class="lede">LVT is a rare kind of tax because it actually incentivises productivity. If landowners can no longer build wealth just by holding land, they are more inclined to improve it, for example by building houses.</p>
+    <p class="lede">Economist Henry George argued that LVT could raise enough public revenue to replace all other forms of tax. Whether this 'single tax' approach is possible in modern times is up for debate.</p>
+    <p class="lede">This site estimates what LVT could raise in Scotland, and how far it could go towards replacing other taxes.</p>
     <nav class="links"><a href="methodology.html">How we calculated this</a> · <a href="#swap">Swap other taxes</a> · <a href="#spending">Spending</a> · <a href="#table">Data table</a> · <a href="https://github.com/kalturnbull/land-value-tax-scotland">Code and data</a></nav>
   </div>
 </header>
@@ -92,7 +95,7 @@
           <label class="check"><input type="checkbox" id="upliftOn"> Land rents rise when other taxes are cut</label>
           <label for="uplift" class="upl">Share of each £1 of tax cut that becomes extra land rent <output id="upliftOut">50%</output></label>
           <input type="range" id="uplift" min="0" max="100" step="5" value="50" disabled>
-          <p class="hint">Georgists argue that taxes on work and trade end up reducing land rents, so cutting them raises rents ("all taxes come out of rent"). Economists dispute how large this effect is. Off by default. <a href="methodology.html#optional-land-rent-uplift">Why</a></p>
+          <p class="hint">Georgists argue that taxes on work and trade end up reducing land rents, so cutting them raises rents ('all taxes come out of rent'). Economists dispute how large this effect is. Off by default. <a href="methodology.html#optional-land-rent-uplift">Why</a></p>
         </fieldset>
       </div>
       <div>
@@ -100,6 +103,16 @@
         <div id="swapbars" class="swapbars"></div>
       </div>
     </div>
+    <aside class="resourcerent" aria-labelledby="rr-h">
+      <h3 id="rr-h">Rent Scotland already collects from land and natural resources</h3>
+      <p>Some public revenue already works like a Georgist charge on land or natural resources, though none of it is a land value tax:</p>
+      <ul>
+        <li><strong>North Sea oil and gas:</strong> £3.2bn in 2025-26 (GERS, geographical share). Taxes on extracting a natural resource, so economists treat them as resource rent.</li>
+        <li><strong>Crown Estate Scotland:</strong> leases of the seabed, foreshore and rural estates. Its net revenue profit was about £131m in 2024-25, and it goes to the Scottish Government.</li>
+        <li><strong>ScotWind:</strong> the 2022 auction of seabed areas for offshore wind raised £755m in one-off option fees, which the Scottish Government is spending over several years.</li>
+      </ul>
+      <p class="note">These stay as they are in the swap. <a href="methodology.html#rent-scotland-already-collects">Sources</a></p>
+    </aside>
   </section>
 
 
@@ -109,6 +122,15 @@
     <div id="spendstats" class="stats"></div>
     <div id="spendbars" class="spendbars"></div>
     <p class="note">GERS estimates spending in Scotland and for Scotland's share of UK-wide services such as defence and debt interest. Its figures describe Scotland's finances as part of the UK and are debated, particularly in the independence debate, because several items are allocated by population or other estimates rather than measured. See <a href="methodology.html#public-spending-context">the methodology</a>.</p>
+    <aside class="resourcerent" aria-labelledby="borrow-h">
+      <h3 id="borrow-h">What about borrowing?</h3>
+      <ul>
+        <li><strong>The £25.3bn gap</strong> between spending and revenue is Scotland's notional deficit. In practice it is met by UK government borrowing.</li>
+        <li><strong>Holyrood's own borrowing is tightly capped.</strong> Under the Fiscal Framework it can borrow about £0.5bn a year for capital investment, and smaller amounts for day-to-day spending only to cover cash flow or forecast errors. It could not borrow to fill a gap left by a tax swap, so how reliably a land value tax raises money matters as much as how much it raises.</li>
+        <li><strong>Land value capture</strong> is a Georgist alternative: new roads, railways and other public investment raise the value of nearby land, and a land value tax recovers part of that rise for the public purse.</li>
+      </ul>
+      <p class="note"><a href="methodology.html#borrowing">Sources</a></p>
+    </aside>
   </section>
 
   <section id="table" class="tablecard">
@@ -122,11 +144,16 @@
     <h2>What would make this more accurate</h2>
     <div class="acc">
       <div>
-        <h3>Open data we can add next</h3>
+        <h3>Open data</h3>
+        <p class="note">Added in December 2026:</p>
         <ul>
-          <li><strong>Energy performance certificates</strong> give real floor areas for homes, replacing our single house-size assumption.</li>
-          <li><strong>House condition survey tables</strong> show the mix of flats, houses and older homes in each council.</li>
-          <li><strong>Vacant and derelict land survey</strong>: 8,591 hectares, mostly paying no property tax today, that would pay a land value tax.</li>
+          <li><strong>Energy performance certificates</strong>: real floor areas from 1.3 million homes, replacing our single house-size assumption.</li>
+          <li><strong>House condition survey tables</strong>: the mix of flats and houses in each council, so each is costed separately.</li>
+          <li><strong>Vacant and derelict land survey</strong>: about 5,000 hectares in towns, mostly paying no property tax today, now in the tax base.</li>
+        </ul>
+        <p class="note">Still to add:</p>
+        <ul>
+          <li><strong>Age of homes</strong>, so building depreciation can vary by council.</li>
           <li><strong>Neighbourhood data</strong> for a data-zone version of the map.</li>
         </ul>
       </div>
