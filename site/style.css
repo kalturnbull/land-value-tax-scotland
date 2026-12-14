@@ -126,7 +126,6 @@ tr.total td{font-weight:700}
 .srow{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 70px;gap:10px;align-items:center;padding:4px 0;font-size:.86rem}
 .srow .sv{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .srow .bar{height:14px;margin:0}
-.srow .gersname{display:block;font-size:.75rem;color:var(--ink3);line-height:1.3}
 @media (max-width:600px){.srow{grid-template-columns:minmax(0,1fr) 64px}.srow .bar{grid-column:1 / -1;order:3}}
 .acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:860px){.acc{grid-template-columns:1fr}}

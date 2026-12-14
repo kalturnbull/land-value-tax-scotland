@@ -135,6 +135,8 @@ The 'Where the money goes' panel shows total managed expenditure for Scotland in
 
 It is there for context only.
 
+Two category names are simplified from GERS: "Pensions, benefits and social care" is GERS "Social protection", and "Police, courts, prisons and fire services" is GERS "Public order and safety".
+
 ### Borrowing
 
 The gap between spending and revenue (−£25.3bn in 2025-26) is a notional deficit. Scotland's share of public spending is funded through the UK, so in practice the gap is met by UK government borrowing.
