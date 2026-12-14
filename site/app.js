@@ -362,7 +362,12 @@
 
   // ---------- tax swap (Scotland-wide, GERS 2025-26)
   const G = model.gers.lines;
-  const swap = { view: "holyrood", cuts: Object.fromEntries(G.map((l) => [l.id, 0])), upliftOn: false, uplift: 0.5 };
+  const swap = { view: "holyrood", cuts: Object.fromEntries(G.map((l) => [l.id, 0])), upliftOn: false, uplift: 0.5, deficit: 0 };
+  // GERS deficit and GDP, for the Independent Scotland view's deficit slider
+  const GERS_SPEND = model.gers.spending.reduce((s, x) => s + x.devolved + x.reserved, 0);
+  const GERS_DEFICIT = GERS_SPEND - G.reduce((s, l) => s + l.amount, 0);
+  const GERS_GDP = GERS_DEFICIT / (-model.gers.net_fiscal_balance_pct_gdp / 100);
+  const pctGdp = (v) => `${((100 * v) / GERS_GDP).toFixed(1)}% of GDP`;
   const SWAP_COL = { holyrood: "#2370cd", uk: "#ec8a3a", lvt: "#3c9a5f", other: dark ? "#6b6b66" : "#b9b9b2" };
   const adjustable = (l) => l.group === "holyrood" || (swap.view === "full" && l.group === "uk");
   const VIEWNOTE = {
@@ -399,50 +404,59 @@
     // council tax and business rates feed knock-on part 1; the optional switch covers the other taxes cut
     const cutProperty = GL.council_tax * cutFrac.council_tax + GL.ndr * cutFrac.ndr;
     const k = swap.upliftOn ? swap.uplift : 0;
+    // Independent Scotland view only: part of the deficit to close, on top of replacing the taxes cut
+    const dcut = swap.view === "full" ? swap.deficit * GERS_DEFICIT : 0;
+    const tgt = cut + dcut;
     const need = (sc) => {
       // Holyrood view: only devolved taxes count against Holyrood's budget; UK tax changes are shown separately
-      const n = shareNeeded(cut, sc, { rct: cutFrac.council_tax, rnd: cutFrac.ndr, cut: cutFrac, devolvedOnly: swap.view === "holyrood" }, k * (cut - cutProperty));
-      const share = cut ? n.x : 0, used = Math.min(share, 1);
-      return { avail: n.net1, gross: n.base, share, needed: used * n.base, knock: cut ? n.knockAt(used) : 0, uk: cut && swap.view === "holyrood" ? n.ukAt(used) : 0 };
+      const n = shareNeeded(tgt, sc, { rct: cutFrac.council_tax, rnd: cutFrac.ndr, cut: cutFrac, devolvedOnly: swap.view === "holyrood" }, k * (cut - cutProperty));
+      const share = tgt ? n.x : 0, used = Math.min(share, 1);
+      return { avail: n.net1, gross: n.base, share, needed: used * n.base, knock: tgt ? n.knockAt(used) : 0, uk: tgt && swap.view === "holyrood" ? n.ukAt(used) : 0 };
     };
     const r = need(state.scenario), lo = need("low"), hi = need("high");
     const total = G.reduce((s, l) => s + l.amount, 0);
     const pop = C.reduce((s, c) => s + c.population, 0);
     const dl = (rows) => el("dl", {}, ...rows.flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)]));
+    const short = Math.max(tgt - r.avail, 0);
+    const what = cut && dcut ? `replace these cuts in full and close ${money(dcut)} of the deficit` : dcut ? `close ${money(dcut)} of the deficit` : "replace these cuts in full";
     let verdict;
-    if (!cut) verdict = "Move a slider to cut a tax.";
-    else if (r.share <= 1) verdict = `A land value tax raising ${money(r.needed)} a year, ${pct(r.share)} of Scotland's land rent, would replace these cuts in full` + (swap.view === "holyrood" ? `, keeping Holyrood's revenue the same.` : `, keeping total revenue the same.`);
-    else verdict = `Land rent on these assumptions (${money(r.gross)} a year, or ${money(r.avail)} after knock-on effects on other taxes) is not enough. A full land value tax would leave a gap of ${money(cut - r.avail)} a year.`;
+    if (!tgt) verdict = swap.view === "full" ? "Move a slider to cut a tax or close part of the deficit." : "Move a slider to cut a tax.";
+    else if (r.share <= 1) verdict = `A land value tax raising ${money(r.needed)} a year, ${pct(r.share)} of Scotland's land rent, would ${what}` + (swap.view === "holyrood" ? `, keeping Holyrood's revenue the same.` : dcut ? `.` : `, keeping total revenue the same.`);
+    else verdict = `Land rent on these assumptions (${money(r.gross)} a year, or ${money(r.avail)} after knock-on effects on other taxes) is not enough. A full land value tax would leave a gap of ${money(short)} a year.`;
+    const deficitAfter = GERS_DEFICIT - dcut + short;
     $("swapresult").replaceChildren(el("div", { class: "swapres" },
       el("div", { class: "k note" }, "Land value tax needed a year"),
-      el("div", { class: "bignum" }, !cut ? "–" : r.share <= 1 ? money(r.needed) : "Not enough"),
-      el("div", { class: "note" }, cut ? `${r.share <= 1 ? pct(r.share) : "Over 100%"} of land rent (range ${sharePct(hi.share)} generous to ${sharePct(lo.share)} cautious)` : ""),
+      el("div", { class: "bignum" }, !tgt ? "–" : r.share <= 1 ? money(r.needed) : "Not enough"),
+      el("div", { class: "note" }, tgt ? `${r.share <= 1 ? pct(r.share) : "Over 100%"} of land rent (range ${sharePct(hi.share)} generous to ${sharePct(lo.share)} cautious)` : ""),
       el("p", { class: "verdict" }, verdict),
       dl([
         ["Taxes cut", money(cut)],
         ["Per person", money(cut / pop)],
         ["Land rent available", money(r.gross)],
         ...(k ? [["of which extra rent from other tax cuts", money(k * (cut - cutProperty))]] : []),
-        ...(cut ? [[swap.view === "holyrood" ? "Other devolved taxes on land" : "Other taxes on land", money(-r.knock, { sign: true })]] : []),
+        ...(dcut ? [["Deficit to close", money(dcut)]] : []),
+        ...(tgt ? [[swap.view === "holyrood" ? "Other devolved taxes on land" : "Other taxes on land", money(-r.knock, { sign: true })]] : []),
         ...(cut && swap.view === "holyrood" ? [["UK taxes raised in Scotland (Westminster's budget, not Holyrood's)", money(-r.uk, { sign: true })]] : []),
-        [r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total - Math.max(cut - r.avail, 0))],
+        [!dcut && r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total + dcut - short)],
+        ...(swap.view === "full" ? [["Deficit after the swap", `${money(deficitAfter)} (${pctGdp(deficitAfter)})`]] : []),
       ])));
     // compact summary pinned under the sliders on phones and tablets
-    $("swapsticky").replaceChildren(...(cut
-      ? [(r.share <= 1 ? el("span", {}, "LVT needed ", el("b", {}, money(r.needed)), ` (${pct(r.share)} of land rent)`) : el("span", {}, "LVT needed ", el("b", {}, "over 100%"), " of land rent")), el("span", {}, `Taxes cut ${money(cut)}`), el("span", { class: r.share <= 1 ? "" : "neg" }, r.share <= 1 ? "Fully replaced" : `Gap ${money(cut - r.avail)}`)]
+    $("swapsticky").replaceChildren(...(tgt
+      ? [(r.share <= 1 ? el("span", {}, "LVT needed ", el("b", {}, money(r.needed)), ` (${pct(r.share)} of land rent)`) : el("span", {}, "LVT needed ", el("b", {}, "over 100%"), " of land rent")), el("span", {}, dcut ? `Taxes cut ${money(cut)}, deficit cut ${money(dcut)}` : `Taxes cut ${money(cut)}`), el("span", { class: r.share <= 1 ? "" : "neg" }, r.share <= 1 ? "Fully replaced" : `Gap ${money(short)}`)]
       : [el("span", {}, "Move a slider to cut a tax.")]));
     // before / after bars
     const sumG = (g, after) => G.filter((l) => l.group === g).reduce((s, l) => s + l.amount * (after && adjustable(l) ? 1 - swap.cuts[l.id] : 1), 0);
     const other = G.filter((l) => ["northsea", "nontax", "accounting"].includes(l.group)).reduce((s, l) => s + l.amount, 0);
     const bars = [
       ["Now", [["Devolved taxes", sumG("holyrood"), SWAP_COL.holyrood], ["UK taxes", sumG("uk"), SWAP_COL.uk], ["Other revenue", other, SWAP_COL.other]]],
-      ["After the swap", [["Devolved taxes", sumG("holyrood", true), SWAP_COL.holyrood], ["UK taxes", sumG("uk", true), SWAP_COL.uk], ["Land value tax", Math.min(cut, r.avail), SWAP_COL.lvt], ["Other revenue", other, SWAP_COL.other], ["Gap", Math.max(cut - r.avail, 0), "gap"]]],
+      ["After the swap", [["Devolved taxes", sumG("holyrood", true), SWAP_COL.holyrood], ["UK taxes", sumG("uk", true), SWAP_COL.uk], ["Land value tax", Math.min(tgt, r.avail), SWAP_COL.lvt], ["Other revenue", other, SWAP_COL.other], ["Gap", short, "gap"]]],
     ];
+    const barMax = Math.max(...bars.map(([, segs]) => segs.reduce((s, x) => s + x[1], 0)));
     $("swapbars").replaceChildren(
       ...bars.map(([name, segs]) => el("div", { class: "row" },
         el("div", { class: "rl" }, el("span", {}, name), el("span", {}, money(segs.filter((x) => x[2] !== "gap").reduce((s, x) => s + x[1], 0)))),
         el("div", { class: "bar", role: "img", "aria-label": `${name}: ` + segs.filter((x) => x[1] > 0).map((x) => `${x[0]} ${money(x[1])}`).join(", ") },
-          ...segs.filter((x) => x[1] > 0).map(([lab, v, col]) => { const s = el("span", { class: col === "gap" ? "gap" : "", style: `width:${(100 * v) / total}%` + (col === "gap" ? "" : `;background:${col}`) }); s.title = `${lab} ${money(v)}`; return s; })))),
+          ...segs.filter((x) => x[1] > 0).map(([lab, v, col]) => { const s = el("span", { class: col === "gap" ? "gap" : "", style: `width:${(100 * v) / barMax}%` + (col === "gap" ? "" : `;background:${col}`) }); s.title = `${lab} ${money(v)}`; return s; })))),
       el("div", { class: "keyrow" }, ...[["Devolved taxes", SWAP_COL.holyrood], ["UK taxes", SWAP_COL.uk], ["Land value tax", SWAP_COL.lvt], ["Other revenue", SWAP_COL.other], ["Shortfall", "gap"]].map(([k2, c2]) => el("span", {}, el("i", c2 === "gap" ? { class: "gap" } : { style: `background:${c2}` }), k2))),
       el("p", { class: "note" }, `GERS ${model.gers.year}. GERS records council tax and business rates on a slightly different basis from the council figures used in the map.`),
     );
@@ -451,14 +465,18 @@
     swap.view = b.dataset.view;
     document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
     $("viewnote").textContent = VIEWNOTE[swap.view];
+    $("deficitbox").hidden = swap.view !== "full";
     renderTaxList(); renderSwap();
   }));
   $("viewnote").textContent = VIEWNOTE.holyrood;
+  $("deficithint").textContent = `Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)} (GERS). For comparison, the UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU's rule for its members is 3%. Most countries run some deficit, so closing all of it is not the only sensible aim. `;
+  $("deficithint").append(el("a", { href: "methodology.html#the-deficit-in-the-independent-scotland-view" }, "Why"));
+  $("deficit").addEventListener("input", () => { swap.deficit = +$("deficit").value / 100; $("deficitOut").textContent = `${$("deficit").value}%`; renderSwap(); });
   $("upliftOn").addEventListener("change", () => { swap.upliftOn = $("upliftOn").checked; $("uplift").disabled = !swap.upliftOn; renderSwap(); });
   $("uplift").addEventListener("input", () => { swap.uplift = +$("uplift").value / 100; $("upliftOut").textContent = `${$("uplift").value}%`; renderSwap(); });
   const setAll = (v) => { for (const l of G) if (adjustable(l)) swap.cuts[l.id] = v; renderTaxList(); renderSwap(); };
   $("cutAll").addEventListener("click", () => setAll(1));
-  $("cutNone").addEventListener("click", () => setAll(0));
+  $("cutNone").addEventListener("click", () => { swap.deficit = 0; $("deficit").value = "0"; $("deficitOut").textContent = "0%"; setAll(0); });
   renderTaxList();
 
 

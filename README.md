@@ -9,7 +9,7 @@ An open, interactive estimate of how much a Georgist land value tax could raise 
 - The estimated annual rental value of land in each council area (homes, non-domestic property, farmland, other rural land, and vacant and derelict land in towns), with cautious, central and generous estimates.
 - How much a land value tax would raise at a chosen share of land rent, with optional exemptions.
 - How that compares with the council tax and non-domestic rates it could replace.
-- A Scotland-wide tax swap using GERS 2025-26: cut devolved taxes ("What Holyrood could do now") or every tax raised in Scotland ("Independent Scotland") and see what share of land rent would replace them, with an optional, clearly flagged land rent uplift.
+- A Scotland-wide tax swap using GERS 2025-26: cut devolved taxes ("What Holyrood could do now") or every tax raised in Scotland ("Independent Scotland", which can also close part of the deficit) and see what share of land rent would replace them, with an optional, clearly flagged land rent uplift.
 
 ## How it works
 

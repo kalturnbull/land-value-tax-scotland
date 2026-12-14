@@ -114,6 +114,12 @@
           <input type="range" id="uplift" min="0" max="100" step="5" value="50" disabled>
           <p class="hint">Georgists argue that taxes on work and trade end up reducing land rents, so cutting them raises rents ('all taxes come out of rent'). Economists dispute how large this effect is. Council tax and business rates are left out here, because the knock-on effects already count the rent they hold down. Off by default. <a href="methodology.html#optional-land-rent-uplift">Why</a></p>
         </fieldset>
+        <fieldset class="uplift" id="deficitbox" hidden>
+          <legend>The deficit</legend>
+          <label for="deficit" class="upl">Share of today's deficit to close with land value tax <output id="deficitOut">0%</output></label>
+          <input type="range" id="deficit" min="0" max="100" step="5" value="0">
+          <p class="hint" id="deficithint"></p>
+        </fieldset>
         <div id="swapsticky" class="swapsticky" aria-hidden="true"></div>
       </div>
       <div>

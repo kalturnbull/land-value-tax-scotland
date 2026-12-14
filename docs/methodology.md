@@ -186,6 +186,18 @@ For any set of cuts, the site shows the share of Scotland's annual land rent (St
 
 GERS measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The differences are small and do not affect the conclusions.
 
+### The deficit in the Independent Scotland view
+
+In the Independent Scotland view, a second slider asks the land value tax to close part of today's deficit as well as replace any taxes cut. The deficit is GERS's net fiscal balance for 2025-26: spending of £123.6bn against revenue of £98.3bn, a gap of £25.3bn, or 10.9% of Scottish GDP. Closing 50% of it, for example, adds £12.6bn to what the land value tax must raise. The result shows the deficit left afterwards in pounds and as a share of GDP.
+
+Points to bear in mind:
+
+- **Zero is not the only sensible aim.** Most countries borrow every year. What matters for a country's finances is whether its debt grows faster than its economy over time. For comparison, the UK as a whole runs a deficit of 4.2% of GDP in 2025-26 (GERS), and EU rules ask members to keep theirs below 3%.
+- **The deficit depends on choices an independent Scotland would make.** GERS gives Scotland a population share of UK debt interest (£11.3bn of the £123.6bn) and of reserved spending such as defence. An independent Scotland would negotiate its share of UK debt and set its own defence and other budgets, so its starting deficit could be larger or smaller than GERS shows.
+- **Borrowing costs depend on the currency.** A country that borrows in its own currency, with its own central bank, usually borrows more cheaply and with less risk than one using another country's currency. Which currency an independent Scotland would use is one of the big open questions, and it affects how large a deficit would be safe.
+- **A bigger land value tax has other effects.** Collecting a larger share of land rent lowers land prices further, which reduces other taxes on land (counted in the knock-on effects) and the value of land as security for loans. Supporters argue that a land value tax harms growth less than most taxes, which would make it a better way to close a deficit than raising income tax or VAT; how much better is uncertain.
+- **GERS itself is disputed** (see Public spending context below), so treat the deficit figure as a starting point, not a forecast.
+
 ## Optional land rent uplift
 
 Off by default and clearly labelled on the site.
