@@ -63,7 +63,9 @@
     const base = resRent + ndRent + ruralRent + vdRent;
     const uplift = upCT + upND;
     const revenue = base * x;
-    const replaced = c.council_tax * rct + c.ndr_income * rnd;
+    // rates on national utility networks are paid to one council per assessor area but have no land in that council's base,
+    // so they are left out of each council's comparison and added back in the Scotland totals
+    const replaced = c.council_tax * rct + (c.ndr_income - (c.ndr_utilities || 0)) * rnd;
     // knock-on part 2: other taxes on land rent and land prices shrink (positive = revenue lost)
     // private landlords deduct the land value tax on their homes, and are taxed on the higher rents once council tax goes
     const prs = c.prs_share;
@@ -207,8 +209,9 @@
     lg.replaceChildren(el("div", { class: "lt" }, m.label), el("div", { class: "sws" }, ...sw), ticks, labels);
   }
 
+  const UTILITIES = C.reduce((a, c) => a + (c.ndr_utilities || 0), 0);
   function totals(scenario) {
-    let base = 0, revenue = 0, replaced = 0, knock = 0, uplift = 0;
+    let base = 0, revenue = 0, replaced = state.replaceNDR ? UTILITIES : 0, knock = 0, uplift = 0;
     for (const c of C) { const r = calc(c, scenario); base += r.base; revenue += r.revenue; replaced += r.replaced; knock += r.knock; uplift += r.uplift; }
     return { base, revenue, replaced, knock, uplift, net: revenue - replaced - knock };
   }
@@ -321,6 +324,8 @@
       el("td", {}, "Scotland"), el("td", {}, money(T.base)), el("td", {}, money(T.revenue)), el("td", {}, `${money(lo.revenue)} – ${money(hi.revenue)}`),
       el("td", {}, money(T.replaced)), el("td", {}, money(T.net, { sign: true })), el("td", {}, money(T.net / pop, { sign: true })), el("td", {}, "")));
     $("tbl").replaceChildren(thead, tbody, tfoot);
+    $("utilnote").hidden = !state.replaceNDR;
+    $("utilnote").textContent = `Council figures leave out ${money(UTILITIES)} of business rates on national networks such as electricity, gas and rail. These are charged nationally, so they are counted only in the Scotland total.`;
     updateSwipeHint();
   }
   function updateSwipeHint() {

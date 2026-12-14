@@ -115,7 +115,7 @@ This adds about £0.1bn a year to Scotland's land rent on the central estimate. 
 ## Step 6: Existing taxes it could replace
 
 - **Council tax, 2025-26.** For each council: chargeable dwellings in each band (September 2025) × that council's charge for each band. This gives a gross figure before discounts and Council Tax Reduction. The model then scales every council by the same factor (0.82) so that the Scotland total matches the £3.39bn net amount actually billed (*Council Tax Collection Statistics 2025-26*). Councils with more single-person discounts or reductions will be slightly overstated, and others understated.
-- **Business rates (non-domestic rates), 2025-26.** The contributable amount for each council, which is the total of rates bills less reliefs (*Non-domestic rates income statistics*, Table 2). Non-domestic rates are pooled and redistributed nationally, so a council-level comparison shows where the tax base sits, not what each council keeps.
+- **Business rates (non-domestic rates), 2025-26.** The contributable amount for each council, which is the total of rates bills less reliefs (*Non-domestic rates income statistics*, Table 2). Non-domestic rates are pooled and redistributed nationally, so a council-level comparison shows where the tax base sits, not what each council keeps. Rates on the designated utilities (national electricity, gas, rail, water and telecoms networks, £454m of bills) are paid to one council for each assessor area, mainly South Lanarkshire and West Dunbartonshire, but their land is not in any council's base (Step 2). The council map, table and details therefore leave these rates out of each council's taxes replaced, and the Scotland totals add them back. Otherwise South Lanarkshire and West Dunbartonshire would look like the biggest losers only because they collect rates for national networks.
 
 ## Knock-on effects
 
@@ -254,7 +254,7 @@ The site's revenue figures do not depend on who ends up paying. They estimate th
 
 **A middle route** is a national valuation and rate, with the money passed to councils. That is broadly how Scottish business rates work now: the Scottish Government sets the rate, councils collect it, and the total is pooled and shared out.
 
-**Where to see this on the site.** The map uses one rate for the whole of Scotland and shows each council keeping what its own land raises. On the "Change vs taxes replaced, per person" view, councils shown in red would raise less than the council tax and business rates they lose, so under a purely local tax they would need money from elsewhere. The tax swap works at Scotland level, so it shows a national land value tax, or the middle route.
+**Where to see this on the site.** The map uses one rate for the whole of Scotland and shows each council keeping what its own land raises. On the "Net change per person" view, councils shown in red would raise less than the council tax and business rates they lose, so under a purely local tax they would need money from elsewhere. The tax swap works at Scotland level, so it shows a national land value tax, or the middle route.
 
 ## What the estimates do not do
 
