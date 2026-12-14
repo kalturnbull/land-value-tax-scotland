@@ -324,7 +324,7 @@
     const fixed = G.filter((l) => !adjustable(l));
     const sumBy = (f) => fixed.filter(f).reduce((s, l) => s + l.amount, 0);
     rows.push(el("div", { class: "taxgroup" }, "Kept as they are"));
-    if (swap.view === "holyrood") rows.push(el("div", { class: "fixedrow" }, el("span", {}, "UK taxes (VAT, National Insurance and others)"), el("span", {}, money(sumBy((l) => l.group === "uk")))));
+    if (swap.view === "holyrood") rows.push(el("div", { class: "fixedrow" }, el("span", {}, "UK taxes (VAT, National Insurance, corporation tax and others; cut them in Full Georgist Scotland)"), el("span", {}, money(sumBy((l) => l.group === "uk")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "North Sea revenue"), el("span", {}, money(sumBy((l) => l.group === "northsea")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Non-tax revenue (operating surpluses of public bodies such as Scottish Water, interest and dividends)"), el("span", {}, money(sumBy((l) => l.group === "nontax")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "VAT refunds to public bodies (accounting item)"), el("span", {}, money(sumBy((l) => l.group === "accounting")))));
