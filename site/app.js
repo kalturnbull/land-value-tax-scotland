@@ -36,13 +36,14 @@
     const resRent = Math.max(s.residential[1] - exemptPerHome * y * c.dwellings, 0);
     const ndRent = s.non_domestic[1];
     const ruralRent = state.exemptRural ? 0 : s.agricultural[1] + s.other_rural[1];
-    const base = resRent + ndRent + ruralRent;
+    const vdRent = s.vacant_derelict[1];
+    const base = resRent + ndRent + ruralRent + vdRent;
     const revenue = base * state.share;
     const replaced = (state.replaceCT ? c.council_tax : 0) + (state.replaceNDR ? c.ndr_income : 0);
-    const landValue = s.residential[0] + s.non_domestic[0] + s.agricultural[0] + s.other_rural[0];
+    const landValue = s.residential[0] + s.non_domestic[0] + s.agricultural[0] + s.other_rural[0] + s.vacant_derelict[0];
     return {
       base, revenue, replaced, net: revenue - replaced,
-      parts: { Homes: resRent * state.share, "Business and other non-domestic": ndRent * state.share, "Farmland and rural": ruralRent * state.share },
+      parts: { Homes: resRent * state.share, "Business and other non-domestic": ndRent * state.share, "Farmland and rural": ruralRent * state.share, "Vacant and derelict land": vdRent * state.share },
       landValue, lph: s.land_per_home,
     };
   }
@@ -171,7 +172,7 @@
     );
   }
 
-  const COLORS3 = ["#2370cd", "#ec8a3a", "#3c9a5f"];
+  const COLORS3 = ["#2370cd", "#ec8a3a", "#3c9a5f", "#8a5cc2"];
   function renderDetail(res) {
     const d = $("detail");
     const c = C.find((x) => x.code === state.selected);
@@ -195,18 +196,20 @@
         ["Per person", money(r.net / c.population, { sign: true })],
       ]),
       el("h3", {}, "Where the land value tax comes from"),
-      el("div", { class: "bar", role: "img", "aria-label": parts.map(([k, v]) => `${k} ${money(v)}`).join(", ") }, ...parts.filter(([, v]) => v > 0).map(([, v], i) => el("span", { style: `width:${(100 * v) / sum}%;background:${COLORS3[i]}` }))),
+      el("div", { class: "bar", role: "img", "aria-label": parts.map(([k, v]) => `${k} ${money(v)}`).join(", ") }, ...parts.map(([, v], i) => [v, COLORS3[i]]).filter(([v]) => v > 0).map(([v, col]) => el("span", { style: `width:${(100 * v) / sum}%;background:${col}` }))),
       el("div", { class: "keyrow" }, ...parts.map(([k, v], i) => el("span", {}, el("i", { style: `background:${COLORS3[i]}` }), `${k} ${money(v)}`))),
       el("h3", {}, "Inputs"),
       dl([
         ["Average house price", money(c.avg_price)],
         ["Est. land value per home", money(r.lph)],
         ["Land share of price", pct(r.lph / c.avg_price)],
+        ["Average floor area per home", `${Math.round(c.floor_m2)} m² (${pct(c.flat_share)} flats)`],
         ["Council tax (est. billed)", money(c.council_tax)],
         ["Band D charge", money(c.band_d)],
         ["Business rates income", money(c.ndr_income)],
         ["Rateable value 2026", money(c.rateable_value)],
         ["Farmland (est.)", `${Math.round((c.ag_ha.arable + c.ag_ha.pasture + c.ag_ha.rough) / 100).toLocaleString("en-GB")} km²`],
+        ["Vacant and derelict land in towns", `${c.vacant_derelict_ha.toLocaleString("en-GB")} ha`],
       ]),
     );
   }

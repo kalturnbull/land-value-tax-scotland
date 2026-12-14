@@ -6,7 +6,7 @@ An open, interactive estimate of how much a Georgist land value tax could raise 
 
 ## What it shows
 
-- The estimated annual rental value of land in each council area (homes, non-domestic property, farmland and other rural land), with cautious, central and generous estimates.
+- The estimated annual rental value of land in each council area (homes, non-domestic property, farmland, other rural land, and vacant and derelict land in towns), with cautious, central and generous estimates.
 - How much a land value tax would raise at a chosen share of land rent, with optional exemptions.
 - How that compares with the council tax and non-domestic rates it could replace.
 - A Scotland-wide tax swap using GERS 2025-26: cut devolved taxes ("What Holyrood could do now") or every tax raised in Scotland ("Full Georgist Scotland") and see what share of land rent would replace them, with an optional, clearly flagged land rent uplift.
@@ -16,6 +16,8 @@ An open, interactive estimate of how much a Georgist land value tax could raise 
 ```
 pipeline/sources.json      official files we use (URL, publisher, licence)
 pipeline/fetch.py          downloads them into data/raw/ and records a SHA-256 manifest
+pipeline/epc_summary.py    downloads the ~190 MB energy performance certificate archive (not committed: it
+                           contains addresses) and writes council-level floor areas to data/processed/epc_floor_area.csv
 data/raw/                  the downloaded files, committed so every build is reproducible
 data/manual/               small tables transcribed by hand, each with its source (incl. GERS revenue)
 pipeline/assumptions.json  every valuation assumption, with its evidence
@@ -29,6 +31,7 @@ To rebuild locally:
 ```sh
 pip install -r requirements.txt
 python pipeline/fetch.py        # optional: refresh the official files
+python pipeline/epc_summary.py  # optional: refresh EPC floor areas (needs py7zr; ~3 GB unpacked, temporary)
 python pipeline/build.py
 python pipeline/render_docs.py
 cd site && python -m http.server  # then open http://localhost:8000

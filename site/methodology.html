@@ -10,10 +10,10 @@
 <header class="site-header"><div class="wrap"><p class="eyebrow"><a href="index.html">← Back to the map</a></p></div></header>
 <main class="wrap"><article class="doc">
 <h1 id="how-we-estimate-land-value-and-land-value-tax-revenue">How we estimate land value and land value tax revenue</h1>
-<p><em>Version 0.1 (prototype), December 2026. Council-area level only.</em></p>
+<p><em>Version 0.2 (prototype), December 2026. Council-area level only.</em></p>
 <p>This page explains, in plain English, how the map's numbers are produced, where every input comes from, and how far they can be trusted. The code that does the calculation is in <a href="https://github.com/kalturnbull/land-value-tax-scotland/blob/main/pipeline/build.py"><code>pipeline/build.py</code></a> and every assumption is in <a href="https://github.com/kalturnbull/land-value-tax-scotland/blob/main/pipeline/assumptions.json"><code>pipeline/assumptions.json</code></a>, so anyone can check or change them.</p>
 <h2 id="in-one-paragraph">In one paragraph</h2>
-<p>A land value tax, as proposed by Henry George, charges the annual rental value of land: what a site would rent for if it were bare, with no buildings or other improvements on it. Scotland has no official register of land values, so we estimate them. For homes we take average house prices and subtract the depreciated cost of rebuilding the house (the "residual" method). For shops, offices, factories and other non-domestic property we take a share of the official rateable value, which is already an annual rent. For farmland we use agents' published prices per acre by region, and for other rural land a cautious bare-land value. We turn everything into an annual land rent, add it up for each of the 32 council areas, and let you choose what share a tax would collect and which existing taxes it would replace. Because each step needs judgement, we show a cautious, central and generous estimate.</p>
+<p>A land value tax, as proposed by Henry George, charges the annual rental value of land: what a site would rent for if it were bare, with no buildings or other improvements on it. Scotland has no official register of land values, so we estimate them. For homes we take average house prices and subtract the depreciated cost of rebuilding the house (the "residual" method), using real floor areas from 1.3 million energy performance certificates. For shops, offices, factories and other non-domestic property we take a share of the official rateable value, which is already an annual rent. For farmland we use agents' published prices per acre by region, for other rural land a cautious bare-land value, and for vacant and derelict sites in towns a discounted housing land value. We turn everything into an annual land rent, add it up for each of the 32 council areas, and let you choose what share a tax would collect and which existing taxes it would replace. Because each step needs judgement, we show a cautious, central and generous estimate.</p>
 <h2 id="headline-results-central-estimate-with-range">Headline results (central estimate, with range)</h2>
 <table>
 <thead>
@@ -27,40 +27,88 @@
 <tbody>
 <tr>
 <td>Capital value of land, all of Scotland</td>
-<td>£173bn</td>
-<td>£297bn</td>
-<td>£422bn</td>
+<td>£165bn</td>
+<td>£286bn</td>
+<td>£410bn</td>
 </tr>
 <tr>
 <td>Annual rental value of land</td>
-<td>£6.3bn</td>
-<td>£11.8bn</td>
-<td>£18.2bn</td>
+<td>£6.0bn</td>
+<td>£11.3bn</td>
+<td>£17.7bn</td>
 </tr>
 <tr>
 <td>Share of land rent needed to replace council tax and business rates (£6.5bn)</td>
-<td>103%</td>
-<td>55%</td>
-<td>36%</td>
+<td>108%</td>
+<td>57%</td>
+<td>37%</td>
 </tr>
 </tbody>
 </table>
-<p>Council tax billed in 2025-26 was £3.39bn and the non-domestic rates contributable amount for 2025-26 was £3.08bn. On the central estimate, a tax collecting a little over half of Scotland's land rent would raise the same as both taxes together. On the cautious estimate it would need all of it.</p>
+<p>Council tax billed in 2025-26 was £3.39bn and the non-domestic rates contributable amount for 2025-26 was £3.08bn. On the central estimate, a tax collecting a little over half of Scotland's land rent would raise the same as both taxes together. On the cautious estimate even all of it would fall slightly short.</p>
+<h3 id="what-changed-in-version-02">What changed in version 0.2</h3>
+<p>Version 0.2 replaces the single house-size assumption with real floor areas, prices flats and houses separately, and adds vacant and derelict land in towns.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Version 0.1</th>
+<th>Version 0.2</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annual rental value of land, central</td>
+<td>£11.8bn</td>
+<td>£11.3bn</td>
+<td>−£0.4bn (−4%)</td>
+</tr>
+<tr>
+<td>Range, cautious to generous</td>
+<td>£6.3bn to £18.2bn</td>
+<td>£6.0bn to £17.7bn</td>
+<td>about −£0.3bn to −£0.5bn</td>
+</tr>
+<tr>
+<td>Capital value of land, central</td>
+<td>£297bn</td>
+<td>£286bn</td>
+<td>−£11bn</td>
+</tr>
+<tr>
+<td>Share of land rent to replace council tax and business rates, central</td>
+<td>55%</td>
+<td>57%</td>
+<td>+2 points</td>
+</tr>
+</tbody>
+</table>
+<p>Why it moved:</p>
+<ul>
+<li><strong>Homes are slightly bigger than we assumed.</strong> The average across Scotland's stock is about 92 m², against the 90 m² we assumed. Rural homes are much bigger (about 106 to 111 m² in Aberdeenshire, Orkney and the Western Isles) and city homes smaller (77 m² in Glasgow).</li>
+<li><strong>Flats cost more to build per m² than houses</strong>, so costing them separately raises building values a little in flat-heavy places.</li>
+<li>Together these lower the land rent from homes by £0.5bn (central). The effect is uneven: estimated land rent falls by 10 to 21% in rural councils such as the Western Isles, Aberdeenshire, the Borders and Highland, and rises by 9 to 27% in places with smaller homes, such as Glasgow, North Lanarkshire, Dundee and West Dunbartonshire.</li>
+<li><strong>Vacant and derelict land adds about £0.1bn</strong> a year (£0.02bn to £0.27bn across the range), mostly in Glasgow and North Lanarkshire.</li>
+</ul>
+<p>The range is still wide. Better floor areas improve the pattern between councils more than they narrow the national range, which is mainly driven by the rebuild cost, depreciation and the non-domestic land share.</p>
 <h2 id="why-annual-rental-value-not-capital-value">Why annual rental value, not capital value</h2>
 <p>Georgist land value tax is a charge on land rent. Measuring rent directly has a second advantage: when a land value tax is introduced, the selling price of land falls, because buyers pay less for land that carries a tax. Annual rental value is far less affected by this, so a revenue estimate based on rent is more robust than one based on today's selling prices. We still show capital values on the map because they are easier to picture.</p>
 <h2 id="step-1-homes-residual-valuation">Step 1: Homes (residual valuation)</h2>
 <p>For each council area:</p>
 <ol>
 <li><strong>Average house price.</strong> UK House Price Index, December 2025, from HM Land Registry, Registers of Scotland and ONS.</li>
-<li><strong>Building value per home</strong> = floor area × rebuild cost per m² × (1 − depreciation).</li>
-<li>Floor area: 85 / 90 / 95 m² (generous / central / cautious).</li>
-<li>Rebuild cost: £1,600 / £1,800 / £2,000 per m². BCIS-based new-build costs for Q2 2025 to Q1 2026 are £1,475 to £1,699 per m² for estate housing and £1,742 to £2,092 for flats (City of Edinburgh Council, <em>Cost of works</em>), plus roughly 10 to 15% for fees and external works.</li>
-<li>Depreciation of the existing stock: 40% / 30% / 20%. Most Scottish homes were built before 1982.</li>
+<li><strong>Building value per home</strong> = (share of houses × house floor area × house rebuild cost + share of flats × flat floor area × flat rebuild cost) × (1 − depreciation).</li>
+<li><strong>Floor areas come from energy performance certificates (EPCs).</strong> The Scottish Government publishes every current domestic EPC (Q4 2016 to Q3 2026, about 1.5 million homes). We take the latest certificate for each home and work out, for each council, the average floor area of houses (including bungalows) and of flats (including maisonettes). 1.32 million certificates are used, about 48% of Scotland's homes. Floor areas below 15 m² or above 1,000 m² are dropped as likely errors, and 12% of certificates have no council recorded and are left out.</li>
+<li><strong>The mix of flats and houses comes from the Scottish House Condition Survey</strong> 2022-2024 local authority tables (Table 4), not from the EPCs. Flats are sold and let more often, so they are over-represented among EPCs: 64% of Aberdeen's certificates are for flats, against 42% of its homes. Using the survey's mix corrects this. The survey samples about 250 homes per council, so each council's flat share is uncertain by a few percentage points.</li>
+<li>The result is an average floor area per home for each council, from 77 m² in Glasgow to 111 m² in Aberdeenshire and Orkney (92 m² across Scotland). The three estimates multiply it by 1.05 / 1.00 / 0.95 (cautious / central / generous), to allow for the gap between EPC floor area and the gross internal area that build costs are quoted on, and for homes with EPCs differing in size from those without.</li>
+<li>Rebuild cost, houses: £1,900 / £1,750 / £1,600 per m². Flats: £2,300 / £2,100 / £1,900 per m². BCIS-based new-build costs for Q2 2025 to Q1 2026 are £1,475 to £1,699 per m² for estate housing and £1,742 to £2,092 for flats (City of Edinburgh Council, <em>Cost of works</em>), plus roughly 10 to 15% for fees and external works.</li>
+<li>Depreciation of the existing stock: 20% / 30% / 40% (cautious / central / generous). Most Scottish homes were built before 1982. This is still one figure for all of Scotland (see "What would make this more accurate").</li>
 <li><strong>Land value per home</strong> = house price − building value, but never less than 15% / 10% / 5% of the price. That floor reflects that every plot has some value, even where homes sell for less than it would cost to build them.</li>
 <li><strong>Total residential land value</strong> = land value per home × number of dwellings (National Records of Scotland, 2025).</li>
 <li><strong>Annual land rent</strong> = land value × a net rental yield of 4.5% / 4% / 3.5%.</li>
 </ol>
-<p>On the central estimate this gives an average land share of house prices of about 42% across Scotland, ranging from around 10% in Inverclyde to over 60% in Edinburgh and East Renfrewshire. That pattern is what land economics predicts: building costs are similar everywhere, so price differences between places are mostly differences in land value.</p>
+<p>On the central estimate this gives an average land share of house prices of about 40% across Scotland, ranging from around 10% in Inverclyde and the Western Isles to around 60% in Edinburgh and Midlothian. That pattern is what land economics predicts: building costs are similar everywhere, so price differences between places are mostly differences in land value.</p>
 <h2 id="step-2-non-domestic-property">Step 2: Non-domestic property</h2>
 <p>Rateable value is the assessors' estimate of a property's annual rent. We use the total rateable value for each council after the 2026 revaluation (Scottish Government, <em>Non-domestic rates revaluation 2026 statistics</em>, Table 2.1).</p>
 <ul>
@@ -79,7 +127,16 @@
 </ul>
 <h2 id="step-4-other-rural-land">Step 4: Other rural land</h2>
 <p>Woodland, moorland and other land outside agricultural holdings is valued at £1,000 / £2,500 / £5,000 per hectare of bare land, with the same 1% / 1.5% / 2% yield. Trees are an improvement, like a building, so they are excluded. For comparison, the Scottish Land Commission's <em>Rural Land Market Data Report 2025</em> gives a 2024 median forestry sale price, with trees, of £10,345 per hectare.</p>
-<h2 id="step-5-existing-taxes-it-could-replace">Step 5: Existing taxes it could replace</h2>
+<h2 id="step-5-vacant-and-derelict-land-in-towns">Step 5: Vacant and derelict land in towns</h2>
+<p>The <em>Scottish Vacant and Derelict Land Survey 2025</em> (Scottish Government, September 2026) records 8,591 hectares of derelict and urban vacant land. Most of it pays no council tax or business rates, so Steps 1 and 2 miss it, but a land value tax would apply to it.</p>
+<ul>
+<li><strong>Area:</strong> urban vacant land (Table 2) plus derelict land within settlements (Table 7) for each council: 4,972 hectares in all, with the most in North Lanarkshire (854 ha), Glasgow (741 ha) and Dumfries and Galloway (539 ha). Derelict land in the countryside, such as former opencast coal sites, is already counted as other rural land in Step 4. The 7 hectares in Loch Lomond and the Trossachs National Park are added to Stirling.</li>
+<li><strong>Value:</strong> what the land would be worth as housing land (the council's land value per home from Step 1 × 30 homes per hectare), times 15% / 30% / 45%. The discount reflects clearing and decontamination costs and the fact that much of it will not be built on soon: of the land with known potential, 21% is developable within 5 years, 35% in 5 to 10 years, 30% is undetermined and 13% is uneconomic to develop (Table 16).</li>
+<li><strong>Annual rent:</strong> the residential yield of 4.5% / 4% / 3.5%.</li>
+<li>Four councils (Clackmannanshire, Falkirk, Inverclyde and West Lothian) did not send a 2025 return, and Orkney's figures date from 2022. The survey carries their earlier figures forward.</li>
+</ul>
+<p>This adds about £0.1bn a year to Scotland's land rent on the central estimate. Small nationally, but a land value tax would give owners of these sites a reason to use or sell them, which is one of its main arguments.</p>
+<h2 id="step-6-existing-taxes-it-could-replace">Step 6: Existing taxes it could replace</h2>
 <ul>
 <li><strong>Council tax, 2025-26.</strong> For each council: chargeable dwellings in each band (September 2025) × that council's charge for each band. This gives a gross figure before discounts and Council Tax Reduction. We then scale every council by the same factor (0.82) so that the Scotland total matches the £3.39bn net amount actually billed (<em>Council Tax Collection Statistics 2025-26</em>). Councils with more single-person discounts or reductions will be slightly overstated, and others understated.</li>
 <li><strong>Non-domestic rates, 2025-26.</strong> The contributable amount for each council, which is the gross bill less reliefs (<em>Non-domestic rates income statistics</em>, Table 2). Non-domestic rates are pooled and redistributed nationally, so a council-level comparison shows where the tax base sits, not what each council keeps.</li>
@@ -91,7 +148,7 @@
 <li><strong>Full Georgist Scotland</strong> adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn). Cutting these would need powers held at Westminster, so this view is a thought experiment.</li>
 <li>North Sea revenue, non-tax receipts (such as the operating surplus of public bodies) and the VAT refunds accounting item are kept as they are.</li>
 </ul>
-<p>For any set of cuts, the site shows the share of Scotland's annual land rent (Steps 1 to 4, after any allowance or exemption) a land value tax would need to collect to keep total revenue unchanged. Above 100%, land rent on those assumptions cannot replace the cuts, and the shortfall is shown.</p>
+<p>For any set of cuts, the site shows the share of Scotland's annual land rent (Steps 1 to 5, after any allowance or exemption) a land value tax would need to collect to keep total revenue unchanged. Above 100%, land rent on those assumptions cannot replace the cuts, and the shortfall is shown.</p>
 <p>GERS measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The differences are small and do not affect the conclusions.</p>
 <h2 id="optional-land-rent-uplift">Optional land rent uplift</h2>
 <p>Off by default and clearly labelled on the site.</p>
@@ -107,7 +164,7 @@
 <li><strong>Share of land rent collected:</strong> 0 to 100%. 100% is full Georgist rent capture.</li>
 <li><strong>Valuation assumptions:</strong> cautious, central or generous, as above.</li>
 <li><strong>Tax-free land value per home:</strong> removes up to this much land value from each home before tax, using the council's average land value per home.</li>
-<li><strong>Exempt farmland and rural land:</strong> removes Steps 3 and 4 from the tax base.</li>
+<li><strong>Exempt farmland and rural land:</strong> removes Steps 3 and 4 from the tax base. Vacant and derelict land in towns stays in.</li>
 <li><strong>Taxes replaced:</strong> council tax and/or non-domestic rates.</li>
 </ul>
 <h2 id="what-the-estimates-do-not-do">What the estimates do not do</h2>
@@ -115,13 +172,37 @@
 <li><strong>No individual properties.</strong> Every figure is a council-area total or average. Nothing here is, or should be read as, a tax bill for any home, business or farm.</li>
 <li><strong>Static.</strong> Apart from the optional land rent uplift, we do not model how prices, rents, building or behaviour would respond to a reform, how a transition would work, or deferral schemes for people who are asset-rich and income-poor.</li>
 <li><strong>Averages hide variation.</strong> A council's average house price hides big differences between neighbourhoods. The next version will work at data-zone level (neighbourhoods of a few hundred homes) to show this.</li>
-<li><strong>Assumptions drive the answer.</strong> The ranges are wide because the land share of non-domestic rents and the building value of homes are genuinely uncertain. They are not statistical confidence intervals.</li>
+<li><strong>Assumptions drive the answer.</strong> The ranges are wide because the land share of non-domestic rents and the building value of homes (rebuild costs and depreciation) are genuinely uncertain. They are not statistical confidence intervals.</li>
 </ul>
 <h2 id="how-this-compares-with-earlier-work">How this compares with earlier work</h2>
 <p>The Scottish Land Commission's 2018 research report, <em>Land Value Tax Policy Options for Scotland</em>, set out options for a land value tax and how it could be administered. It used a residual model for residential development land but did not publish a total land value for Scotland, so there is no official figure to benchmark against directly. Its figures for existing taxes (about £2.1bn of council tax billed and a £2.8bn non-domestic rates base in 2016-17) are consistent with the growth to today's £3.4bn and £3.1bn. Benchmarking our totals against an independent estimate is a priority before public launch.</p>
 <h2 id="what-would-make-this-more-accurate">What would make this more accurate</h2>
 <p>The estimates are only as good as the data behind them. Here is what would improve them, in three groups.</p>
-<h3 id="1-open-data-that-exists-now-next-to-add">1. Open data that exists now (next to add)</h3>
+<h3 id="1-open-data">1. Open data</h3>
+<p><strong>Added in version 0.2:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>What it improved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domestic Energy Performance Certificates (Scottish Government, data.gov.scot, to Q3 2026; non-address fields under the Open Government Licence)</td>
+<td>Real average floor areas of houses and of flats for every council, replacing the single 85 to 95 m² assumption.</td>
+</tr>
+<tr>
+<td>Scottish House Condition Survey local authority tables 2022-2024</td>
+<td>The share of flats in each council's homes, used to weight the EPC floor areas and to cost flats and houses separately.</td>
+</tr>
+<tr>
+<td>Scottish Vacant and Derelict Land Survey 2025</td>
+<td>4,972 hectares of vacant and derelict land in towns, added to the tax base (Step 5).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Still to add:</strong></p>
 <table>
 <thead>
 <tr>
@@ -132,19 +213,19 @@
 </thead>
 <tbody>
 <tr>
-<td>Domestic Energy Performance Certificates (Scottish Government, data.gov.scot, to 2026; non-address fields under the Open Government Licence)</td>
-<td>Real floor areas for homes by council and neighbourhood, replacing the single 85 to 95 m² assumption. This is the biggest single improvement to the residential estimate.</td>
-<td>Open, but a 188 MB archive on a site the current build environment cannot reach. Next on the list.</td>
+<td>Age of homes (EPC construction age bands, House Condition Survey Table 3)</td>
+<td>Depreciation that varies by council instead of one figure for Scotland. Needs evidence on how much value older buildings really lose, since many pre-1919 tenements and villas sell for more than newer homes.</td>
+<td>Data in hand; the depreciation evidence is the gap.</td>
 </tr>
 <tr>
-<td>Scottish House Condition Survey local authority tables 2022-2024</td>
-<td>Mix of flats and houses, bedrooms and age of homes in each council, to vary building costs and depreciation by place.</td>
-<td>Open spreadsheet, not yet added.</td>
+<td>EPC data zone codes</td>
+<td>Neighbourhood floor areas, and recovering the 12% of certificates with no council recorded (about half have a data zone code).</td>
+<td>Data in hand, planned for the data-zone version.</td>
 </tr>
 <tr>
-<td>Scottish Vacant and Derelict Land Survey 2025 and its site register</td>
-<td>8,591 hectares of derelict and urban vacant land, most of which pays no council tax or business rates but would carry land value tax. Adding it would raise the tax base slightly, mostly in west-central Scotland.</td>
-<td>Open, not yet added.</td>
+<td>Vacant and Derelict Land Survey site register</td>
+<td>Values for each site by location instead of a council average.</td>
+<td>Open on the Spatial Hub; not yet added.</td>
 </tr>
 <tr>
 <td>NRS small area dwelling estimates and Registers of Scotland data-zone house prices</td>
@@ -183,6 +264,9 @@
 <li>Scottish Government, <em>Non-domestic rates income statistics</em>, August 2026 update.</li>
 <li>Scottish Government, <em>Non-domestic rates revaluation 2026 statistics</em>.</li>
 <li>Scottish Government, <em>Results from the Scottish Agricultural Census: June 2025</em>.</li>
+<li>Scottish Government, <em>Domestic Energy Performance Certificates</em>, data.gov.scot, current certificates Q4 2016 to Q3 2026. Non-address fields only, under the Open Government Licence v3.0; addresses are not used or stored.</li>
+<li>Scottish Government, <em>Scottish House Condition Survey: Local Authority Analysis 2022-2024</em>.</li>
+<li>Scottish Government, <em>Scottish Vacant and Derelict Land Survey 2025</em>.</li>
 <li>Office for National Statistics, <em>Local Authority Districts (December 2024) Boundaries UK BUC</em>. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.</li>
 <li>Scottish Government, <em>Government Expenditure and Revenue Scotland 2025-26</em>.</li>
 <li>Strutt &amp; Parker, <em>Scottish Farmland Market Review</em>, February 2026 (published prices, cited).</li>
