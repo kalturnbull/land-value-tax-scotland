@@ -1,0 +1,35 @@
+# Council area land area (km2), as listed at https://en.wikipedia.org/wiki/Subdivisions_of_Scotland (derived from ONS Standard Area Measurements / NRS).
+# Used only to share agricultural sub-region areas between councils and for per-hectare figures. Refresh from ONS Standard Area Measurements when possible.
+council,area_km2
+Aberdeen City,186
+Aberdeenshire,6313
+Angus,2182
+Argyll and Bute,6906
+Clackmannanshire,159
+Dumfries and Galloway,6426
+Dundee City,60
+East Ayrshire,1262
+East Dunbartonshire,174
+East Lothian,679
+East Renfrewshire,174
+City of Edinburgh,263
+Falkirk,297
+Fife,1325
+Glasgow City,175
+Highland,25653
+Inverclyde,160
+Midlothian,354
+Moray,2238
+Na h-Eileanan Siar,3056
+North Ayrshire,885
+North Lanarkshire,470
+Orkney Islands,990
+Perth and Kinross,5286
+Renfrewshire,261
+Scottish Borders,4732
+Shetland Islands,1467
+South Ayrshire,1222
+South Lanarkshire,1772
+Stirling,2186
+West Dunbartonshire,159
+West Lothian,428

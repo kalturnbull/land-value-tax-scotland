@@ -1,0 +1,36 @@
+# National Records of Scotland, mid-2025 population estimates (council areas).
+# Source: https://www.nrscotland.gov.uk/publications/mid-2025-population-estimates/ (OGL v3.0), figures as reproduced at https://en.wikipedia.org/wiki/Subdivisions_of_Scotland
+# Transcribed by hand; refresh from the NRS data file when possible.
+council,population
+Aberdeen City,230180
+Aberdeenshire,264640
+Angus,114610
+Argyll and Bute,87310
+Clackmannanshire,51610
+Dumfries and Galloway,145490
+Dundee City,148390
+East Ayrshire,121350
+East Dunbartonshire,109550
+East Lothian,116460
+East Renfrewshire,99840
+City of Edinburgh,531370
+Falkirk,160230
+Fife,373990
+Glasgow City,654330
+Highland,237260
+Inverclyde,78550
+Midlothian,100390
+Moray,94730
+Na h-Eileanan Siar,25770
+North Ayrshire,133660
+North Lanarkshire,343930
+Orkney Islands,21920
+Perth and Kinross,154930
+Renfrewshire,189270
+Scottish Borders,116800
+Shetland Islands,22710
+South Ayrshire,112280
+South Lanarkshire,334330
+Stirling,94040
+West Dunbartonshire,88340
+West Lothian,187240

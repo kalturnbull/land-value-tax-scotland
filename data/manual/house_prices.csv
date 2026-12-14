@@ -1,0 +1,36 @@
+# UK House Price Index (HM Land Registry, Registers of Scotland, ONS), average price December 2025 (provisional), mix-adjusted.
+# Source: https://www.gov.uk/government/statistics/uk-house-price-index-for-december-2025/uk-house-price-index-scotland-december-2025 (OGL v3.0)
+# Transcribed by hand because the bulk CSV host is not reachable from the build environment. Refresh from the UK HPI CSV download when possible.
+council,average_price
+Aberdeenshire,202362
+Angus,174680
+Argyll and Bute,186309
+Aberdeen City,133119
+Dundee City,141246
+City of Edinburgh,293243
+Glasgow City,189093
+Clackmannanshire,171785
+Dumfries and Galloway,163620
+East Ayrshire,131065
+East Dunbartonshire,262223
+East Lothian,280390
+East Renfrewshire,297395
+Falkirk,171236
+Fife,177750
+Highland,216711
+Inverclyde,113267
+Midlothian,286803
+Moray,197451
+Na h-Eileanan Siar,139148
+North Ayrshire,134830
+North Lanarkshire,158859
+Orkney Islands,229610
+Perth and Kinross,228534
+Renfrewshire,160277
+Scottish Borders,182102
+Shetland Islands,201503
+South Ayrshire,173377
+South Lanarkshire,186880
+Stirling,228054
+West Dunbartonshire,131097
+West Lothian,219317

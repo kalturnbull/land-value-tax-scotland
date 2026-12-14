@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land Value Tax in Scotland: what could it raise?</title>
+<meta name="claude:search" content="An interactive choropleth map of Scotland's 32 council areas estimating the annual rental value of land and what a land value tax could raise. Sliders set the share of land rent collected, exemptions and which taxes it replaces, with a sortable table and methodology page.">
+<meta name="description" content="An open, interactive estimate of how much a Georgist land value tax could raise in each of Scotland's 32 council areas, built from official open data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">Prototype · estimates, not tax bills</p>
+    <h1>What could a land value tax raise in Scotland?</h1>
+    <p class="lede">A land value tax charges the value of land itself, not the buildings on it. This map estimates the annual rental value of land in each council area from official open data, and lets you test how much a tax on it could raise and what it could replace.</p>
+    <nav class="links"><a href="methodology.html">How we calculated this</a> · <a href="#swap">Swap other taxes</a> · <a href="#spending">Spending</a> · <a href="#table">Data table</a> · <a href="https://github.com/kalturnbull/land-value-tax-scotland">Code and data</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Scotland totals" id="stats"></section>
+
+  <section class="layout">
+    <form class="controls" id="controls" aria-label="Policy settings" onsubmit="return false">
+      <h2>Policy settings</h2>
+
+      <label for="share">Share of land rent collected <output id="shareOut"></output></label>
+      <input type="range" id="share" min="0" max="100" step="1" value="50">
+      <p class="hint">100% is full Georgist rent capture. <button type="button" id="neutral" class="linkish">Set to replace the selected taxes exactly</button></p>
+
+      <fieldset>
+        <legend>Valuation assumptions</legend>
+        <label class="radio"><input type="radio" name="scenario" value="low"> Cautious</label>
+        <label class="radio"><input type="radio" name="scenario" value="central" checked> Central</label>
+        <label class="radio"><input type="radio" name="scenario" value="high"> Generous</label>
+        <p class="hint">Land values are uncertain. Cautious and generous use the low and high ends of every assumption.</p>
+      </fieldset>
+
+      <label for="allowance">Tax-free land value per home <output id="allowanceOut"></output></label>
+      <input type="range" id="allowance" min="0" max="100000" step="5000" value="0">
+
+      <fieldset>
+        <legend>Exemptions</legend>
+        <label class="check"><input type="checkbox" id="exemptRural"> Exempt farmland, forestry and other rural land</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Taxes the land value tax replaces</legend>
+        <label class="check"><input type="checkbox" id="replaceCT" checked> Council tax</label>
+        <label class="check"><input type="checkbox" id="replaceNDR" checked> Non-domestic (business) rates</label>
+      </fieldset>
+    </form>
+
+    <section class="mapcard" aria-label="Map">
+      <div class="maphead">
+        <label for="metric">Show on map</label>
+        <select id="metric">
+          <option value="net_pp">Change vs taxes replaced, per person</option>
+          <option value="rev_pp">Land value tax per person</option>
+          <option value="rev">Land value tax revenue</option>
+          <option value="lv_ha">Land value per hectare</option>
+          <option value="lph">Average land value per home</option>
+        </select>
+      </div>
+      <div class="mapwrap">
+        <svg id="map" role="group" aria-label="Map of Scotland's council areas"></svg>
+        <div id="tooltip" class="tooltip" hidden></div>
+      </div>
+      <div id="legend" class="legend" aria-hidden="true"></div>
+      <p class="note">Shetland is shown in a box, moved south to fit. Tap or click a council for details.</p>
+    </section>
+
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </section>
+
+
+  <section id="swap" class="swapcard">
+    <h2>Swap other taxes for a land value tax</h2>
+    <p class="note">Scotland raised £98.3bn in 2025-26, including £81.6bn in taxes (GERS). Cut any tax below and see what share of Scotland's land rent would make up the difference. Uses the valuation assumptions, allowance and exemptions set above.</p>
+    <div class="tabs" role="tablist" aria-label="Which taxes">
+      <button type="button" role="tab" id="tab-holyrood" aria-selected="true" data-view="holyrood">What Holyrood could do now</button>
+      <button type="button" role="tab" id="tab-full" aria-selected="false" data-view="full">Full Georgist Scotland</button>
+    </div>
+    <p class="viewnote" id="viewnote"></p>
+    <div class="swapgrid">
+      <div>
+        <div id="taxlist" class="taxlist"></div>
+        <div class="presets"><button type="button" id="cutAll" class="btn">Cut all to zero</button> <button type="button" id="cutNone" class="btn">Reset</button></div>
+        <fieldset class="uplift">
+          <legend>Optional assumption</legend>
+          <label class="check"><input type="checkbox" id="upliftOn"> Land rents rise when other taxes are cut</label>
+          <label for="uplift" class="upl">Share of each £1 of tax cut that becomes extra land rent <output id="upliftOut">50%</output></label>
+          <input type="range" id="uplift" min="0" max="100" step="5" value="50" disabled>
+          <p class="hint">Georgists argue that taxes on work and trade end up reducing land rents, so cutting them raises rents ("all taxes come out of rent"). Economists dispute how large this effect is. Off by default. <a href="methodology.html#optional-land-rent-uplift">Why</a></p>
+        </fieldset>
+      </div>
+      <div>
+        <div id="swapresult"></div>
+        <div id="swapbars" class="swapbars"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="spending" class="swapcard">
+    <h2>Where the money goes</h2>
+    <p class="note">For context: public spending for Scotland in 2025-26, from the same GERS publication. A land value tax is a way of raising money; how much to spend, and on what, is a separate debate, so there are no spending sliders here.</p>
+    <div id="spendstats" class="stats"></div>
+    <div id="spendbars" class="spendbars"></div>
+    <p class="note">GERS estimates spending in Scotland and for Scotland's share of UK-wide services such as defence and debt interest. Its figures describe Scotland's finances as part of the UK and are debated, particularly in the independence debate, because several items are allocated by population or other estimates rather than measured. See <a href="methodology.html#public-spending-context">the methodology</a>.</p>
+  </section>
+
+  <section id="table" class="tablecard">
+    <h2>All council areas</h2>
+    <p class="note">Under the current settings. Ranges show the cautious to generous valuation. Click a column heading to sort.</p>
+    <div class="tablescroll"><table id="tbl"></table></div>
+  </section>
+
+
+  <section id="accuracy" class="swapcard">
+    <h2>What would make this more accurate</h2>
+    <div class="acc">
+      <div>
+        <h3>Open data we can add next</h3>
+        <ul>
+          <li><strong>Energy performance certificates</strong> give real floor areas for homes, replacing our single house-size assumption.</li>
+          <li><strong>House condition survey tables</strong> show the mix of flats, houses and older homes in each council.</li>
+          <li><strong>Vacant and derelict land survey</strong>: 8,591 hectares, mostly paying no property tax today, that would pay a land value tax.</li>
+          <li><strong>Neighbourhood data</strong> for a data-zone version of the map.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Data that exists but is paid for or restricted</h3>
+        <ul>
+          <li><strong>Sale-by-sale property prices</strong> from Registers of Scotland.</li>
+          <li><strong>Professional rebuild cost tables</strong> (BCIS).</li>
+          <li><strong>The full business valuation roll</strong> and the rental evidence behind it.</li>
+          <li><strong>Rural land prices</strong> by type of land.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Data that does not exist yet</h3>
+        <ul>
+          <li><strong>An official land-only valuation.</strong> No public body values land separately from buildings. About 90% of Scotland's land is on no valuation roll at all (Scottish Land Commission, 2026).</li>
+          <li><strong>A current valuation of homes.</strong> Council tax still uses 1991 values.</li>
+        </ul>
+        <p class="note">A land value tax would need a public land valuation, and having one would make estimates like these far more reliable.</p>
+      </div>
+    </div>
+    <p class="note">Details and sources in <a href="methodology.html#what-would-make-this-more-accurate">the methodology</a>.</p>
+  </section>
+
+  <section class="caveats">
+    <h2>Read this before quoting a number</h2>
+    <ul>
+      <li><strong>These are modelled estimates.</strong> Scotland has no official land-only valuation. We separate land from buildings using the residual method (property value minus the depreciated cost of rebuilding), with stated assumptions. See <a href="methodology.html">the methodology</a>.</li>
+      <li><strong>Council-area averages only.</strong> Nothing here is an estimate for any individual property or household.</li>
+      <li><strong>Revenue is static.</strong> It does not model how prices, rents or behaviour would change after a reform, nor transition arrangements or reliefs beyond those shown.</li>
+      <li><strong>Non-domestic rates are pooled nationally,</strong> so the council-level comparison shows where the tax base is, not what each council keeps.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap" id="sources"></div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

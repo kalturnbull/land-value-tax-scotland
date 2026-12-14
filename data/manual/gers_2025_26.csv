@@ -1,0 +1,30 @@
+# Government Expenditure and Revenue Scotland (GERS) 2025-26, Scottish Government, August 2026. Tables 1.3, 1.5 and 4.1. £ million. Open Government Licence v3.0.
+# Source: https://www.gov.scot/publications/government-expenditure-revenue-scotland-2025-26/pages/4/ and /pages/7/
+# group: holyrood = devolved and set in Scotland; uk = set at UK level; accounting = not a tax paid by the public (kept fixed); nontax = non-tax receipts (kept fixed); northsea = North Sea revenue (kept fixed)
+# kind: what the tax falls on, used for the optional land rent uplift (labour, trade, capital, property, other)
+id,label,amount_m,group,kind
+scottish_income_tax,"Scottish income tax (non-savings, non-dividend)",20280,holyrood,labour
+council_tax,Council tax,3298,holyrood,property
+ndr,Non-domestic (business) rates,3184,holyrood,property
+lbtt,Land and Buildings Transaction Tax,983,holyrood,property
+landfill,Scottish Landfill Tax,56,holyrood,other
+uk_income_tax,Income tax on savings and dividends (UK rules),1792,uk,capital
+nics,National Insurance contributions,15174,uk,labour
+vat,VAT,16338,uk,trade
+corporation_tax,Onshore corporation tax,6387,uk,capital
+fuel_duties,Fuel duties,2123,uk,trade
+cgt,Capital gains tax,1168,uk,capital
+iht,Inheritance tax,420,uk,capital
+stamp_duties,Stamp duties on shares,303,uk,capital
+apd,Air passenger duty,294,uk,trade
+tobacco,Tobacco duties,769,uk,trade
+alcohol,Alcohol duties,1041,uk,trade
+ipt,Insurance premium tax,625,uk,trade
+ved,Vehicle excise duties,705,uk,trade
+env_levies,Environmental levies,1002,uk,other
+other_taxes,Other taxes,2879,uk,other
+vat_refunds,VAT refunds (accounting item),2737,accounting,other
+north_sea,North Sea revenue (geographical share),3153,northsea,other
+interest_dividends,Interest and dividends,3489,nontax,other
+gross_operating_surplus,Gross operating surplus,9812,nontax,other
+other_receipts,Other receipts,249,nontax,other
