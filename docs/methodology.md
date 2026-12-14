@@ -113,12 +113,33 @@ GERS is an official statistic, but it is contested. It describes Scotland's publ
 
 The Scottish Land Commission's 2018 research report, *Land Value Tax Policy Options for Scotland*, set out options for a land value tax and how it could be administered. It used a residual model for residential development land but did not publish a total land value for Scotland, so there is no official figure to benchmark against directly. Its figures for existing taxes (about £2.1bn of council tax billed and a £2.8bn non-domestic rates base in 2016-17) are consistent with the growth to today's £3.4bn and £3.1bn. Benchmarking our totals against an independent estimate is a priority before public launch.
 
-## Planned improvements
+## What would make this more accurate
 
-1. Data zones (about 7,000 neighbourhoods) using Registers of Scotland sales data and council tax bands.
-2. Floor area by council from the Scottish House Condition Survey or energy performance certificates.
-3. Non-domestic land share by property class and location, using the Scottish Assessors' valuation roll.
-4. Independent review by an economist or land value tax group before public launch.
+The estimates are only as good as the data behind them. Here is what would improve them, in three groups.
+
+### 1. Open data that exists now (next to add)
+
+| Data | What it would improve | Status |
+|---|---|---|
+| Domestic Energy Performance Certificates (Scottish Government, data.gov.scot, to 2026; non-address fields under the Open Government Licence) | Real floor areas for homes by council and neighbourhood, replacing the single 85 to 95 m² assumption. This is the biggest single improvement to the residential estimate. | Open, but a 188 MB archive on a site the current build environment cannot reach. Next on the list. |
+| Scottish House Condition Survey local authority tables 2022-2024 | Mix of flats and houses, bedrooms and age of homes in each council, to vary building costs and depreciation by place. | Open spreadsheet, not yet added. |
+| Scottish Vacant and Derelict Land Survey 2025 and its site register | 8,591 hectares of derelict and urban vacant land, most of which pays no council tax or business rates but would carry land value tax. Adding it would raise the tax base slightly, mostly in west-central Scotland. | Open, not yet added. |
+| NRS small area dwelling estimates and Registers of Scotland data-zone house prices | Neighbourhood-level estimates instead of council averages. | Open, planned for the data-zone version. |
+| ONS Standard Area Measurements | Exact land areas, replacing figures copied from a secondary source. | Open, easy fix. |
+
+### 2. Data that exists but is paid for or restricted
+
+- **Sale-by-sale property prices** from Registers of Scotland. Published averages are free, but full transaction data with property details is sold commercially. It would allow land values to be estimated statistically from prices, rather than by subtracting building costs.
+- **Professional rebuild cost tables** (BCIS). Detailed costs by house type, age and region are behind a subscription. The model currently uses summary rates republished by a council.
+- **The full non-domestic valuation roll with rental evidence.** Individual entries can be looked up free on the Scottish Assessors' portal, but bulk data is sold, and the rental evidence behind each valuation is not published. This would let the land share of rent vary by property type and street, which is the model's least evidenced assumption.
+- **Commercial rents and yields** from property data companies, to check the yields used to turn values into rents.
+- **Land sale prices with land type.** Rural land sales are registered, but prices by land type (hill, arable, forestry) are only available as small samples in agents' reports and the Scottish Land Commission's market reports.
+
+### 3. Data that does not exist yet
+
+- **An official land-only valuation.** This is the biggest gap. No public body in Scotland values land separately from buildings. The Scottish Land Commission's *A five-year route to modernising land tax administration* (August 2026) notes that about 90% of Scotland's land area, mainly farmland and woodland, is not on any valuation roll, and that council tax still uses 1991 values. A land value tax would need a regular, public land valuation, and building one would also make estimates like these far more reliable.
+- **An up-to-date valuation of homes.** Council tax bands have not been revalued since 1991, so there is no current official value for each home.
+- **Complete land ownership and use data** linked to values, for every parcel, including land that has never been sold.
 
 ## Sources
 
