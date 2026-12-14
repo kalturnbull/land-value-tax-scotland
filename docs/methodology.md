@@ -64,6 +64,28 @@ Woodland, moorland and other land outside agricultural holdings is valued at £1
 - **Council tax, 2025-26.** For each council: chargeable dwellings in each band (September 2025) × that council's charge for each band. This gives a gross figure before discounts and Council Tax Reduction. We then scale every council by the same factor (0.82) so that the Scotland total matches the £3.39bn net amount actually billed (*Council Tax Collection Statistics 2025-26*). Councils with more single-person discounts or reductions will be slightly overstated, and others understated.
 - **Non-domestic rates, 2025-26.** The contributable amount for each council, which is the gross bill less reliefs (*Non-domestic rates income statistics*, Table 2). Non-domestic rates are pooled and redistributed nationally, so a council-level comparison shows where the tax base sits, not what each council keeps.
 
+## Swapping other taxes for a land value tax
+
+The "Swap other taxes" section works at Scotland level. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
+
+- **What Holyrood could do now** offers sliders for the five taxes the Scottish Parliament controls: Scottish income tax on earnings and pensions (£20.3bn of liabilities), council tax (£3.3bn), non-domestic rates (£3.2bn), Land and Buildings Transaction Tax (£1.0bn) and Scottish Landfill Tax (£0.06bn). Together these are about 28% of revenue raised in Scotland.
+- **Full Georgist Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn). Cutting these would need powers held at Westminster, so this view is a thought experiment.
+- North Sea revenue, non-tax receipts (such as the operating surplus of public bodies) and the VAT refunds accounting item are kept as they are.
+
+For any set of cuts, the site shows the share of Scotland's annual land rent (Steps 1 to 4, after any allowance or exemption) a land value tax would need to collect to keep total revenue unchanged. Above 100%, land rent on those assumptions cannot replace the cuts, and the shortfall is shown.
+
+GERS measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The differences are small and do not affect the conclusions.
+
+## Optional land rent uplift
+
+Off by default and clearly labelled on the site.
+
+Georgists argue that taxes on wages, trade and buildings are ultimately borne partly by landowners: a business or household can only pay so much for a location, so the more they pay in other taxes, the less they can pay in rent. Remove those taxes and competition for good locations pushes land rents up. Some Georgist writers take this to its limit as "all taxes come out of rent" (for example Mason Gaffney, *The Hidden Taxable Capacities of Land*, 2009, and Fred Harrison's work for the Land Research Trust), which would mean cutting £1 of other taxes adds £1 to land rent.
+
+Mainstream evidence supports a partial version of this for property taxes. Business rates in the UK are largely passed back to property owners through lower rents over time (Bond, Denny, Hall and McCluskey, *Who pays business rates?*, Fiscal Studies, 1996; Mirrlees Review, *Tax by Design*, 2011, chapter 16). For taxes on wages and spending the effect is much less certain and is disputed.
+
+The site therefore lets you choose what share of each £1 of tax cut becomes extra land rent (0 to 100%, 50% when switched on). The extra rent is added to the land rent available to tax. Treat results with this switched on as an illustration of the Georgist argument, not a forecast.
+
 ## Policy settings on the map
 
 - **Share of land rent collected:** 0 to 100%. 100% is full Georgist rent capture.
@@ -75,7 +97,7 @@ Woodland, moorland and other land outside agricultural holdings is valued at £1
 ## What the estimates do not do
 
 - **No individual properties.** Every figure is a council-area total or average. Nothing here is, or should be read as, a tax bill for any home, business or farm.
-- **Static.** We do not model how prices, rents, building or behaviour would respond to a reform, how a transition would work, or deferral schemes for people who are asset-rich and income-poor.
+- **Static.** Apart from the optional land rent uplift, we do not model how prices, rents, building or behaviour would respond to a reform, how a transition would work, or deferral schemes for people who are asset-rich and income-poor.
 - **Averages hide variation.** A council's average house price hides big differences between neighbourhoods. The next version will work at data-zone level (neighbourhoods of a few hundred homes) to show this.
 - **Assumptions drive the answer.** The ranges are wide because the land share of non-domestic rents and the building value of homes are genuinely uncertain. They are not statistical confidence intervals.
 
@@ -103,6 +125,7 @@ All Crown copyright, used under the [Open Government Licence v3.0](https://www.n
 - Scottish Government, *Non-domestic rates revaluation 2026 statistics*.
 - Scottish Government, *Results from the Scottish Agricultural Census: June 2025*.
 - Office for National Statistics, *Local Authority Districts (December 2024) Boundaries UK BUC*. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
+- Scottish Government, *Government Expenditure and Revenue Scotland 2025-26*.
 - Strutt & Parker, *Scottish Farmland Market Review*, February 2026 (published prices, cited).
 - Scottish Land Commission, *Rural Land Market Data Report 2025* (cited).
 - City of Edinburgh Council, *Cost of works* (BCIS-based rates, cited).

@@ -193,6 +193,9 @@ def main():
     minx, miny, maxx, maxy = shape(councils[norm("Shetland Islands")]["geom"]).bounds
     (x0, y0), (x1, y1) = xy(minx + SHETLAND_SHIFT[0], maxy + SHETLAND_SHIFT[1]), xy(maxx + SHETLAND_SHIFT[0], miny + SHETLAND_SHIFT[1])
     inset_box = {"x": round(x0 - 8, 1), "y": round(y0 - 8, 1), "w": round(x1 - x0 + 16, 1), "h": round(y1 - y0 + 16, 1)}
+    with open(MANUAL / "gers_2025_26.csv") as f:
+        gers = [{"id": r["id"], "label": r["label"], "amount": float(r["amount_m"]) * 1e6, "group": r["group"], "kind": r["kind"]}
+                for r in csv.DictReader(line for line in f if not line.startswith("#"))]
     manifest = json.loads((RAW / "manifest.json").read_text())
     model = {
         "generated": datetime.date.today().isoformat(),
@@ -203,6 +206,7 @@ def main():
         "assumptions": A,
         "councils": out,
         "inset": inset_box,
+        "gers": {"year": "2025-26", "source": "https://www.gov.scot/publications/government-expenditure-revenue-scotland-2025-26/", "lines": gers},
     }
     (ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)
     (ROOT / "site" / "data" / "model.json").write_text(json.dumps(model, separators=(",", ":")))

@@ -14,7 +14,7 @@
     <p class="eyebrow">Prototype · estimates, not tax bills</p>
     <h1>What could a land value tax raise in Scotland?</h1>
     <p class="lede">A land value tax charges the value of land itself, not the buildings on it. This map estimates the annual rental value of land in each council area from official open data, and lets you test how much a tax on it could raise and what it could replace.</p>
-    <nav class="links"><a href="methodology.html">How we calculated this</a> · <a href="#table">Data table</a> · <a href="https://github.com/kalturnbull/land-value-tax-scotland">Code and data</a></nav>
+    <nav class="links"><a href="methodology.html">How we calculated this</a> · <a href="#swap">Swap other taxes</a> · <a href="#table">Data table</a> · <a href="https://github.com/kalturnbull/land-value-tax-scotland">Code and data</a></nav>
   </div>
 </header>
 
@@ -72,6 +72,34 @@
     </section>
 
     <aside class="detail" id="detail" aria-live="polite"></aside>
+  </section>
+
+
+  <section id="swap" class="swapcard">
+    <h2>Swap other taxes for a land value tax</h2>
+    <p class="note">Scotland raised £98.3bn in 2025-26, including £81.6bn in taxes (GERS). Cut any tax below and see what share of Scotland's land rent would make up the difference. Uses the valuation assumptions, allowance and exemptions set above.</p>
+    <div class="tabs" role="tablist" aria-label="Which taxes">
+      <button type="button" role="tab" id="tab-holyrood" aria-selected="true" data-view="holyrood">What Holyrood could do now</button>
+      <button type="button" role="tab" id="tab-full" aria-selected="false" data-view="full">Full Georgist Scotland</button>
+    </div>
+    <p class="viewnote" id="viewnote"></p>
+    <div class="swapgrid">
+      <div>
+        <div id="taxlist" class="taxlist"></div>
+        <div class="presets"><button type="button" id="cutAll" class="btn">Cut all to zero</button> <button type="button" id="cutNone" class="btn">Reset</button></div>
+        <fieldset class="uplift">
+          <legend>Optional assumption</legend>
+          <label class="check"><input type="checkbox" id="upliftOn"> Land rents rise when other taxes are cut</label>
+          <label for="uplift" class="upl">Share of each £1 of tax cut that becomes extra land rent <output id="upliftOut">50%</output></label>
+          <input type="range" id="uplift" min="0" max="100" step="5" value="50" disabled>
+          <p class="hint">Georgists argue that taxes on work and trade end up reducing land rents, so cutting them raises rents ("all taxes come out of rent"). Economists dispute how large this effect is. Off by default. <a href="methodology.html#optional-land-rent-uplift">Why</a></p>
+        </fieldset>
+      </div>
+      <div>
+        <div id="swapresult"></div>
+        <div id="swapbars" class="swapbars"></div>
+      </div>
+    </div>
   </section>
 
   <section id="table" class="tablecard">

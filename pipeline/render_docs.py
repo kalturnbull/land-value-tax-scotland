@@ -3,7 +3,7 @@ import pathlib
 import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-body = markdown.markdown((ROOT / "docs" / "methodology.md").read_text(), extensions=["tables"])
+body = markdown.markdown((ROOT / "docs" / "methodology.md").read_text(), extensions=["tables", "toc"])
 page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>

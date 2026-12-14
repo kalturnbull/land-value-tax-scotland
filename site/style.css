@@ -89,3 +89,35 @@ tr.total td{font-weight:700}
 .doc h3{font-size:1.05rem;margin-top:1.3em}
 .doc code{font-size:.88em}
 @media (max-width:680px){.stats{grid-template-columns:1fr 1fr}.stat .v{font-size:1.3rem}}
+
+.swapcard{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px;margin-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
+.tabs button{font:inherit;font-size:.92rem;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.viewnote{font-size:.85rem;color:var(--ink2);margin:.4em 0 12px}
+.swapgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+@media (max-width:860px){.swapgrid{grid-template-columns:1fr}}
+.taxrow{display:grid;grid-template-columns:minmax(0,1fr) 130px 64px;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:.88rem}
+.taxrow .tl{line-height:1.25}
+.taxrow .ta{display:block;color:var(--ink3);font-size:.78rem;font-variant-numeric:tabular-nums}
+.taxrow input{width:100%;accent-color:var(--accent)}
+.taxrow output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.taxgroup{font-size:.8rem;font-weight:650;color:var(--ink2);margin:14px 0 2px;text-transform:none}
+.fixedrow{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink3);padding:3px 0}
+.btn{font:inherit;font-size:.85rem;padding:6px 12px;min-height:36px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:10px}
+.uplift{margin-top:16px}
+.uplift label{display:block;font-size:.88rem;margin-top:6px}
+.uplift .upl{font-weight:600}
+.uplift output{float:right;font-weight:650}
+.uplift input[type=range]{width:100%;accent-color:var(--accent)}
+.bignum{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.swapres dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.9rem;margin:10px 0 0}
+.swapres dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.swapres dt{color:var(--ink2)}
+.verdict{margin:10px 0 0;font-size:.9rem;padding:8px 10px;border-radius:6px;background:var(--bg)}
+.swapbars{margin-top:18px}
+.swapbars .row{margin:10px 0}
+.swapbars .rl{font-size:.82rem;color:var(--ink2);display:flex;justify-content:space-between}
+.swapbars .bar{height:22px}
+.gap{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--ink3) 4px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+@media (min-width:861px){.swapgrid > div:last-child{position:sticky;top:12px;align-self:start}}

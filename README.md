@@ -9,6 +9,7 @@ An open, interactive estimate of how much a Georgist land value tax could raise 
 - The estimated annual rental value of land in each council area (homes, non-domestic property, farmland and other rural land), with cautious, central and generous estimates.
 - How much a land value tax would raise at a chosen share of land rent, with optional exemptions.
 - How that compares with the council tax and non-domestic rates it could replace.
+- A Scotland-wide tax swap using GERS 2025-26: cut devolved taxes ("What Holyrood could do now") or every tax raised in Scotland ("Full Georgist Scotland") and see what share of land rent would replace them, with an optional, clearly flagged land rent uplift.
 
 ## How it works
 
@@ -16,7 +17,7 @@ An open, interactive estimate of how much a Georgist land value tax could raise 
 pipeline/sources.json      official files we use (URL, publisher, licence)
 pipeline/fetch.py          downloads them into data/raw/ and records a SHA-256 manifest
 data/raw/                  the downloaded files, committed so every build is reproducible
-data/manual/               small tables transcribed by hand, each with its source
+data/manual/               small tables transcribed by hand, each with its source (incl. GERS revenue)
 pipeline/assumptions.json  every valuation assumption, with its evidence
 pipeline/build.py          builds site/data/model.json and data/processed/councils.csv
 pipeline/render_docs.py    turns docs/methodology.md into site/methodology.html

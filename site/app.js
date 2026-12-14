@@ -140,6 +140,7 @@
     renderStats(res);
     renderDetail(res);
     renderTable(res);
+    if (typeof renderSwap === "function" && $("swapresult")) renderSwap();
   }
 
   function renderLegend(sc, m) {
@@ -271,12 +272,98 @@
     $("share").value = s; read();
   });
 
+
+  // ---------- tax swap (Scotland-wide, GERS 2025-26)
+  const G = model.gers.lines;
+  const swap = { view: "holyrood", cuts: Object.fromEntries(G.map((l) => [l.id, 0])), upliftOn: false, uplift: 0.5 };
+  const SWAP_COL = { holyrood: "#2370cd", uk: "#ec8a3a", lvt: "#3c9a5f", other: dark ? "#6b6b66" : "#b9b9b2" };
+  const adjustable = (l) => l.group === "holyrood" || (swap.view === "full" && l.group === "uk");
+  const VIEWNOTE = {
+    holyrood: "Taxes the Scottish Parliament already controls. Cutting Scottish income tax is within its powers; replacing council tax and business rates with a land value tax would need new Scottish legislation but no new powers from Westminster.",
+    full: "Every tax raised in Scotland. Cutting UK taxes such as VAT and National Insurance would need powers held at Westminster, so this view is a thought experiment about full Georgism, not something Holyrood could do today.",
+  };
+  function renderTaxList() {
+    const list = $("taxlist");
+    const rows = [];
+    const groups = swap.view === "full" ? [["holyrood", "Devolved taxes"], ["uk", "UK taxes (need Westminster powers)"]] : [["holyrood", "Devolved taxes"]];
+    for (const [g, title] of groups) {
+      rows.push(el("div", { class: "taxgroup" }, title));
+      for (const l of G.filter((x) => x.group === g)) {
+        const id = `cut-${l.id}`;
+        const inp = el("input", { type: "range", id, min: "0", max: "100", step: "5", value: String(Math.round(swap.cuts[l.id] * 100)), "aria-label": `Cut ${l.label}` });
+        inp.addEventListener("input", () => { swap.cuts[l.id] = +inp.value / 100; out.textContent = `−${inp.value}%`; renderSwap(); });
+        const out = el("output", { for: id }, `−${Math.round(swap.cuts[l.id] * 100)}%`);
+        rows.push(el("div", { class: "taxrow" }, el("label", { for: id, class: "tl" }, l.label, el("span", { class: "ta" }, money(l.amount))), inp, out));
+      }
+    }
+    const fixed = G.filter((l) => !adjustable(l));
+    const sumBy = (f) => fixed.filter(f).reduce((s, l) => s + l.amount, 0);
+    rows.push(el("div", { class: "taxgroup" }, "Kept as they are"));
+    if (swap.view === "holyrood") rows.push(el("div", { class: "fixedrow" }, el("span", {}, "UK taxes (VAT, National Insurance and others)"), el("span", {}, money(sumBy((l) => l.group === "uk")))));
+    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "North Sea revenue"), el("span", {}, money(sumBy((l) => l.group === "northsea")))));
+    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Non-tax receipts and accounting items"), el("span", {}, money(sumBy((l) => l.group === "nontax" || l.group === "accounting")))));
+    list.replaceChildren(...rows);
+  }
+  function renderSwap() {
+    const cut = G.filter(adjustable).reduce((s, l) => s + l.amount * swap.cuts[l.id], 0);
+    const k = swap.upliftOn ? swap.uplift : 0;
+    const need = (sc) => { const avail = totals(sc).base + k * cut; return { avail, share: avail ? cut / avail : 0 }; };
+    const r = need(state.scenario), lo = need("low"), hi = need("high");
+    const total = G.reduce((s, l) => s + l.amount, 0);
+    const pop = C.reduce((s, c) => s + c.population, 0);
+    const dl = (rows) => el("dl", {}, ...rows.flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)]));
+    let verdict;
+    if (!cut) verdict = "Move a slider to cut a tax.";
+    else if (r.share <= 1) verdict = `A land value tax collecting ${pct(r.share)} of Scotland's land rent would replace these cuts in full, keeping total revenue the same.`;
+    else verdict = `Land rent on these assumptions (${money(r.avail)} a year) is not enough. A full land value tax would leave a gap of ${money(cut - r.avail)} a year.`;
+    $("swapresult").replaceChildren(el("div", { class: "swapres" },
+      el("div", { class: "k note" }, "Share of land rent needed"),
+      el("div", { class: "bignum" }, cut ? pct(r.share) : "–"),
+      el("div", { class: "note" }, cut ? `Range ${pct(hi.share)} (generous) to ${pct(lo.share)} (cautious)` : ""),
+      el("p", { class: "verdict" }, verdict),
+      dl([
+        ["Taxes cut", money(cut)],
+        ["Per person", money(cut / pop)],
+        ["Land rent available", money(r.avail)],
+        ...(k ? [["of which extra rent from tax cuts", money(k * cut)]] : []),
+        [r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total - Math.max(cut - r.avail, 0))],
+      ])));
+    // before / after bars
+    const sumG = (g, after) => G.filter((l) => l.group === g).reduce((s, l) => s + l.amount * (after && adjustable(l) ? 1 - swap.cuts[l.id] : 1), 0);
+    const other = G.filter((l) => ["northsea", "nontax", "accounting"].includes(l.group)).reduce((s, l) => s + l.amount, 0);
+    const bars = [
+      ["Now", [["Devolved taxes", sumG("holyrood"), SWAP_COL.holyrood], ["UK taxes", sumG("uk"), SWAP_COL.uk], ["Other revenue", other, SWAP_COL.other]]],
+      ["After the swap", [["Devolved taxes", sumG("holyrood", true), SWAP_COL.holyrood], ["UK taxes", sumG("uk", true), SWAP_COL.uk], ["Land value tax", Math.min(cut, r.avail), SWAP_COL.lvt], ["Other revenue", other, SWAP_COL.other], ["Gap", Math.max(cut - r.avail, 0), "gap"]]],
+    ];
+    $("swapbars").replaceChildren(
+      ...bars.map(([name, segs]) => el("div", { class: "row" },
+        el("div", { class: "rl" }, el("span", {}, name), el("span", {}, money(segs.filter((x) => x[2] !== "gap").reduce((s, x) => s + x[1], 0)))),
+        el("div", { class: "bar", role: "img", "aria-label": `${name}: ` + segs.filter((x) => x[1] > 0).map((x) => `${x[0]} ${money(x[1])}`).join(", ") },
+          ...segs.filter((x) => x[1] > 0).map(([lab, v, col]) => { const s = el("span", { class: col === "gap" ? "gap" : "", style: `width:${(100 * v) / total}%` + (col === "gap" ? "" : `;background:${col}`) }); s.title = `${lab} ${money(v)}`; return s; })))),
+      el("div", { class: "keyrow" }, ...[["Devolved taxes", SWAP_COL.holyrood], ["UK taxes", SWAP_COL.uk], ["Land value tax", SWAP_COL.lvt], ["Other revenue", SWAP_COL.other], ["Shortfall", "gap"]].map(([k2, c2]) => el("span", {}, el("i", c2 === "gap" ? { class: "gap" } : { style: `background:${c2}` }), k2))),
+      el("p", { class: "note" }, `GERS ${model.gers.year}. GERS records council tax and business rates on a slightly different basis from the council figures used in the map.`),
+    );
+  }
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+    swap.view = b.dataset.view;
+    document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    $("viewnote").textContent = VIEWNOTE[swap.view];
+    renderTaxList(); renderSwap();
+  }));
+  $("viewnote").textContent = VIEWNOTE.holyrood;
+  $("upliftOn").addEventListener("change", () => { swap.upliftOn = $("upliftOn").checked; $("uplift").disabled = !swap.upliftOn; renderSwap(); });
+  $("uplift").addEventListener("input", () => { swap.uplift = +$("uplift").value / 100; $("upliftOut").textContent = `${$("uplift").value}%`; renderSwap(); });
+  const setAll = (v) => { for (const l of G) if (adjustable(l)) swap.cuts[l.id] = v; renderTaxList(); renderSwap(); };
+  $("cutAll").addEventListener("click", () => setAll(1));
+  $("cutNone").addEventListener("click", () => setAll(0));
+  renderTaxList();
+
   // ---------- sources footer
   const f = $("sources");
   f.replaceChildren(
     el("h2", {}, "Sources and licences"),
     el("p", {}, `Built ${model.generated} from official open data. Contains public sector information licensed under the Open Government Licence v3.0. Boundaries: Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024. Farmland prices: Strutt & Parker Scottish Farmland Market Review (February 2026) and Scottish Land Commission Rural Land Market Data Report 2025.`),
-    el("ul", {}, ...model.sources.map((s) => el("li", {}, el("a", { href: s.page }, s.title), ` (${s.publisher})`))),
+    el("ul", {}, ...model.sources.map((s) => el("li", {}, el("a", { href: s.page }, s.title), ` (${s.publisher})`)), el("li", {}, el("a", { href: model.gers.source }, `Government Expenditure and Revenue Scotland ${model.gers.year}`), " (Scottish Government)")),
     el("p", {}, "This is an independent prototype for public information. It is not affiliated with the Scottish Government or any public body."),
   );
 
