@@ -204,7 +204,7 @@
   function renderLegend(sc, m) {
     const lg = $("legend");
     const sw = sc.colors.map((col) => el("span", { class: "sw", style: `background:${col}` }));
-    const labels = el("div", { class: "lab" }, el("span", {}, m.diverging ? "Raises less than the taxes it replaces" : "Lower"), el("span", {}, m.diverging ? "Raises more" : "Higher"));
+    const labels = el("div", { class: "lab" }, el("span", {}, m.diverging ? "Shortfall" : "Lower"), el("span", {}, m.diverging ? "Surplus" : "Higher"));
     const ticks = el("div", { class: "ticks" }, ...sc.edges.map((e) => el("span", {}, m.fmt(e))));
     lg.replaceChildren(el("div", { class: "lt" }, m.label), el("div", { class: "sws" }, ...sw), ticks, labels);
   }
@@ -533,7 +533,7 @@
     el("p", {}, "This is an independent site for public information, currently in beta. It is not affiliated with the Scottish Government or any public body."),
   );
 
-  // start at the share that exactly replaces council tax and business rates, so the first view isn't a loss
+  // the default settings replace council tax and business rates, so start at the share that replaces them exactly
   $("share").value = Math.min(100, Math.ceil(100 * shareNeeded(totals("central").replaced, "central").x));
   read();
   // sections filled in by script (such as the sources footer) didn't exist when the browser first jumped to a #link

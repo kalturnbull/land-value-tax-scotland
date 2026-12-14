@@ -254,7 +254,7 @@ The site's revenue figures do not depend on who ends up paying. They estimate th
 
 **A middle route** is a national valuation and rate, with the money passed to councils. That is broadly how Scottish business rates work now: the Scottish Government sets the rate, councils collect it, and the total is pooled and shared out.
 
-**Where to see this on the site.** The map uses one rate for the whole of Scotland and shows each council keeping what its own land raises. On the "Net change per person" view, councils shown in red would raise less than the council tax and business rates they lose, so under a purely local tax they would need money from elsewhere. The tax swap works at Scotland level, so it shows a national land value tax, or the middle route.
+**Where to see this on the site.** The map uses one rate for the whole of Scotland and shows each council keeping what its own land raises. On the "Net change per person" view, councils in red have a shortfall: their land would raise less than the council tax and business rates collected there today. Councils in blue have a surplus. With one national pot, surpluses would cover shortfalls, as Scottish Government grants to councils do today. If each council kept what it raised, councils with a shortfall would need a higher rate or money from elsewhere. The figures are about where the tax base is, not about who pays: a land value tax falls on landowners, while council tax falls on occupiers, so tenants can gain even where their council's figure is positive (see Who pays). The tax swap works at Scotland level, so it shows a national land value tax, or the middle route.
 
 ## What the estimates do not do
 
