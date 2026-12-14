@@ -163,6 +163,34 @@ Income tax on landlords and LBTT are devolved. Corporation tax, capital gains ta
 
 The headline figures, the map, the council table and details, and the tax swap all include both effects. In the tax swap, part 1 scales with how much of council tax and business rates is cut, and part 2 leaves out any tax that is already cut. The optional land rent uplift below then applies only to the other taxes cut, so nothing is counted twice.
 
+## Who could bring in a land value tax today
+
+**A local land value tax is within Holyrood's powers now.** Under the Scotland Act 1998, tax is mostly reserved to Westminster, but local taxes that pay for council spending are devolved. The Scottish Parliament could therefore pass a law replacing council tax and business rates with a land value tax collected by councils, without asking Westminster. It has used this power before: the Visitor Levy (Scotland) Act 2024 created a new local tax.
+
+**A national land value tax would need Westminster's agreement.** A land value tax paid to the Scottish Government, rather than to councils, would be a new national tax. Section 80B of the Scotland Act lets new taxes be devolved to Holyrood, but only by an Order in Council approved by both Houses of the UK Parliament and by the Scottish Parliament. The two Parliaments used this route in 2024 to devolve a building safety levy.
+
+**What this means for the site.** The map, and cutting council tax and business rates in the tax swap's "What Holyrood could do now" view, describe something Holyrood could do today. Using a land value tax to cut Scottish income tax could be done in one of two ways. The UK Parliament could agree to a national land value tax. Or councils could raise more from a local land value tax, so that the Scottish Government could cut its grants to them and use the savings to lower income tax. The "Independent Scotland" view assumes Scotland sets all its own taxes, so these limits would not apply there.
+
+### Local or national: the trade-offs
+
+**A local land value tax**, set and kept by each council:
+
+- Holyrood could bring it in now, without Westminster.
+- It ties the tax to the council whose services, roads and schools help give land its value, and voters can hold their council to account for the rate.
+- But land values vary enormously between councils. Some would raise far more than their council tax and business rates, others far less, so money would still need to be shared between them, as the Scottish Government already does through its grants to councils.
+- Councils might compete by cutting rates to attract business or residents.
+- On its own it can replace only council tax and business rates.
+
+**A national land value tax**, with one rate across Scotland:
+
+- Sharing between richer and poorer areas is built in, and there is one set of rules and one valuation.
+- It could raise enough to cut other taxes, such as income tax.
+- But it needs Westminster's agreement today, and it moves decisions away from councils.
+
+**A middle route** is a national valuation and rate, with the money passed to councils. That is broadly how Scottish business rates work now: the Scottish Government sets the rate, councils collect it, and the total is pooled and shared out.
+
+**Where to see this on the site.** The map uses one rate for the whole of Scotland and shows each council keeping what its own land raises. On the "Change vs taxes replaced, per person" view, councils shown in red would raise less than the council tax and business rates they lose, so under a purely local tax they would need money from elsewhere. The tax swap works at Scotland level, so it shows a national land value tax, or the middle route.
+
 ## Swapping other taxes for a land value tax
 
 The 'Swap other taxes' section works at Scotland level. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
@@ -301,6 +329,7 @@ All Crown copyright, used under the [Open Government Licence v3.0](https://www.n
 - Office for National Statistics, *Local Authority Districts (December 2024) Boundaries UK BUC*. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
 - Scottish Government, *Government Expenditure and Revenue Scotland 2025-26*.
 - Crown Estate Scotland, *Annual Report and Accounts to 31 March 2025* (cited).
+- Scotland Act 1998, section 80B and Schedule 5 (Head A1, fiscal policy, which excepts local taxes to fund local authority expenditure); Visitor Levy (Scotland) Act 2024; Scotland Act 1998 (Specification of Devolved Tax) (Building Safety) Order 2024.
 - Scottish Government, *Fiscal framework outturn report: 2026*, and *Scottish Budget 2025 to 2026: Scottish Government borrowing*.
 - Scottish Government, *Information relating to ScotWind option fees: FOI release* (202600514906), and *Scottish Budget 2025-26*, Annex A.
 - Strutt & Parker, *Scottish Farmland Market Review*, February 2026 (published prices, cited).

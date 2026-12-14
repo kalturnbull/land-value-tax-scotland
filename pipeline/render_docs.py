@@ -17,13 +17,13 @@ page = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How it's calculated · Land Value Tax in Scotland</title>
+<title>How it's calculated · Land Value Tax for Scotland</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
 <nav class="topnav" aria-label="Site">
   <div class="wrap topnav-in">
-    <a class="brand" href="index.html#top">Land value tax in Scotland</a>
+    <a class="brand" href="index.html#top">Land value tax for Scotland</a>
     <button type="button" class="menubtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <ul class="navlinks" id="navlinks">
       <li><a href="index.html#explore">Map</a></li>

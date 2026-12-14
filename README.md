@@ -1,4 +1,4 @@
-# Land Value Tax in Scotland
+# Land Value Tax for Scotland
 
 An open, interactive estimate of how much a Georgist land value tax could raise in each of Scotland's 32 council areas, built entirely from official open data.
 
