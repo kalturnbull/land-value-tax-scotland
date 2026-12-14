@@ -16,6 +16,7 @@
     return `${s}£${Math.round(a).toLocaleString("en-GB")}`;
   };
   const pct = (x) => `${Math.round(x * 100)}%`;
+  const sharePct = (x) => (x > 1 ? "over 100%" : pct(x));
   function el(tag, attrs = {}, ...kids) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -46,11 +47,16 @@
     const y = A.residential.rent_yield[scenario];
     const rct = o.rct ?? (state.replaceCT ? 1 : 0), rnd = o.rnd ?? (state.replaceNDR ? 1 : 0);
     const x = o.x ?? state.share, cut = o.cut || {};
-    // knock-on part 1: council tax and business rates are largely priced into today's land values and rents
-    const upCT = K.capitalisation.council_tax[scenario] * c.council_tax * rct;
-    const upND = K.capitalisation.non_domestic_rates[scenario] * c.ndr_income * rnd;
+    // council-owned homes are left out of the base (the public sector would be paying itself);
+    // social rents are set by policy, so neither council nor housing association homes get the council tax uplift
+    const priv = 1 - c.la_share, market = 1 - c.la_share - c.ha_share;
+    // knock-on part 1: council tax and business rates are largely priced into today's land values and rents,
+    // but only where rents are set in a market (business rates: not public services, regulated utilities)
+    const upCT = K.capitalisation.council_tax[scenario] * c.council_tax * market * rct;
+    const upND = K.capitalisation.non_domestic_rates[scenario] * c.ndr_market * rnd;
     const exemptPerHome = Math.min(s.land_per_home, state.allowance);
-    const resRent = Math.max(s.residential[1] + upCT - exemptPerHome * y * c.dwellings, 0);
+    const resLand = Math.max(s.residential[1] * priv - exemptPerHome * y * c.dwellings * priv, 0);
+    const resRent = resLand + upCT;
     const ndRent = s.non_domestic[1] + upND;
     const ruralRent = state.exemptRural ? 0 : s.agricultural[1] + s.other_rural[1];
     const vdRent = s.vacant_derelict[1];
@@ -59,28 +65,42 @@
     const revenue = base * x;
     const replaced = c.council_tax * rct + c.ndr_income * rnd;
     // knock-on part 2: other taxes on land rent and land prices shrink (positive = revenue lost)
-    const landlord = K.private_rented_share.value * K.landlord_tax_rate[scenario] * (resRent * x - upCT) * (1 - (cut.scottish_income_tax || 0));
+    // private landlords deduct the land value tax on their homes, and are taxed on the higher rents once council tax goes
+    const prs = c.prs_share;
+    const prsRent = resLand * (prs / priv) + upCT * (market > 0 ? prs / market : 0);
+    const prsGain = upCT * (market > 0 ? prs / market : 0);
+    const landlord = K.landlord_tax_rate[scenario] * (prsRent * x - prsGain) * (1 - (cut.scottish_income_tax || 0));
     const business = K.business_taxable_share[scenario] * K.business_tax_rate[scenario] * ((ndRent + ruralRent + vdRent) * x - c.ndr_income * rnd) * (1 - (cut.corporation_tax || 0));
     const base0 = base - uplift;
     const priceChange = (1 - x) * (1 + (base0 > 0 ? uplift / base0 : 0)) - 1; // change in land prices
-    const P = K.price_taxes, L = LAND[scenario];
-    const priceTaxes = L.weight[c.code] * (GL.lbtt * L.share * (1 - (cut.lbtt || 0)) + GL.cgt * P.cgt_land_share[scenario] * (1 - (cut.cgt || 0)) + GL.iht * P.iht_property_share[scenario] * L.share * (1 - (cut.iht || 0)));
-    const knock = landlord + business - priceChange * priceTaxes;
+    const P = K.price_taxes, L = LAND[scenario], w = L.weight[c.code];
+    const lbtt = -priceChange * w * GL.lbtt * L.share * (1 - (cut.lbtt || 0));
+    const capTaxes = -priceChange * w * (GL.cgt * P.cgt_land_share[scenario] * (1 - (cut.cgt || 0)) + GL.iht * P.iht_property_share[scenario] * L.share * (1 - (cut.iht || 0)));
+    // devolved: Scottish income tax on landlords, LBTT. UK: corporation tax, capital gains tax, inheritance tax
+    const knockDev = landlord + lbtt, knockUK = business + capTaxes;
+    const knock = knockDev + knockUK;
     const landValue = s.residential[0] + s.non_domestic[0] + s.agricultural[0] + s.other_rural[0] + s.vacant_derelict[0];
     return {
-      base, revenue, replaced, uplift, knock, net: revenue - replaced - knock,
+      base, revenue, replaced, uplift, knock, knockDev, knockUK, net: revenue - replaced - knock, base0,
       parts: { Homes: resRent * x, "Business and other non-domestic": ndRent * x, "Farmland and rural": ruralRent * x, "Vacant and derelict land": vdRent * x },
       landValue, lph: s.land_per_home,
     };
   }
   // Share of land rent whose net yield (after knock-on losses in other taxes) equals `target`.
   // Knock-on losses are linear in the share, so two evaluations pin them down.
+  // o.devolvedOnly: count only knock-on changes to devolved taxes (the tax swap's Holyrood view).
   function shareNeeded(target, scenario, o = {}, extraRent = 0) {
-    let base = 0, k0 = 0, k1 = 0;
-    for (const c of C) { const a = calc(c, scenario, { ...o, x: 0 }), b = calc(c, scenario, { ...o, x: 1 }); base += a.base; k0 += a.knock; k1 += b.knock; }
+    const kk = (r) => (o.devolvedOnly ? r.knockDev : r.knock);
+    let base = 0, base0 = 0, k0 = 0, k1 = 0, uk0 = 0, uk1 = 0;
+    for (const c of C) {
+      const a = calc(c, scenario, { ...o, x: 0 }), b = calc(c, scenario, { ...o, x: 1 });
+      base += a.base; base0 += a.base0; k0 += kk(a); k1 += kk(b); uk0 += a.knockUK; uk1 += b.knockUK;
+    }
     const net1 = base + extraRent - k1; // net yield at 100%
     const x = target > 0 ? (target + k0) / (base + extraRent - (k1 - k0)) : 0;
-    return { x, base: base + extraRent, net1, knockAt: (xx) => k0 + (k1 - k0) * xx };
+    const knockAt = (xx) => k0 + (k1 - k0) * xx;
+    // pounds the land value tax must raise, and that as a share of today's land rent (before the knock-on uplift)
+    return { x, base: base + extraRent, base0, net1, knockAt, ukAt: (xx) => uk0 + (uk1 - uk0) * xx, needed: x * (base + extraRent) };
   }
   const metricDefs = {
     net_pp: { label: "Change vs taxes replaced, per person", diverging: true, get: (c, r) => r.net / c.population, fmt: (v) => money(v, { sign: true }) },
@@ -198,12 +218,18 @@
     const cur = t[state.scenario];
     const pop = C.reduce((a, c) => a + c.population, 0);
     const stat = (k, v, s) => el("div", { class: "stat" }, el("div", { class: "k" }, k), el("div", { class: "v" }, v), el("div", { class: "s" }, s));
-    const need = (sc) => pct(shareNeeded(t[sc].replaced, sc).x);
+    const N = Object.fromEntries(SCEN.map((sc) => [sc, shareNeeded(t[sc].replaced, sc)]));
+    const n = N[state.scenario];
+    const rng = (sc) => (N[sc].x <= 1 ? `${money(N[sc].needed)} (${pct(N[sc].x)})` : "more than all land rent");
+    const needLine = !cur.replaced ? "Extra revenue"
+      : n.x <= 1
+        ? `Replacing them needs ${money(n.needed)} a year: ${pct(n.x)} of land rent once they go (${pct(n.needed / n.base0)} of today's). Range ${rng("high")} generous to ${rng("low")} cautious.`
+        : `Even collecting all land rent (${money(n.net1)} after knock-on effects) would fall ${money(cur.replaced - n.net1)} short of replacing them. Range ${rng("high")} generous to ${rng("low")} cautious.`;
     $("stats").replaceChildren(
       stat("Annual rental value of taxable land", money(cur.base), `Range ${money(t.low.base)} to ${money(t.high.base)} a year` + (cur.uplift ? `, including ${money(cur.uplift)} that returns to land when the taxes below go` : "")),
       stat(`Land value tax at ${Math.round(state.share * 100)}% of land rent`, money(cur.revenue), `${money(cur.revenue / pop)} per person a year`),
       stat("Taxes it replaces", money(cur.replaced), cur.replaced ? [state.replaceCT && `council tax ${model.council_tax_year}`, state.replaceNDR && `business rates ${model.ndr_year}`].filter(Boolean).join(" + ") : "None selected"),
-      stat("Net change", money(cur.net, { sign: true }), (cur.knock >= 0 ? `After ${money(cur.knock)} less from other taxes on land. ` : `Including ${money(-cur.knock)} more from other taxes on land. `) + (cur.replaced ? `Replacing them needs ${need(state.scenario)} of land rent (range ${need("high")} to ${need("low")})` : "Extra revenue")),
+      stat("Net change", money(cur.net, { sign: true }), (cur.knock >= 0 ? `After ${money(cur.knock)} less from other taxes on land. ` : `Including ${money(-cur.knock)} more from other taxes on land. `) + needLine),
     );
   }
 
@@ -248,6 +274,8 @@
         ["Rateable value 2026", money(c.rateable_value)],
         ["Farmland (est.)", `${Math.round((c.ag_ha.arable + c.ag_ha.pasture + c.ag_ha.rough) / 100).toLocaleString("en-GB")} km²`],
         ["Vacant and derelict land in towns", `${c.vacant_derelict_ha.toLocaleString("en-GB")} ha`],
+        ["Council-owned homes (not taxed)", pct(c.la_share)],
+        ["Housing association homes", pct(c.ha_share)],
       ]),
     );
   }
@@ -372,9 +400,10 @@
     const cutProperty = GL.council_tax * cutFrac.council_tax + GL.ndr * cutFrac.ndr;
     const k = swap.upliftOn ? swap.uplift : 0;
     const need = (sc) => {
-      const n = shareNeeded(cut, sc, { rct: cutFrac.council_tax, rnd: cutFrac.ndr, cut: cutFrac }, k * (cut - cutProperty));
-      const share = cut ? n.x : 0;
-      return { avail: n.net1, gross: n.base, share, knock: cut ? n.knockAt(Math.min(share, 1)) : 0 };
+      // Holyrood view: only devolved taxes count against Holyrood's budget; UK tax changes are shown separately
+      const n = shareNeeded(cut, sc, { rct: cutFrac.council_tax, rnd: cutFrac.ndr, cut: cutFrac, devolvedOnly: swap.view === "holyrood" }, k * (cut - cutProperty));
+      const share = cut ? n.x : 0, used = Math.min(share, 1);
+      return { avail: n.net1, gross: n.base, share, needed: used * n.base, knock: cut ? n.knockAt(used) : 0, uk: cut && swap.view === "holyrood" ? n.ukAt(used) : 0 };
     };
     const r = need(state.scenario), lo = need("low"), hi = need("high");
     const total = G.reduce((s, l) => s + l.amount, 0);
@@ -382,24 +411,25 @@
     const dl = (rows) => el("dl", {}, ...rows.flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)]));
     let verdict;
     if (!cut) verdict = "Move a slider to cut a tax.";
-    else if (r.share <= 1) verdict = `A land value tax collecting ${pct(r.share)} of Scotland's land rent would replace these cuts in full, keeping total revenue the same.`;
+    else if (r.share <= 1) verdict = `A land value tax raising ${money(r.needed)} a year, ${pct(r.share)} of Scotland's land rent, would replace these cuts in full` + (swap.view === "holyrood" ? `, keeping Holyrood's revenue the same.` : `, keeping total revenue the same.`);
     else verdict = `Land rent on these assumptions (${money(r.gross)} a year, or ${money(r.avail)} after knock-on effects on other taxes) is not enough. A full land value tax would leave a gap of ${money(cut - r.avail)} a year.`;
     $("swapresult").replaceChildren(el("div", { class: "swapres" },
-      el("div", { class: "k note" }, "Share of land rent needed"),
-      el("div", { class: "bignum" }, cut ? pct(r.share) : "–"),
-      el("div", { class: "note" }, cut ? `Range ${pct(hi.share)} (generous) to ${pct(lo.share)} (cautious)` : ""),
+      el("div", { class: "k note" }, "Land value tax needed a year"),
+      el("div", { class: "bignum" }, !cut ? "–" : r.share <= 1 ? money(r.needed) : "Not enough"),
+      el("div", { class: "note" }, cut ? `${r.share <= 1 ? pct(r.share) : "Over 100%"} of land rent (range ${sharePct(hi.share)} generous to ${sharePct(lo.share)} cautious)` : ""),
       el("p", { class: "verdict" }, verdict),
       dl([
         ["Taxes cut", money(cut)],
         ["Per person", money(cut / pop)],
         ["Land rent available", money(r.gross)],
         ...(k ? [["of which extra rent from other tax cuts", money(k * (cut - cutProperty))]] : []),
-        ...(cut ? [["Other taxes on land", money(-r.knock, { sign: true })]] : []),
+        ...(cut ? [[swap.view === "holyrood" ? "Other devolved taxes on land" : "Other taxes on land", money(-r.knock, { sign: true })]] : []),
+        ...(cut && swap.view === "holyrood" ? [["UK taxes raised in Scotland (Westminster's budget, not Holyrood's)", money(-r.uk, { sign: true })]] : []),
         [r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total - Math.max(cut - r.avail, 0))],
       ])));
     // compact summary pinned under the sliders on phones and tablets
     $("swapsticky").replaceChildren(...(cut
-      ? [el("span", {}, "Land rent needed ", el("b", {}, pct(r.share))), el("span", {}, `Taxes cut ${money(cut)}`), el("span", { class: r.share <= 1 ? "" : "neg" }, r.share <= 1 ? "Fully replaced" : `Gap ${money(cut - r.avail)}`)]
+      ? [(r.share <= 1 ? el("span", {}, "LVT needed ", el("b", {}, money(r.needed)), ` (${pct(r.share)} of land rent)`) : el("span", {}, "LVT needed ", el("b", {}, "over 100%"), " of land rent")), el("span", {}, `Taxes cut ${money(cut)}`), el("span", { class: r.share <= 1 ? "" : "neg" }, r.share <= 1 ? "Fully replaced" : `Gap ${money(cut - r.avail)}`)]
       : [el("span", {}, "Move a slider to cut a tax.")]));
     // before / after bars
     const sumG = (g, after) => G.filter((l) => l.group === g).reduce((s, l) => s + l.amount * (after && adjustable(l) ? 1 - swap.cuts[l.id] : 1), 0);
