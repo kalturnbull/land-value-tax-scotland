@@ -10,6 +10,10 @@ body = body.replace("<table>", '<div class="tablescroll"><table>').replace("</ta
 # contents list of the main sections, inserted after the page title
 items = "".join(f'<li><a href="#{c["id"]}">{c["name"]}</a></li>' for t in md.toc_tokens for c in t["children"])
 contents = f'<details class="contents"><summary>Contents</summary><ol>{items}</ol></details>'
+# fold the version history behind a toggle; it is a record, not something most readers need
+vh_start = body.index("</h2>", body.index('<h2 id="version-history">')) + len("</h2>")
+vh_end = body.index('<h2 id="sources">')
+body = body[:vh_start] + '\n<details class="history"><summary>Show what changed in each version</summary>' + body[vh_start:vh_end] + "</details>\n" + body[vh_end:]
 h1_end = body.index("</h1>") + len("</h1>")
 body = body[:h1_end] + "\n" + contents + body[h1_end:]
 page = f"""<!DOCTYPE html>

@@ -29,7 +29,7 @@
   <div class="wrap">
     <p class="eyebrow">Beta · independent estimates from open data</p>
     <h1>What could a land value tax raise for Scotland?</h1>
-    <p class="lede">Every piece of land has an unimproved value: the yearly rent its location and natural resources could earn, regardless of any buildings. A Land Value Tax (LVT) is the idea that this value should go to the public, because the landowner didn't create the land or the demand that makes it valuable.</p>
+    <p class="lede">Every piece of land has an unimproved rental value: what its location and natural resources could earn each year, regardless of any buildings. A Land Value Tax (LVT) is the idea that this value should go to the public, because the landowner didn't create the land or the demand that makes it valuable.</p>
     <p class="lede">LVT is a rare kind of tax because it actually incentivises productivity. If landowners can no longer build wealth just by holding land, they are more inclined to use or improve it, for example by farming it or building houses, or to sell it to someone who will.</p>
     <p class="lede">Economist Henry George argued that LVT could raise enough public revenue to replace all other forms of tax. Whether this 'single tax' approach is possible in modern times is up for debate.</p>
     <p class="lede">Using open data, this site estimates what LVT could raise for Scotland, and how far it could go towards replacing other taxes.</p>
@@ -91,7 +91,7 @@
       </div>
       <div id="legend" class="legend" aria-hidden="true"></div>
       <p class="note">Shetland is shown in a box, moved south to fit. Tap or click a council for details.</p>
-      <p class="note">The map uses one rate across Scotland and compares what each council's land would raise with the council tax and business rates collected there today. Councils in red have a shortfall: their land raises less than those taxes. Councils in blue have a surplus. With one national pot, surpluses would cover shortfalls, as Scottish Government grants to councils do today. If each council kept what it raised, councils with a shortfall would need a higher rate or grants. <a href="methodology.html#local-or-national-the-trade-offs">Local or national?</a></p>
+      <p class="note" id="mapnote">At one rate across Scotland, red councils' land would raise less than the council tax and business rates collected there today, and blue councils' more. With one national pot, surpluses cover shortfalls, as grants to councils do now. If each council kept its own, those in red would need a higher rate or grants. <a href="methodology.html#local-or-national-the-trade-offs">Local or national?</a></p>
     </section>
 
     <aside class="detail" id="detail" aria-live="polite"></aside>
@@ -102,7 +102,7 @@
     <p class="tablesummary" id="tablesummary" aria-live="polite"></p>
     <button type="button" class="btn" id="tabletoggle" aria-expanded="false" aria-controls="tablebody">Show all 32 councils</button>
     <div id="tablebody" hidden>
-    <p class="note">Using the policy settings above. Net change is what the area's land would raise, minus the taxes it replaces and any fall in other taxes on land: a minus is a shortfall, a plus a surplus. Click a column heading to sort, or a row to see that council's details.</p>
+    <p class="note">Using the policy settings above. A minus net change is a shortfall, a plus a surplus. Click a column heading to sort, or a row for that council's details.</p>
     <p class="note" id="utilnote" hidden></p>
     <p class="note swipehint" id="swipehint" hidden>Swipe sideways to see all eight columns →</p>
     <div class="tablescroll" id="tablescroll"><table id="tbl"></table></div>
@@ -126,7 +126,7 @@
 
   <section id="swap" class="swapcard">
     <h2>Swap other taxes for a land value tax</h2>
-    <p class="note">Scotland raised £98.3bn in 2025-26, including £81.6bn in taxes (GERS). Cut any tax below to see how much a land value tax would need to raise to make up the difference, and what share of Scotland's land rent that is. This works separately from the share and taxes chosen for the map: it only uses the valuation, allowance and exemption set there.</p>
+    <p class="note">Cut any tax below to see how much a land value tax would need to raise instead, and what share of Scotland's land rent that is. It uses the map's valuation, allowance and exemption, but not its share or taxes replaced. Scotland raised £98.3bn in 2025-26, £81.6bn of it in taxes (GERS).</p>
     <div class="tabs" role="tablist" aria-label="Which taxes">
       <button type="button" role="tab" id="tab-holyrood" aria-selected="true" data-view="holyrood">What Holyrood could do now</button>
       <button type="button" role="tab" id="tab-full" aria-selected="false" data-view="full">Independent Scotland</button>
@@ -147,7 +147,7 @@
           <label class="check"><input type="checkbox" id="upliftOn"> Land rents rise when other taxes are cut</label>
           <label for="uplift" class="upl">Share of each £1 of tax cut that becomes extra land rent <output id="upliftOut">50%</output></label>
           <input type="range" id="uplift" min="0" max="100" step="5" value="50" disabled>
-          <p class="hint">Georgists argue that taxes on work and trade end up holding land rents down, so cutting them raises rents. Economists dispute how large this effect is. Council tax and business rates aren't included here, because the site already counts the rent they hold down. <a href="methodology.html#optional-land-rent-uplift">Why</a></p>
+          <p class="hint">Georgists argue that taxes on work and trade hold land rents down, so cutting them raises rents. Economists dispute how much. Council tax and business rates are left out, as the site already counts this effect for them. <a href="methodology.html#optional-land-rent-uplift">Why</a></p>
         </fieldset>
         <div id="swapsticky" class="swapsticky" aria-hidden="true"></div>
       </div>
@@ -160,7 +160,7 @@
       <h3 id="rr-h">Land and resource rent Scotland already collects</h3>
       <p>Some public revenue already works like a Georgist charge on land or natural resources, though none of it is a land value tax:</p>
       <ul>
-        <li><strong>North Sea oil and gas:</strong> £3.2bn in 2025-26 (GERS, geographical share). Roughly the tax on oil and gas from fields in Scottish waters. It is a tax on a natural resource, much like a land value tax, and it swings widely from year to year with prices.</li>
+        <li><strong>North Sea oil and gas:</strong> £3.2bn in 2025-26 (GERS, geographical share), roughly the tax on oil and gas from fields in Scottish waters. Like a land value tax, it taxes a natural resource, but it swings widely from year to year with prices.</li>
         <li><strong>Crown Estate Scotland:</strong> leases of the seabed, foreshore and rural estates. Its profit was about £131m in 2024-25, and it goes to the Scottish Government.</li>
         <li><strong>ScotWind:</strong> the 2022 auction of seabed areas for offshore wind raised £755m in one-off option fees, which the Scottish Government is spending over several years.</li>
       </ul>
@@ -203,7 +203,7 @@
     <ul>
       <li><strong>These are estimates.</strong> Scotland has no official valuation of land on its own. The site works out each home's land value by taking its price and subtracting what it would cost to rebuild the house, allowing for its age. See <a href="methodology.html">the methodology</a>.</li>
       <li><strong>Council-area averages only.</strong> Nothing here is an estimate for any individual property or household, or anyone's tax bill.</li>
-      <li><strong>It mostly assumes people don't change what they do.</strong> It includes two knock-on effects: land rents rise when council tax and business rates go (except in social housing, public buildings and regulated utilities, where rents aren't set by the market), and other taxes on land raise less. It doesn't model other changes in prices or behaviour, or how a switch would be phased in. See <a href="methodology.html#knock-on-effects">the methodology</a>.</li>
+      <li><strong>It mostly assumes people don't change what they do.</strong> It counts two knock-on effects: land rents rise when council tax and business rates go (but not social rents, public buildings or regulated utilities, which aren't set by the market), and other taxes on land raise less. It doesn't model other changes in prices or behaviour, or how a switch would be phased in. See <a href="methodology.html#knock-on-effects">the methodology</a>.</li>
       <li><strong>Business rates are pooled nationally,</strong> so the council-level comparison shows where the tax base is, not what each council keeps.</li>
     </ul>
   </section>
@@ -238,7 +238,7 @@
         <p class="note">A land value tax would need a public land valuation, and having one would make estimates like these far more reliable.</p>
       </div>
     </div>
-    <p class="note">Already included: real floor areas from 1.3 million energy performance certificates, the mix of flats and houses in each council, and about 5,000 hectares of vacant and derelict land in towns. Details and sources in <a href="methodology.html#what-would-make-this-more-accurate">the methodology</a>.</p>
+    <p class="note">Already included: real floor areas from 1.3 million energy performance certificates, the mix of flats and houses in each council, and vacant and derelict land (about 5,000 hectares in towns, with the rest valued as rural land). Details and sources in <a href="methodology.html#what-would-make-this-more-accurate">the methodology</a>.</p>
   </section>
 </main>
 
