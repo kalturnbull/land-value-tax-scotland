@@ -57,7 +57,7 @@
     }
   },
   "agricultural": {
-    "_comment": "Prices per hectare of bare land (houses and buildings excluded). Strutt & Parker Scottish Farmland Market Review, February 2026: arable and pasture £/acre by region, bottom quartile / average / top quartile, converted at 2.471 acres per hectare.",
+    "_comment": "Prices per hectare of bare land (houses and buildings excluded). Strutt & Parker Scottish Farmland Market Review, February 2026: arable and pasture £/acre by region, bottom quartile / average / top quartile, converted at 2.471 acres per hectare. The quartiles describe how much individual farms differ, not how uncertain the regional average is, so the cautious and generous cases go only part of the way from the average towards each quartile (range_weight).",
     "regions": {
       "Highland and Islands": {
         "arable": [
@@ -156,7 +156,9 @@
       "central": 0.015,
       "high": 0.02,
       "source": "Farmland rents are a small share of capital value; Scottish arable rents are roughly 1-2% of vacant possession prices."
-    }
+    },
+    "range_weight": 0.5,
+    "_range_weight_note": "Cautious = average − 0.5 × (average − bottom quartile); generous = average + 0.5 × (top quartile − average). A judgement: the average of many farms is much less uncertain than any single farm."
   },
   "other_rural": {
     "value_per_ha": {
@@ -194,18 +196,18 @@
         "low": 0.3,
         "central": 0.6,
         "high": 0.9,
-        "source": "Share of each £1 of council tax that is priced into lower house prices and rents, and so returns as land rent when council tax is scrapped. Studies abroad often find property taxes capitalised almost pound for pound (Oates 1969; Palmon and Smith 1998; Høj, Jørgensen and Schou 2018). UK evidence points the same way but suggests buyers may under-weight council tax (Drayton, Levell and Sturrock 2024). Summarised in Scottish Government, Revaluation and reform of council tax in Scotland: design considerations and potential impacts, section 8."
+        "source": "Share of each £1 of council tax that is priced into lower house prices and rents, and so returns as land rent when council tax is scrapped. Applied only to homes let at market rents or owner-occupied: social rents are set by policy, so they would not rise. Studies abroad often find property taxes priced in almost pound for pound (Oates 1969; Palmon and Smith 1998; Høj, Jørgensen and Schou 2018), and UK housing supply responds little to prices (Drayton, Levell and Sturrock 2024), which makes capitalisation more likely. The Scottish Government's Revaluation and reform of council tax in Scotland: design considerations and potential impacts (2025, section 5) summarises this evidence and assumes full capitalisation. The central 60% is lower because the studies measure differences in tax between places; scrapping the tax everywhere is a larger change, and a judgement."
       },
       "non_domestic_rates": {
-        "low": 0.5,
-        "central": 0.75,
-        "high": 1.0,
-        "source": "Share of each £1 of business rates borne by property owners through lower rents in the long run. Bond, Denny, Hall and McCluskey (1996, Fiscal Studies) find much of the burden shifts to owners; Regeneris for the British Property Federation (2016) estimates about 75% within two to three years."
+        "low": 0.25,
+        "central": 0.5,
+        "high": 0.75,
+        "source": "Share of each £1 of business rates borne by property owners through lower rents, applied only to property let in a market (see no_market_rent). Independent UK evidence: Bond, Denny, Hall and McCluskey (1996, Fiscal Studies) found a £1 change in rates was followed by a 45p to 85p opposite change in rents within two years (institutionally owned commercial property, 1987-1992); studies of Small Business Rate Relief find 15p to 32p for small properties (summarised in Lockwood and Tam, POST research briefing RR102, 2026); the Mirrlees Review (2011, chapter 16) expects most of the burden to fall on owners in the long run. A study for the British Property Federation (Regeneris, 2016) put it at about 75%. The central 50% sits at the lower end of the Bond range because small properties pass through less and the evidence covers changes in rates, not abolition. It also keeps the implied land share of rent before rates close to the top of the 20% to 40% land-share range."
       }
     },
     "private_rented_share": {
-      "value": 0.13,
-      "source": "Share of Scottish households renting privately: 330,000 of 2.54 million (Scottish Household Survey 2023, Households in Scotland by housing tenure). Owner-occupied and social rented homes pay no income tax on their land rent today. Cross-check: HMRC Property rental income statistics 2026 put Scotland at 5% of £59bn of unincorporated property income (about £3bn), consistent with about £1.1bn of private rented land rent on the central estimate."
+      "value": 0.133,
+      "source": "Share of dwellings rented privately, by council (Scottish Government, Housing statistics: stock by tenure 2025); 13.3% across Scotland. Owner-occupied and social rented homes pay no income tax on their land rent today. Cross-check: HMRC Property rental income statistics 2026 put Scotland at 5% of £59bn of unincorporated property income (about £3bn)."
     },
     "landlord_tax_rate": {
       "low": 0.35,
@@ -239,6 +241,35 @@
         "high": 0.25,
         "source": "Share of taxable estates held as property (approximate: HMRC Inheritance Tax statistics put UK residential property at roughly a third of the value of taxpaying estates). Multiplied by the land share of house prices."
       }
+    },
+    "no_market_rent": {
+      "_comment": "Business rates on property that has no market rent, or whose prices are regulated, would not turn into higher rents if rates were scrapped, so they are left out of the part 1 uplift (but still counted in the taxes replaced). Shares are taken from each council's gross bills by property class and core description before the 2026 revaluation (Scottish Government, Non-domestic rates revaluation 2026 statistics, additional tables, Table B.1).",
+      "property_classes": [
+        "Education and training",
+        "Public service subjects",
+        "Health and medical"
+      ],
+      "core_descriptions": [
+        "Water",
+        "Waste water treatment",
+        "Railway"
+      ],
+      "_classes_note": "Schools, universities, colleges, hospitals, clinics, police, fire, courts, prisons, military, libraries and council halls (publicly funded, no market rent); Scottish Water and railway property (price-regulated).",
+      "designated_utilities_collected_by": {
+        "Lanarkshire": "South Lanarkshire",
+        "Dunbartonshire and Argyll and Bute": "West Dunbartonshire",
+        "Fife": "Fife",
+        "Highland and Western Isles": "Highland",
+        "Renfrewshire": "Renfrewshire",
+        "Central": "Falkirk"
+      },
+      "_utilities_note": "Rates on designated utilities (national electricity, gas, rail, water and telecoms networks; £962m rateable value, valued by six assessors and left out of the land base) are paid to one council per assessor area. The council is inferred: each listed council's rates income exceeds what its own rateable value implies by about its assessor's utility bills (Table 3.5). Central (£2.7m) is assigned to Falkirk as a best guess. Network utilities are price-regulated, and regulators treat rates as a cost passed on to customers."
+    },
+    "council_housing": {
+      "_comment": "Land under council-owned homes (11.9% of Scotland's homes, by council, Stock by tenure 2025) is left out of the land value tax base: a tax councils pay to the public purse would be the public sector paying itself. Housing association homes (11.3%) stay in the base, because housing associations are independent landlords, but neither gets the council tax uplift. Both are valued at the council's average land value per home, which probably overstates them."
+    },
+    "holyrood_view_devolved_only": {
+      "_comment": "In the tax swap's 'What Holyrood could do now' view, only knock-on changes to devolved taxes (Scottish income tax on landlords, LBTT) count against Holyrood's budget. Changes to UK taxes (corporation tax, capital gains tax, inheritance tax) are shown separately. Unincorporated businesses' income tax is grouped with corporation tax as UK tax; for Scottish taxpayers part of it is devolved, but the amount is small."
     }
   }
 }

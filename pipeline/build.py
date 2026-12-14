@@ -98,6 +98,47 @@ def main():
     put("rateable_value", {norm(r[1]): r[ri] for r in t[h + 1:] if r[1] and r[1] != "All"}, "rateable value")
     put("nd_properties", {norm(r[1]): r[2] for r in t[h + 1:] if r[1] and r[1] != "All"}, "nd properties")
 
+    # --- business rates with no market rent behind them (knock-on part 1 leaves these out)
+    NM = A["knock_on"]["no_market_rent"]
+    t = rows(RAW / "ndr_revaluation_2026_additional.xlsx", "B.1")
+    h = header_index(t, "Council area")
+    hdr = [str(x).replace("\n", " ").strip() for x in t[h]]
+    bi = hdr.index("Total gross bill without transitional relief (before revaluation)")
+    bill_all, bill_nm = {}, {}
+    for r in t[h + 1:]:
+        if not r[0] or norm(r[0]) not in councils:
+            continue
+        c = norm(r[0])
+        if r[1] == "All" and r[2] == "All":
+            bill_all[c] = float(r[bi])
+        elif (r[1] in NM["property_classes"] and r[2] == "All") or (r[1] not in NM["property_classes"] and r[1] != "All" and r[2] in NM["core_descriptions"]):
+            bill_nm[c] = bill_nm.get(c, 0.0) + float(r[bi] or 0)
+    put("ndr_no_market_share", {c: bill_nm.get(c, 0.0) / bill_all[c] for c in bill_all}, "no-market-rent share of rates")
+    t = rows(RAW / "ndr_revaluation_2026.xlsx", "3.5")
+    h = header_index(t, "Assessor")
+    hdr = [str(x).replace("\n", " ").strip() for x in t[h]]
+    bi = hdr.index("Total gross bill without transitional relief (before revaluation)")
+    util = {c: 0.0 for c in councils}
+    for r in t[h + 1:]:
+        if r[0] and r[0] != "Scotland" and r[1] == "All designated utilities":
+            util[norm(NM["designated_utilities_collected_by"][r[0]])] += float(r[bi])
+    put("ndr_utilities", util, "designated utilities' rates by collecting council")
+    for d in councils.values():
+        d["ndr_market"] = max(d["ndr_income"] - d["ndr_utilities"], 0.0) * (1 - d["ndr_no_market_share"])
+
+    # --- housing tenure (Stock by tenure 2025): council-owned, housing association and private rented shares
+    t = rows(RAW / "stock_by_tenure_2025.xlsx", "Tbl Stock by tenure by LA 2025")
+    h = header_index(t, "Area")
+    hdr = [str(x) for x in t[h]]
+    ti = hdr.index("Total number of dwellings")
+    li = next(i for i, x in enumerate(hdr) if x.startswith("Total Number of Dwellings which are from local authorities"))
+    hi = next(i for i, x in enumerate(hdr) if x.startswith("Total Number of Dwellings which are from housing associations"))
+    pi = next(i for i, x in enumerate(hdr) if x.startswith("Total number of dwellings which are Rented privately"))
+    ten = {norm(r[0]): r for r in t[h + 1:] if r[0] and norm(r[0]) in councils}
+    put("la_share", {c: float(r[li] or 0) / float(r[ti]) for c, r in ten.items()}, "council housing share")
+    put("ha_share", {c: float(r[hi] or 0) / float(r[ti]) for c, r in ten.items()}, "housing association share")
+    put("prs_share", {c: float(r[pi] or 0) / float(r[ti]) for c, r in ten.items()}, "private rented share")
+
     # --- manual tables
     put("avg_price", read_manual("house_prices.csv", "average_price"), "house prices")
     put("population", read_manual("population.csv", "population"), "population")
@@ -178,8 +219,10 @@ def main():
             nd_rent = d["rateable_value"] * N["land_share_of_rent"][s]
             nd_cap = nd_rent / N["capital_yield"][s]
             reg = G["regions"][d["price_region"]]
-            ag_cap = (d["ag_arable_ha"] * reg["arable"][i] * acre
-                      + d["ag_pasture_ha"] * reg["pasture"][i] * acre
+            # quartiles show spread between farms, not uncertainty in the average: go part way towards them
+            px = lambda q: q[1] + G["range_weight"] * (q[i] - q[1])
+            ag_cap = (d["ag_arable_ha"] * px(reg["arable"]) * acre
+                      + d["ag_pasture_ha"] * px(reg["pasture"]) * acre
                       + d["ag_rough_ha"] * G["rough_grazing_per_ha"][s])
             ag_rent = ag_cap * G["rent_yield"][s]
             or_cap = d["other_rural_ha"] * O["value_per_ha"][s]
@@ -220,7 +263,9 @@ def main():
             "population": int(d["population"]), "dwellings": int(d["dwellings"]),
             "area_ha": round(d["area_ha"]), "avg_price": int(d["avg_price"]),
             "band_d": round(d["band_d"], 2),
-            "council_tax": round(d["council_tax"]), "ndr_income": round(d["ndr_income"]),
+            "council_tax": round(d["council_tax"]), "ndr_income": round(d["ndr_income"]), "ndr_market": round(d["ndr_market"]),
+            "ndr_utilities": round(d["ndr_utilities"]), "ndr_no_market_share": round(d["ndr_no_market_share"], 4),
+            "la_share": round(d["la_share"], 4), "ha_share": round(d["ha_share"], 4), "prs_share": round(d["prs_share"], 4),
             "rateable_value": round(d["rateable_value"]), "nd_properties": int(d["nd_properties"]),
             "ag_ha": {k: round(d[f"ag_{k}_ha"]) for k in ("arable", "pasture", "rough")},
             "other_rural_ha": round(d["other_rural_ha"]),
@@ -278,6 +323,7 @@ def main():
     dw = sum(o["dwellings"] for o in out)
     print(f"Floor area per home (dwelling-weighted) {sum(o['floor_m2'] * o['dwellings'] for o in out) / dw:.1f} m2; vacant and derelict land in settlements {sum(o['vacant_derelict_ha'] for o in out):,} ha")
     print(f"Council tax billed {billed_total/1e9:.2f}bn (scale factor {k:.3f}); NDR income {ndr_year}: {sum(o['ndr_income'] for o in out)/1e9:.2f}bn")
+    print(f"Business rates with a market rent behind them {sum(o['ndr_market'] for o in out)/1e9:.2f}bn (utilities {sum(o['ndr_utilities'] for o in out)/1e9:.2f}bn left out); council homes {sum(o['la_share'] * o['dwellings'] for o in out) / dw:.1%}, housing association {sum(o['ha_share'] * o['dwellings'] for o in out) / dw:.1%}")
     for s in SCEN:
         tot = {k: sum(o["scenarios"][s][k][0] for o in out) for k in ("residential", "non_domestic", "agricultural", "other_rural", "vacant_derelict")}
         rent = {k: sum(o["scenarios"][s][k][1] for o in out) for k in tot}

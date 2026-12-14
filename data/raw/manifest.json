@@ -48,6 +48,13 @@
     "sha256": "71a27f5a4fbd6a3d274fc50381e737368ab22ec13caff72036bee7d4af60d0b4",
     "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/04/non-domestic-rates-revaluation-2026-statistics/documents/non-domestic-rates-revaluation-2026-statistics-publication-tables/non-domestic-rates-revaluation-2026-statistics-publication-tables/govscot%3Adocument/Non-domestic%2Brates%2Brevaluation%2B2026%2Bstatistics%2B-%2Bpublication%2Btables.xlsx"
   },
+  "ndr_revaluation_2026_additional": {
+    "bytes": 12589280,
+    "file": "ndr_revaluation_2026_additional.xlsx",
+    "retrieved": "2026-12-14T20:22:53+00:00",
+    "sha256": "b8150a6e873173090cf6ab24f145e3df50d2989c5c4a79272893297c45a2f2ed",
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/04/non-domestic-rates-revaluation-2026-statistics/documents/non-domestic-rates-revaluation-2026-statistics-additional-tables/non-domestic-rates-revaluation-2026-statistics-additional-tables/govscot%3Adocument/Non-domestic%2Brates%2Brevaluation%2B2026%2Bstatistics%2B-%2Badditional%2Btables.xlsx"
+  },
   "nrs_household_estimates_2025": {
     "bytes": 233665,
     "file": "nrs_household_estimates_2025.xlsx",
@@ -61,6 +68,13 @@
     "retrieved": "2026-12-14T12:27:21+00:00",
     "sha256": "9c11c712ae71b59fae4041386d2c2f3b7553e359389cbf748c6fb6189d1ce4b3",
     "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2026/06/scottish-house-condition-survey-local-authority-tables-2022-2024/documents/tables/tables/govscot%3Adocument/LA_Tables_2024.ods"
+  },
+  "stock_by_tenure_2025": {
+    "bytes": 172861,
+    "file": "stock_by_tenure_2025.xlsx",
+    "retrieved": "2026-12-14T20:22:53+00:00",
+    "sha256": "b69149bdf5a5496cc9a79b109d2011ca7f8813c10f47eddd896fc5564002548b",
+    "url": "https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2018/09/housing-statistics-stock-by-tenure/documents/stock-by-tenure-2017/stock-by-tenure-2017/govscot%3Adocument/2025%2B-%2BStock%2Bby%2Btenure.xlsx"
   },
   "svdls_2025": {
     "bytes": 111832,
