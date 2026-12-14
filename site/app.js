@@ -367,6 +367,7 @@
   const GERS_SPEND = model.gers.spending.reduce((s, x) => s + x.devolved + x.reserved, 0);
   const GERS_DEFICIT = GERS_SPEND - G.reduce((s, l) => s + l.amount, 0);
   const GERS_GDP = GERS_DEFICIT / (-model.gers.net_fiscal_balance_pct_gdp / 100);
+  const GERS_INTEREST = model.gers.spending.filter((x) => x.function === "Public sector debt interest").reduce((s, x) => s + x.devolved + x.reserved, 0);
   const pctGdp = (v) => `${((100 * v) / GERS_GDP).toFixed(1)}% of GDP`;
   const SWAP_COL = { holyrood: "#2370cd", uk: "#ec8a3a", lvt: "#3c9a5f", other: dark ? "#6b6b66" : "#b9b9b2" };
   const adjustable = (l) => l.group === "holyrood" || (swap.view === "full" && l.group === "uk");
@@ -469,7 +470,7 @@
     renderTaxList(); renderSwap();
   }));
   $("viewnote").textContent = VIEWNOTE.holyrood;
-  $("deficithint").textContent = `Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)} (GERS). For comparison, the UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU's rule for its members is 3%. Most countries run some deficit, so closing all of it is not the only sensible aim. `;
+  $("deficithint").textContent = `Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)} (GERS). ${money(GERS_INTEREST)} of it is interest on debt; the other ${money(GERS_DEFICIT - GERS_INTEREST)} is the gap between revenue and all other spending. The interest bill would depend on how much UK debt Scotland took on and the rate lenders charged, and it grows if debt grows faster than the economy. For comparison, the UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU's rule for its members is 3%. Most countries run some deficit, so closing all of it is not the only sensible aim. `;
   $("deficithint").append(el("a", { href: "methodology.html#the-deficit-in-the-independent-scotland-view" }, "Why"));
   $("deficit").addEventListener("input", () => { swap.deficit = +$("deficit").value / 100; $("deficitOut").textContent = `${$("deficit").value}%`; renderSwap(); });
   $("upliftOn").addEventListener("change", () => { swap.upliftOn = $("upliftOn").checked; $("uplift").disabled = !swap.upliftOn; renderSwap(); });
