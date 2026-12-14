@@ -103,7 +103,17 @@ The 'Swap other taxes' section works at Scotland level. It uses *Government Expe
 
 - **What Holyrood could do now** offers sliders for the five taxes the Scottish Parliament controls: Scottish income tax on earnings and pensions (£20.3bn of liabilities), council tax (£3.3bn), non-domestic rates (£3.2bn), Land and Buildings Transaction Tax (£1.0bn) and Scottish Landfill Tax (£0.06bn). Together these are about 28% of revenue raised in Scotland.
 - **Full Georgist Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn). Cutting these would need powers held at Westminster, so this view is a thought experiment.
-- North Sea revenue, non-tax receipts (such as the operating surplus of public bodies) and the VAT refunds accounting item are kept as they are.
+- North Sea revenue, non-tax revenue and the VAT refunds accounting item are kept as they are.
+
+Revenue adds up as follows: £27.8bn of devolved taxes, £51.0bn of UK taxes and the £2.7bn VAT refunds item make the £81.6bn of taxes. North Sea revenue adds £3.2bn and non-tax revenue £13.6bn, for £98.3bn in all. Non-tax revenue is mostly the gross operating surplus of public bodies and public corporations such as Scottish Water (£9.8bn), plus interest and dividends (£3.5bn).
+
+### Rent Scotland already collects
+
+Some public revenue already works like a charge on land or natural resources. None of it is a land value tax, and it is kept as it is in the swap:
+
+- **North Sea oil and gas revenue**, £3.2bn in 2025-26 on a geographical share (GERS). These are taxes on extracting a natural resource, so economists treat them as resource rent.
+- **Crown Estate Scotland** manages the seabed out to 12 nautical miles, most of the foreshore and four rural estates, and leases them out. Its net revenue profit was about £131m in 2024-25 (*Crown Estate Scotland Annual Report and Accounts to 31 March 2025*), and it is paid to the Scottish Government.
+- **ScotWind**, Crown Estate Scotland's 2022 auction of seabed areas for offshore wind, raised £755m in one-off option fees. The Scottish Government is spending them over several years (Scottish Government, FOI release 202600514906, and *Scottish Budget 2025-26*, Annex A).
 
 For any set of cuts, the site shows the share of Scotland's annual land rent (Steps 1 to 5, after any allowance or exemption) a land value tax would need to collect to keep total revenue unchanged. Above 100%, land rent on those assumptions cannot replace the cuts, and the shortfall is shown.
 
@@ -201,6 +211,8 @@ All Crown copyright, used under the [Open Government Licence v3.0](https://www.n
 - Scottish Government, *Scottish Vacant and Derelict Land Survey 2025*.
 - Office for National Statistics, *Local Authority Districts (December 2024) Boundaries UK BUC*. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
 - Scottish Government, *Government Expenditure and Revenue Scotland 2025-26*.
+- Crown Estate Scotland, *Annual Report and Accounts to 31 March 2025* (cited).
+- Scottish Government, *Information relating to ScotWind option fees: FOI release* (202600514906), and *Scottish Budget 2025-26*, Annex A.
 - Strutt & Parker, *Scottish Farmland Market Review*, February 2026 (published prices, cited).
 - Scottish Land Commission, *Rural Land Market Data Report 2025* (cited).
 - City of Edinburgh Council, *Cost of works* (BCIS-based rates, cited).
