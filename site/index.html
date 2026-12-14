@@ -100,7 +100,7 @@
     <p class="note">Scotland raised £98.3bn in 2025-26, including £81.6bn in taxes (GERS). Cut any tax below and see how much a land value tax would need to raise to make up the difference, and what share of Scotland's land rent that is. Uses the valuation assumptions, allowance and exemptions set above.</p>
     <div class="tabs" role="tablist" aria-label="Which taxes">
       <button type="button" role="tab" id="tab-holyrood" aria-selected="true" data-view="holyrood">What Holyrood could do now</button>
-      <button type="button" role="tab" id="tab-full" aria-selected="false" data-view="full">Full Georgist Scotland</button>
+      <button type="button" role="tab" id="tab-full" aria-selected="false" data-view="full">Independent Scotland</button>
     </div>
     <p class="viewnote" id="viewnote"></p>
     <div class="swapgrid">
@@ -114,6 +114,12 @@
           <input type="range" id="uplift" min="0" max="100" step="5" value="50" disabled>
           <p class="hint">Georgists argue that taxes on work and trade end up reducing land rents, so cutting them raises rents ('all taxes come out of rent'). Economists dispute how large this effect is. Council tax and business rates are left out here, because the knock-on effects already count the rent they hold down. Off by default. <a href="methodology.html#optional-land-rent-uplift">Why</a></p>
         </fieldset>
+        <fieldset class="uplift" id="deficitbox" hidden>
+          <legend>The deficit</legend>
+          <label for="deficit" class="upl">Share of today's deficit to close with land value tax <output id="deficitOut">0%</output></label>
+          <input type="range" id="deficit" min="0" max="100" step="5" value="0">
+          <p class="hint" id="deficithint"></p>
+        </fieldset>
         <div id="swapsticky" class="swapsticky" aria-hidden="true"></div>
       </div>
       <div>
@@ -125,7 +131,7 @@
       <h3 id="rr-h">Rent Scotland already collects from land and natural resources</h3>
       <p>Some public revenue already works like a Georgist charge on land or natural resources, though none of it is a land value tax:</p>
       <ul>
-        <li><strong>North Sea oil and gas:</strong> £3.2bn in 2025-26 (GERS, geographical share). Taxes on extracting a natural resource, so economists treat them as resource rent.</li>
+        <li><strong>North Sea oil and gas:</strong> £3.2bn in 2025-26 (GERS, geographical share). Taxes on extracting a natural resource, so economists treat them as resource rent. The geographical share is roughly the revenue from fields in Scottish waters, and it varies widely from year to year with oil and gas prices.</li>
         <li><strong>Crown Estate Scotland:</strong> leases of the seabed, foreshore and rural estates. Its net revenue profit was about £131m in 2024-25, and it goes to the Scottish Government.</li>
         <li><strong>ScotWind:</strong> the 2022 auction of seabed areas for offshore wind raised £755m in one-off option fees, which the Scottish Government is spending over several years.</li>
       </ul>

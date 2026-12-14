@@ -168,7 +168,7 @@ The headline figures, the map, the council table and details, and the tax swap a
 The 'Swap other taxes' section works at Scotland level. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
 
 - **What Holyrood could do now** offers sliders for the five taxes the Scottish Parliament controls: Scottish income tax on earnings and pensions (£20.3bn of liabilities), council tax (£3.3bn), non-domestic rates (£3.2bn), Land and Buildings Transaction Tax (£1.0bn) and Scottish Landfill Tax (£0.06bn). Together these are about 28% of revenue raised in Scotland.
-- **Full Georgist Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn). Cutting these would need powers held at Westminster, so this view is a thought experiment.
+- **Independent Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn), as if Scotland set all of its own taxes. Today these are set at Westminster, so this view is a what-if. It is the full Georgist idea: replace taxes on work, trade and buildings with a tax on land. It uses today's taxes from GERS, which describes Scotland's finances as part of the UK. It is not a forecast of an independent Scotland's budget, which would depend on choices such as defence, pensions and how much UK debt Scotland took on (see [Public spending context](#public-spending-context)).
 - North Sea revenue, non-tax revenue and the VAT refunds accounting item are kept as they are.
 - The result leads with the land value tax needed in pounds, then gives it as a share of land rent. In the Holyrood view, knock-on changes to UK taxes are shown but don't count against Holyrood's revenue.
 
@@ -178,13 +178,26 @@ Revenue adds up as follows: £27.8bn of devolved taxes, £51.0bn of UK taxes and
 
 Some public revenue already works like a charge on land or natural resources. None of it is a land value tax, and it is kept as it is in the swap:
 
-- **North Sea oil and gas revenue**, £3.2bn in 2025-26 on a geographical share (GERS). These are taxes on extracting a natural resource, so economists treat them as resource rent.
+- **North Sea oil and gas revenue**, £3.2bn in 2025-26 on a geographical share (GERS). These are taxes on extracting a natural resource, so economists treat them as resource rent. A geographical share means roughly the revenue from oil and gas fields in Scottish waters. It varies widely from year to year with oil and gas prices, so it is an uncertain base for any budget.
 - **Crown Estate Scotland** manages the seabed out to 12 nautical miles, most of the foreshore and four rural estates, and leases them out. Its net revenue profit was about £131m in 2024-25 (*Crown Estate Scotland Annual Report and Accounts to 31 March 2025*), and it is paid to the Scottish Government.
 - **ScotWind**, Crown Estate Scotland's 2022 auction of seabed areas for offshore wind, raised £755m in one-off option fees. The Scottish Government is spending them over several years (Scottish Government, FOI release 202600514906, and *Scottish Budget 2025-26*, Annex A).
 
 For any set of cuts, the site shows the share of Scotland's annual land rent (Steps 1 to 5, after any allowance or exemption) a land value tax would need to collect to keep total revenue unchanged. Above 100%, land rent on those assumptions cannot replace the cuts, and the shortfall is shown.
 
 GERS measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The differences are small and do not affect the conclusions.
+
+### The deficit in the Independent Scotland view
+
+In the Independent Scotland view, a second slider asks the land value tax to close part of today's deficit as well as replace any taxes cut. The deficit is GERS's net fiscal balance for 2025-26: spending of £123.6bn against revenue of £98.3bn, a gap of £25.3bn, or 10.9% of Scottish GDP. Closing 50% of it, for example, adds £12.6bn to what the land value tax must raise. The result shows the deficit left afterwards in pounds and as a share of GDP.
+
+Points to bear in mind:
+
+- **Zero is not the only sensible aim.** Most countries borrow every year. What matters for a country's finances is whether its debt grows faster than its economy over time. For comparison, the UK as a whole runs a deficit of 4.2% of GDP in 2025-26 (GERS), and EU rules ask members to keep theirs below 3%.
+- **Part of the deficit is interest.** GERS's spending includes £11.3bn of interest on debt (Scotland's population share of UK debt interest). Take that out and the rest, about £14.1bn, is the gap between revenue and spending on services and benefits, which economists call the primary deficit. Interest is paid on the debt built up over the years, not on one year's deficit, but each year's deficit adds to that debt, so borrowing now raises interest bills later. The bill grows as a share of the economy when debt grows faster than the economy does.
+- **The deficit depends on choices an independent Scotland would make.** GERS gives Scotland a population share of UK debt interest (£11.3bn of the £123.6bn) and of reserved spending such as defence. An independent Scotland would negotiate its share of UK debt and set its own defence and other budgets, so its starting deficit could be larger or smaller than GERS shows.
+- **Borrowing costs depend on the currency.** A country that borrows in its own currency, with its own central bank, usually borrows more cheaply and with less risk than one using another country's currency. Which currency an independent Scotland would use is one of the big open questions, and it affects how large a deficit would be safe.
+- **A bigger land value tax has other effects.** Collecting a larger share of land rent lowers land prices further, which reduces other taxes on land (counted in the knock-on effects) and the value of land as security for loans. Supporters argue that a land value tax harms growth less than most taxes, which would make it a better way to close a deficit than raising income tax or VAT; how much better is uncertain.
+- **GERS itself is disputed** (see Public spending context below), so treat the deficit figure as a starting point, not a forecast.
 
 ## Optional land rent uplift
 
