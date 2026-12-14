@@ -367,7 +367,7 @@
   const adjustable = (l) => l.group === "holyrood" || (swap.view === "full" && l.group === "uk");
   const VIEWNOTE = {
     holyrood: "Taxes the Scottish Parliament already controls. Cutting Scottish income tax is within its powers; replacing council tax and business rates with a land value tax would need new Scottish legislation but no new powers from Westminster.",
-    full: "Every tax raised in Scotland, as if Scotland set all of its own taxes. Today VAT, National Insurance and other UK taxes are set at Westminster, so this is a what-if, not something Holyrood could do now. Figures are from GERS, which describes Scotland as part of the UK; an independent Scotland's finances could differ.",
+    full: "Every tax raised in Scotland, as if Scotland set all of its own taxes. Today VAT, National Insurance and other UK taxes are set at Westminster, so this is a what-if, not something Holyrood could do now. This is the full Georgist idea: replace taxes on work, trade and buildings with a tax on land. The figures are today's taxes from GERS, which describes Scotland as part of the UK. They are not a forecast of an independent Scotland's budget, which would depend on choices such as defence, pensions and a share of UK debt.",
   };
   const cutLabel = (v) => (v ? `−${v}%` : "0%");
   function renderTaxList() {

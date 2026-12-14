@@ -168,7 +168,7 @@ The headline figures, the map, the council table and details, and the tax swap a
 The 'Swap other taxes' section works at Scotland level. It uses *Government Expenditure and Revenue Scotland 2025-26* (GERS, Scottish Government, August 2026), which estimates all public sector revenue raised in Scotland: £98.3bn including a geographical share of North Sea revenue, of which £81.6bn is taxes.
 
 - **What Holyrood could do now** offers sliders for the five taxes the Scottish Parliament controls: Scottish income tax on earnings and pensions (£20.3bn of liabilities), council tax (£3.3bn), non-domestic rates (£3.2bn), Land and Buildings Transaction Tax (£1.0bn) and Scottish Landfill Tax (£0.06bn). Together these are about 28% of revenue raised in Scotland.
-- **Independent Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn), as if Scotland set all of its own taxes. Today these are set at Westminster, so this view is a what-if. It still uses GERS figures, which describe Scotland's finances as part of the UK; the revenue and spending of an independent Scotland could differ (see [Public spending context](#public-spending-context)).
+- **Independent Scotland** adds every UK tax that GERS attributes to Scotland, such as VAT (£16.3bn) and National Insurance (£15.2bn), as if Scotland set all of its own taxes. Today these are set at Westminster, so this view is a what-if. It is the full Georgist idea: replace taxes on work, trade and buildings with a tax on land. It uses today's taxes from GERS, which describes Scotland's finances as part of the UK. It is not a forecast of an independent Scotland's budget, which would depend on choices such as defence, pensions and how much UK debt Scotland took on (see [Public spending context](#public-spending-context)).
 - North Sea revenue, non-tax revenue and the VAT refunds accounting item are kept as they are.
 - The result leads with the land value tax needed in pounds, then gives it as a share of land rent. In the Holyrood view, knock-on changes to UK taxes are shown but don't count against Holyrood's revenue.
 
@@ -178,7 +178,7 @@ Revenue adds up as follows: £27.8bn of devolved taxes, £51.0bn of UK taxes and
 
 Some public revenue already works like a charge on land or natural resources. None of it is a land value tax, and it is kept as it is in the swap:
 
-- **North Sea oil and gas revenue**, £3.2bn in 2025-26 on a geographical share (GERS). These are taxes on extracting a natural resource, so economists treat them as resource rent.
+- **North Sea oil and gas revenue**, £3.2bn in 2025-26 on a geographical share (GERS). These are taxes on extracting a natural resource, so economists treat them as resource rent. A geographical share means roughly the revenue from oil and gas fields in Scottish waters. It varies widely from year to year with oil and gas prices, so it is an uncertain base for any budget.
 - **Crown Estate Scotland** manages the seabed out to 12 nautical miles, most of the foreshore and four rural estates, and leases them out. Its net revenue profit was about £131m in 2024-25 (*Crown Estate Scotland Annual Report and Accounts to 31 March 2025*), and it is paid to the Scottish Government.
 - **ScotWind**, Crown Estate Scotland's 2022 auction of seabed areas for offshore wind, raised £755m in one-off option fees. The Scottish Government is spending them over several years (Scottish Government, FOI release 202600514906, and *Scottish Budget 2025-26*, Annex A).
 
