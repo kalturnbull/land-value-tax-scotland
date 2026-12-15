@@ -543,7 +543,7 @@
     $("viewnote").replaceChildren(VIEWNOTE[swap.view], ...(swap.view === "holyrood" ? more("who-could-bring-in-a-land-value-tax-today", "Who could bring in a land value tax today") : []));
   }
   showViewNote();
-  $("deficithint").replaceChildren(`Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)} (`, el("a", { href: "methodology.html#src-gers" }, "GERS"), `), of which ${money(GERS_INTEREST)} is interest on debt. The UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU asks its members to stay below 3%. Most countries run some deficit, so closing all of it is not the only sensible aim.`);
+  $("deficithint").replaceChildren(`Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)}, the size of Scotland's economy (`, el("a", { href: "methodology.html#src-gers" }, "GERS"), `), of which ${money(GERS_INTEREST)} is interest on debt. The UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU asks its members to stay below 3%. Most countries run some deficit, so closing all of it is not the only sensible aim.`);
   $("deficithint").append(...more("the-deficit-in-the-independent-scotland-view", "The deficit in the Independent Scotland view"));
   $("deficit").addEventListener("input", () => { swap.deficit = +$("deficit").value / 100; $("deficitOut").textContent = `${$("deficit").value}%`; renderSwap(); });
   $("upliftOn").addEventListener("change", () => { swap.upliftOn = $("upliftOn").checked; $("uplift").disabled = !swap.upliftOn; renderSwap(); });
@@ -563,7 +563,7 @@
     $("spendstats").replaceChildren(
       stat("Public spending for Scotland", money(spend), `${money(spend / C.reduce((s, c) => s + c.population, 0))} per person`),
       stat("Revenue raised in Scotland", money(revenue), "Including a geographical share of North Sea revenue"),
-      stat("Deficit (spending minus revenue)", money(spend - revenue), `${-model.gers.net_fiscal_balance_pct_gdp}% of GDP (UK as a whole: ${-model.gers.uk_net_fiscal_balance_pct_gdp}%)`),
+      stat("Deficit (spending minus revenue)", money(spend - revenue), `${-model.gers.net_fiscal_balance_pct_gdp}% of GDP, the size of Scotland's economy (UK as a whole: ${-model.gers.uk_net_fiscal_balance_pct_gdp}%)`),
     );
     const main = ["Social protection", "Health", "Education and training", "Public sector debt interest", "Accounting adjustments", "Defence", "Public order and safety", "Transport"];
     const rows = S.filter((x) => main.includes(x.function)).sort((p, q) => q.devolved + q.reserved - p.devolved - p.reserved);
