@@ -303,3 +303,4 @@ html{scroll-padding-top:60px}
 @media (max-width:600px){.eyebrow{position:relative}.tip{position:static}.tiptext{left:0;right:0;transform:none;width:auto;max-width:none}}
 .statsnote{margin:-28px 0 28px}
 .doc li:has(>span[id^="src-"]:target){background:var(--surface);outline:2px solid var(--accent);outline-offset:4px}
+.mlink::after{content:"\00a0\2192";content:"\00a0\2192" / ""}

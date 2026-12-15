@@ -17,8 +17,10 @@
   };
   const pct = (x) => `${Math.round(x * 100)}%`;
   const sharePct = (x) => (x > 1 ? "over 100%" : pct(x));
-  // "More in the methodology: <heading>", the site's standard link to a methodology section
-  const more = (anchor, heading) => [" More in the methodology: ", el("a", { href: `methodology.html#${anchor}` }, heading)];
+  // the site's standard link to a methodology section: the section's heading, styled with a trailing arrow (.mlink),
+  // and "(methodology)" for screen readers
+  const mlink = (anchor, text) => el("a", { class: "mlink", href: `methodology.html#${anchor}` }, text, el("span", { class: "vh" }, " (methodology)"));
+  const more = (anchor, heading) => [" ", mlink(anchor, heading)];
   function el(tag, attrs = {}, ...kids) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -306,7 +308,7 @@
         ["Council-owned homes (not taxed)", pct(c.la_share)],
         ["Housing association homes", pct(c.ha_share)],
       ]),
-      el("p", { class: "note" }, "How each part is estimated: ", el("a", { href: "methodology.html#step-1-homes-residual-valuation" }, "Steps 1 to 6 of the methodology")),
+      el("p", { class: "note" }, mlink("step-1-homes-residual-valuation", "How each part is estimated")),
     );
   }
 
@@ -526,7 +528,7 @@
         el("div", { class: "bar", role: "img", "aria-label": `${name}: ` + segs.filter((x) => x[1] > 0).map((x) => `${x[0]} ${money(x[1])}`).join(", ") },
           ...segs.filter((x) => x[1] > 0).map(([lab, v, col]) => { const s = el("span", { class: col === "gap" ? "gap" : "", style: `width:${(100 * v) / barMax}%` + (col === "gap" ? "" : `;background:${col}`) }); s.title = `${lab} ${money(v)}`; return s; })))),
       el("div", { class: "keyrow" }, ...[["Devolved taxes", SWAP_COL.holyrood], ["UK taxes", SWAP_COL.uk], ["Land value tax", SWAP_COL.lvt], ["Other revenue", SWAP_COL.other], ["Shortfall", "gap"]].map(([k2, c2]) => el("span", {}, el("i", c2 === "gap" ? { class: "gap" } : { style: `background:${c2}` }), k2))),
-      el("p", { class: "note" }, "Figures from ", el("a", { href: "methodology.html#src-gers" }, `GERS ${model.gers.year}`), `, except council tax and business rates, which use the councils' own figures so they match the headline and the map.`, ...more("swapping-other-taxes-for-a-land-value-tax", "Swapping other taxes for a land value tax")),
+      el("p", { class: "note" }, "Figures from ", el("a", { href: "methodology.html#src-gers" }, `GERS ${model.gers.year}`), `, except council tax and business rates, which use the councils' own figures so they match the headline and the map.`),
     );
   }
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
@@ -537,9 +539,8 @@
     renderTaxList(); renderSwap();
   }));
   function showViewNote() {
-    $("viewnote").replaceChildren(VIEWNOTE[swap.view], ...(swap.view === "holyrood"
-      ? more("who-could-bring-in-a-land-value-tax-today", "Who could bring in a land value tax today")
-      : more("swapping-other-taxes-for-a-land-value-tax", "Swapping other taxes for a land value tax")));
+    // the Independent Scotland view is covered by the swap intro's link, so only the Holyrood view adds one
+    $("viewnote").replaceChildren(VIEWNOTE[swap.view], ...(swap.view === "holyrood" ? more("who-could-bring-in-a-land-value-tax-today", "Who could bring in a land value tax today") : []));
   }
   showViewNote();
   $("deficithint").replaceChildren(`Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)} (`, el("a", { href: "methodology.html#src-gers" }, "GERS"), `), of which ${money(GERS_INTEREST)} is interest on debt. The UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU asks its members to stay below 3%. Most countries run some deficit, so closing all of it is not the only sensible aim.`);
