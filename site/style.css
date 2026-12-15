@@ -34,9 +34,6 @@ fieldset{border:0;padding:0;margin:14px 0 0}
 legend{font-size:.9rem;font-weight:600;padding:0}
 .controls .radio,.controls .check{font-weight:400;margin-top:6px}
 .hint{font-size:.8rem;color:var(--ink3);margin:.3em 0 0}
-.sharewrap{position:relative}
-.sharemark{position:absolute;bottom:-5px;width:2px;height:8px;margin-left:-1px;background:var(--ink2);pointer-events:none}
-.linkish{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit}
 .maphead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .maphead label{font-size:.9rem;font-weight:600}
 select{max-width:100%;font:inherit;padding:4px 8px;border-radius:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
@@ -174,7 +171,6 @@ tr.total td{font-weight:700}
   .controls .radio,.controls .check,.uplift .check{display:flex;align-items:center;gap:8px;min-height:40px;margin-top:0}
   input[type=checkbox],input[type=radio]{width:20px;height:20px;margin:0;flex:none}
   input[type=range]{height:36px}
-  .linkish{display:inline-block;padding:7px 0}
   .note a,.hint a{padding:7px 0}
   .btn{min-height:44px;padding:8px 16px}
 }

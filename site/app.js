@@ -182,15 +182,6 @@
   // ---------- render
   function render() {
     $("shareOut").textContent = `${Math.round(state.share * 100)}%`;
-    // mark the share that exactly replaces the selected taxes, so the plain swap is one move away
-    const repl = totals(state.scenario).replaced;
-    const even = repl ? Math.ceil(100 * shareNeeded(repl, state.scenario).x) : null;
-    const mk = $("shareMark");
-    mk.hidden = !(even && even <= 100);
-    if (!mk.hidden) mk.style.left = `calc(8px + (100% - 16px) * ${even / 100})`;
-    $("neutral").hidden = !repl;
-    $("neutral").textContent = even > 100 ? "Even 100% would not replace the selected taxes" : `Set to ${even}% (marked), which replaces the selected taxes exactly`;
-    $("neutral").disabled = even > 100;
     $("allowanceOut").textContent = state.allowance ? money(state.allowance) : "None";
 
     const res = new Map(C.map((c) => [c.code, calc(c)]));
@@ -385,11 +376,6 @@
   $("council").append(...[...C].sort((a, b) => a.name.localeCompare(b.name)).map((c) => el("option", { value: c.code }, c.name)));
   $("council").addEventListener("change", () => { state.selected = null; if ($("council").value) select($("council").value); else render(); revealDetail(); });
   $("metric").addEventListener("change", read);
-  $("neutral").addEventListener("click", () => {
-    const t = totals(state.scenario);
-    const s = Math.min(100, Math.ceil(100 * shareNeeded(t.replaced, state.scenario).x));
-    $("share").value = s; read();
-  });
 
 
   // ---------- tax swap (Scotland-wide, GERS 2025-26)
