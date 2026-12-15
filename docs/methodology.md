@@ -135,6 +135,15 @@ The evidence:
 
 On the central estimate this adds £2.6bn a year of land rent when both taxes are replaced: £1.6bn from council tax and £1.1bn from business rates (£1.3bn cautious, £4.0bn generous).
 
+**Income tax and National Insurance, in the tax swap.** When the tax swap cuts taxes on earnings (Scottish income tax, and in the Independent Scotland view National Insurance), tenants and buyers have more take-home pay, and they bid part of it into rents and house prices where homes are slow to be built. The site adds 5% / 10% / 20% of each £1 cut as extra land rent (cautious / central / generous), on homes let at market rents or owner-occupied only, shared between councils by their land rent. This is a long-run effect: rents adjust as leases end and homes change hands. The evidence, and why the share is far below council tax's:
+
+- Housing supply in the UK responds little to prices (Drayton, Levell and Sturrock, 2024), so extra spending on housing mostly raises rents rather than adding homes. But households spend roughly a fifth to a third of their income on housing, so most of a tax cut is spent on other things.
+- Comparing homes on either side of Swiss municipal borders, rents are about 0.3% higher for each 1% less income tax paid, much of it because people move to the low-tax side (Basten, von Ehrlich and Lassmann, 2017). A Scotland-wide cut would draw far fewer people from the rest of the UK than a move to the next town, so less of it would be priced in.
+- UK housing benefit shows that rents respond only partly to what tenants can pay. Landlords bore 60% to 67% of 1990s cuts aimed at new claimants (Gibbons and Manning, 2006), but only about 10% of the much wider 2011-12 cuts (Brewer, Browne, Emmerson, Hood and Joyce, *The curious incidence of rent subsidies*, IFS).
+- In a tax swap the money comes from landowners, including owner-occupiers, who then have less to spend on housing. That offsets part of the extra bidding by tenants.
+
+The 10% central share is a judgement from this evidence, not a measured figure. Cutting Scottish income tax by 10% (£2.0bn) adds about £0.2bn a year of land rent on the central estimate; cutting all of it adds about £2.0bn. For a typical private tenant, the rent rise works out at roughly a third of their own saving, because rents follow what everyone in the area gains and renters spend more of their income on housing than the average household. Social rents would not rise.
+
 **Council housing.** Land under council-owned homes is left out of the land value tax base. A tax councils paid on their own housing would be the public sector paying itself, and it would have to come out of council rents or grants. On the central estimate that land would otherwise add £0.9bn a year of land rent. Housing association land stays in the base, because housing associations are independent landlords, but the tax would put pressure on their rents. Both are valued at the council's average land value per home, which probably overstates them, because social housing is more often in lower-value areas.
 
 Public buildings such as schools and hospitals stay in the base (about £0.4bn of land rent on the central estimate). They pay business rates today, so replacing those rates with a land value tax swaps one transfer between public bodies for another.
@@ -149,7 +158,7 @@ On the central estimate, at the 52% needed to replace council tax and business r
 
 Income tax on landlords and LBTT are devolved. Corporation tax, capital gains tax and inheritance tax go to Westminster. The map and council table count both, as GERS does for revenue raised in Scotland. In the tax swap's "What Holyrood could do now" view, only the devolved changes count against Holyrood's budget, and the change in UK taxes is shown separately. Unincorporated businesses' income tax is treated as UK tax here; for Scottish taxpayers it is partly devolved, but the amount is small.
 
-The headline figures, the map, the council table and details, and the tax swap all include both effects. In the tax swap, part 1 scales with how much of council tax and business rates is cut, and part 2 leaves out any tax that is already cut. The optional land rent uplift below then applies only to the other taxes cut, so nothing is counted twice.
+The headline figures, the map, the council table and details, and the tax swap all include both effects. In the tax swap, part 1 scales with how much of council tax, business rates and taxes on earnings is cut, and part 2 leaves out any tax that is already cut. The optional land rent uplift below then applies only to the other taxes cut, so nothing is counted twice.
 
 ## Swapping other taxes for a land value tax
 
@@ -190,9 +199,9 @@ Off by default and clearly labelled on the site.
 
 Georgists argue that taxes on wages, trade and buildings are ultimately borne partly by landowners: a business or household can only pay so much for a location, so the more they pay in other taxes, the less they can pay in rent. Remove those taxes and competition for good locations pushes land rents up. Some Georgist writers take this to its limit as 'all taxes come out of rent' (for example Mason Gaffney, *The Hidden Taxable Capacities of Land*, 2009, and Fred Harrison's work for the Land Research Trust), which would mean cutting £1 of other taxes adds £1 to land rent.
 
-Mainstream evidence supports a partial version of this for property taxes. Business rates in the UK are largely passed back to property owners through lower rents over time (Bond, Denny, Hall and McCluskey, *Who pays business rates?*, Fiscal Studies, 1996; Mirrlees Review, *Tax by Design*, 2011, chapter 16). For taxes on wages and spending the effect is much less certain and is disputed.
+Mainstream evidence supports a partial version of this for property taxes. Business rates in the UK are largely passed back to property owners through lower rents over time (Bond, Denny, Hall and McCluskey, *Who pays business rates?*, Fiscal Studies, 1996; Mirrlees Review, *Tax by Design*, 2011, chapter 16). For taxes on wages the evidence supports a smaller effect, which the site counts in the knock-on effects above. For taxes on spending and profits it is much less certain and is disputed.
 
-The site therefore lets you choose what share of each £1 of tax cut becomes extra land rent (0 to 100%, 50% when switched on). The extra rent is added to the land rent available to tax. Council tax and business rates are left out of this switch, because the knock-on effects above already cover them. Treat results with this switched on as an illustration of the Georgist argument, not a forecast.
+The site therefore lets you choose what share of each £1 of tax cut becomes extra land rent (0 to 100%, 50% when switched on). The extra rent is added to the land rent available to tax. Council tax, business rates, income tax and National Insurance are left out of this switch, because the knock-on effects above already cover them. Treat results with this switched on as an illustration of the Georgist argument, not a forecast.
 
 ## Public spending context
 
@@ -228,6 +237,8 @@ The main page lists benefits of a land value tax beyond replacing other taxes. H
 A common worry is that landlords would simply add a land value tax to rents. Economists broadly agree that, for a tax on land alone, they mostly can't. The amount of land is fixed, so a tax doesn't reduce how much is available, and landlords already charge what the market will bear. The tax is instead 'capitalised': buyers pay less for land that carries a tax, so the cost falls on whoever owns the land when the tax is introduced. Adam Smith made this point about taxes on ground rents (*The Wealth of Nations*, 1776, Book V, Chapter 2), and the Mirrlees Review reached the same view (*Tax by Design*, 2011, chapter 16).
 
 The evidence on business rates points the same way, even though rates fall on buildings as well as land: a £1 change in rates was followed by a 45p to 85p opposite change in rents within two years (Bond, Denny, Hall and McCluskey, 1996; see Knock-on effects above). Tenants also pay council tax today, so replacing it with a land value tax on owners would leave them better off. In market lets the site assumes rents rise to take back part of that saving (60% on the central estimate); social tenants keep all of it.
+
+**Cutting other taxes can still raise rents.** If the swap cuts income tax, tenants have more to spend, and some of it is bid into higher rents where homes are scarce (see Knock-on effects: the site assumes 10p of each £1 cut on the central estimate, and a typical private tenant keeps about two-thirds of their own saving). This is not the land value tax being passed on: it would happen with any income tax cut, however it was paid for. The difference a land value tax makes is who keeps the rise. Higher rents mean higher land values and a higher tax, so most of the rise goes to the public rather than to landlords. Henry George made this the centre of his case: without a tax on land, the gains from progress end up in land rent (*Progress and Poverty*, 1879). Private tenants who pay little or no income tax still face the rise, so they gain mostly from council tax going.
 
 The caveats are about timing and contracts, not the principle:
 
@@ -268,9 +279,9 @@ The site's revenue figures do not depend on who ends up paying. They estimate th
 ## What the estimates do not do
 
 - **No individual properties.** Every figure is a council-area total or average. Nothing here is, or should be read as, a tax bill for any home, business or farm.
-- **Mostly static.** Apart from the knock-on effects and the optional land rent uplift, the estimates do not model how prices, rents, building or behaviour would respond to a reform, how a transition would work, or deferral schemes for people who are asset-rich and income-poor.
+- **Mostly static.** Apart from the knock-on effects (including land rents rising as income tax is cut in the tax swap) and the optional land rent uplift, the estimates do not model how prices, rents, building or behaviour would respond to a reform, how a transition would work, or deferral schemes for people who are asset-rich and income-poor.
 - **Averages hide variation.** A council's average house price hides big differences between neighbourhoods. The next version will work at data-zone level (neighbourhoods of a few hundred homes) to show this.
-- **Assumptions drive the answer.** The ranges are wide because the land share of non-domestic rents, the building value of homes (rebuild costs and depreciation), the yield that turns land values into rents, and how much of council tax and business rates returns to land are all genuinely uncertain. They are not statistical confidence intervals.
+- **Assumptions drive the answer.** The ranges are wide because the land share of non-domestic rents, the building value of homes (rebuild costs and depreciation), the yield that turns land values into rents, and how much of council tax, business rates and income tax returns to land are all genuinely uncertain. They are not statistical confidence intervals.
 
 ## How this compares with earlier work
 
@@ -373,6 +384,10 @@ All Crown copyright, used under the [Open Government Licence v3.0](https://www.n
 - OECD (2010), *Tax Policy Reform and Economic Growth*, OECD Tax Policy Studies No. 20 (cited).
 - Oates, W. and Schwab, R. (1997), 'The impact of urban land taxation: the Pittsburgh experience', *National Tax Journal* 50(1) (cited).
 - Drayton, E., Levell, P. and Sturrock, D. (2024), *The determinants of local housing supply in England*, IFS working paper (cited).
+- Basten, C., von Ehrlich, M. and Lassmann, A. (2017), 'Income taxes, sorting and the costs of housing: evidence from municipal boundaries in Switzerland', *Economic Journal* 127(601) (cited).
+- Gibbons, S. and Manning, A. (2006), 'The incidence of UK housing benefit: evidence from the 1990s reforms', *Journal of Public Economics* 90(4-5) (cited).
+- Brewer, M., Browne, J., Emmerson, C., Hood, A. and Joyce, R., *The curious incidence of rent subsidies: evidence of heterogeneity from administrative data*, Institute for Fiscal Studies (cited).
+- George, H. (1879), *Progress and Poverty* (cited).
 - Scottish Government, [*Scottish Vacant and Derelict Land Survey 2025*](https://www.gov.scot/publications/scottish-vacant-and-derelict-land-survey-2025/).
 - Office for National Statistics, *Local Authority Districts (December 2024) Boundaries UK BUC*. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
 - Scottish Government, [*Government Expenditure and Revenue Scotland 2025-26*](https://www.gov.scot/publications/government-expenditure-revenue-scotland-2025-26/).

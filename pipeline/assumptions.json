@@ -198,6 +198,12 @@
         "high": 0.9,
         "source": "Share of each £1 of council tax that is priced into lower house prices and rents, and so returns as land rent when council tax is scrapped. Applied only to homes let at market rents or owner-occupied: social rents are set by policy, so they would not rise. Studies abroad often find property taxes priced in almost pound for pound (Oates 1969; Palmon and Smith 1998; Høj, Jørgensen and Schou 2018), and UK housing supply responds little to prices (Drayton, Levell and Sturrock 2024), which makes capitalisation more likely. The Scottish Government's Revaluation and reform of council tax in Scotland: design considerations and potential impacts (2025, section 5) summarises this evidence and assumes full capitalisation. The central 60% is lower because the studies measure differences in tax between places; scrapping the tax everywhere is a larger change, and a judgement."
       },
+      "earnings_taxes": {
+        "low": 0.05,
+        "central": 0.1,
+        "high": 0.2,
+        "source": "Share of each £1 cut from taxes on earnings (Scottish income tax; in the Independent Scotland view also National Insurance) that becomes extra land rent over time, because tenants and buyers with more take-home pay bid part of it into rents and prices. Applied only to homes let at market rents or owner-occupied, shared between councils by their land rent. Housing supply responds little to prices in the UK (Drayton, Levell and Sturrock 2024: an average local elasticity of about 0.14 in England), so extra spending on housing mostly raises rents. Households spend roughly a fifth to a third of income on housing, so most of a cut goes elsewhere. Comparing homes either side of Swiss municipal borders, rents are about 0.3% higher for each 1% less income tax paid, much of it from people moving to the low-tax side (Basten, von Ehrlich and Lassmann 2017, Economic Journal); a Scotland-wide cut would draw far fewer people, so less is priced in. UK housing benefit evidence shows rents respond to what tenants can pay only partly: landlords bore 60% to 67% of 1990s cuts (Gibbons and Manning 2006) but about 10% of the wider 2011-12 cuts (Brewer, Browne, Emmerson, Hood and Joyce). In a tax swap the money comes from landowners, which offsets part of the extra bidding. The 5p / 10p / 20p range is a judgement from this evidence, not a measured figure."
+      },
       "non_domestic_rates": {
         "low": 0.25,
         "central": 0.5,
