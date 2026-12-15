@@ -240,6 +240,8 @@ The evidence on business rates points the same way, even though rates fall on bu
 
 **Cutting other taxes can still raise rents.** If the swap cuts income tax, tenants have more to spend, and some of it is bid into higher rents where homes are scarce (see Knock-on effects: the site assumes 10p of each £1 cut on the central estimate, and a typical private tenant keeps about two-thirds of their own saving). This is not the land value tax being passed on: it would happen with any income tax cut, however it was paid for. The difference a land value tax makes is who keeps the rise. Higher rents mean higher land values and a higher tax, so most of the rise goes to the public rather than to landlords. Henry George made this the centre of his case: without a tax on land, the gains from progress end up in land rent (*Progress and Poverty*, 1879). Private tenants who pay little or no income tax still face the rise, so they gain mostly from council tax going.
 
+**More homes should hold rents down.** A land value tax pushes the other way on rents over time. Holding land empty costs as much as using it, and building more on a plot adds nothing to the tax, unlike council tax bands and business rates, so owners have more reason to build more homes on the same land. Pennsylvania towns that taxed land more heavily than buildings saw more housing units, mostly more homes rather than bigger ones (Banzhaf and Lavery, 2010, *Journal of Urban Economics*), and Pittsburgh saw more building after it did so (Oates and Schwab, 1997), but studies disagree on the size of the effect because other changes happened at the same time. In Scotland the main limits on building are planning permission and infrastructure such as roads, water and schools, which a land value tax does not change, and new homes take years to arrive. So the site treats lower rents from more building as a likely benefit, not a promise, and does not count it. If it happens, it also trims the land rent the tax can collect.
+
 The caveats are about timing and contracts, not the principle:
 
 - Many commercial leases make the tenant responsible for all taxes on the property, so a tenant could carry the cost until the lease is renegotiated or the rent is reviewed.
@@ -382,6 +384,7 @@ All Crown copyright, used under the [Open Government Licence v3.0](https://www.n
 - Lockwood, B. and Tam, E. (2026), *Impacts of taxation on small businesses: business rates in the UK*, Parliamentary Office of Science and Technology research briefing RR102 (cited).
 - Mirrlees, J. and others (2011), *Tax by Design*, chapter 16 (cited).
 - OECD (2010), *Tax Policy Reform and Economic Growth*, OECD Tax Policy Studies No. 20 (cited).
+- Banzhaf, H. S. and Lavery, N. (2010), 'Can the land tax help curb urban sprawl? Evidence from growth patterns in Pennsylvania', *Journal of Urban Economics* 67(2) (cited).
 - Oates, W. and Schwab, R. (1997), 'The impact of urban land taxation: the Pittsburgh experience', *National Tax Journal* 50(1) (cited).
 - Drayton, E., Levell, P. and Sturrock, D. (2024), *The determinants of local housing supply in England*, IFS working paper (cited).
 - Basten, C., von Ehrlich, M. and Lassmann, A. (2017), 'Income taxes, sorting and the costs of housing: evidence from municipal boundaries in Switzerland', *Economic Journal* 127(601) (cited).
