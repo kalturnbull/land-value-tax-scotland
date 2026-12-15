@@ -44,7 +44,7 @@ The `Build and deploy site` workflow publishes `site/` to GitHub Pages on every 
 
 ## Hosting and search
 
-The site is set up for https://landvaluetax.scot. Each page names its canonical address there, `site/robots.txt` and `site/sitemap.xml` point search engines to it, and `site/_headers` keeps a Cloudflare Pages `pages.dev` address out of search results. Settings made outside the repo:
+The site is set up for https://landvaluetax.scot. Each page names its canonical address there, `site/robots.txt` and `site/sitemap.xml` point search engines to it, and `site/_headers` keeps a Cloudflare Pages `pages.dev` address out of search results and sets the security headers (a strict Content Security Policy: the site loads nothing from other websites, so keep any new script or style in the repo). After a week of HTTPS working on every address, raise `Strict-Transport-Security` to `max-age=31536000`. Settings made outside the repo:
 
 - Redirect www.landvaluetax.scot to landvaluetax.scot (301, keeping the path), and always use HTTPS.
 - Once Cloudflare serves the site, turn off the `Build and deploy site` workflow (or GitHub Pages) so there is only one copy.

@@ -372,6 +372,7 @@
     state.metric = $("metric").value;
     render();
   };
+  $("controls").addEventListener("submit", (e) => e.preventDefault());
   $("controls").addEventListener("input", read);
   $("council").append(...[...C].sort((a, b) => a.name.localeCompare(b.name)).map((c) => el("option", { value: c.code }, c.name)));
   $("council").addEventListener("change", () => { state.selected = null; if ($("council").value) select($("council").value); else render(); revealDetail(); });
