@@ -1,5 +1,8 @@
-# Cloudflare Pages: keep the project's pages.dev address out of search results,
-# so only landvaluetax.scot is indexed. Preview deployments are already noindexed by Cloudflare.
+# Keep Cloudflare's own addresses (workers.dev, or pages.dev if Pages is used) out of search results,
+# so only landvaluetax.scot is indexed.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
+
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 
