@@ -40,14 +40,14 @@ node pipeline/prerender.mjs     # needs Playwright: npm i --no-save playwright &
 cd site && python -m http.server  # then open http://localhost:8000
 ```
 
-The `Build and deploy site` workflow publishes `site/` to GitHub Pages on every push to `main`. The `Fetch source data` workflow can be run by hand to refresh `data/raw/`.
+Cloudflare Pages serves the committed `site/` folder as it is, with no build step, so run the steps above and commit the results whenever the data or code changes. The `Fetch source data` workflow can be run by hand to refresh `data/raw/`.
 
 ## Hosting and search
 
 The site is set up for https://landvaluetax.scot. Each page names its canonical address there, `site/robots.txt` and `site/sitemap.xml` point search engines to it, and `site/_headers` keeps a Cloudflare Pages `pages.dev` address out of search results and sets the security headers (a strict Content Security Policy: the site loads nothing from other websites, so keep any new script or style in the repo). After a week of HTTPS working on every address, raise `Strict-Transport-Security` to `max-age=31536000`. Settings made outside the repo:
 
 - Redirect www.landvaluetax.scot to landvaluetax.scot (301, keeping the path), and always use HTTPS.
-- Once Cloudflare serves the site, turn off the `Build and deploy site` workflow (or GitHub Pages) so there is only one copy.
+- Cloudflare Pages project: production branch `main`, framework preset None, no build command, build output directory `site`.
 - Add the domain to Google Search Console and Bing Webmaster Tools and submit the sitemap.
 
 If you change the address, update `ORIGIN` in `pipeline/prerender.mjs`, the canonical and social tags at the top of `site/index.html` and `pipeline/render_docs.py`, and `site/robots.txt`.
