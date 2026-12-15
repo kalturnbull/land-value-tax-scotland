@@ -4,7 +4,9 @@ An open, interactive estimate of how much a Georgist land value tax could raise 
 
 **Status: beta.** Council-area level only. Estimates, not tax bills. See [the methodology](docs/methodology.md) before quoting any number.
 
-Built by Kal Turnbull with help from [Claude Code](https://claude.com/claude-code), which is why many commits credit Claude as a co-author.
+Built by Kal Turnbull with help from [Claude Code](https://claude.com/claude-code).
+
+Contributions are welcome: open an issue or a pull request. To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## What it shows
 
