@@ -487,7 +487,7 @@
       ] : []),
       el("h4", { class: "swaphead" }, "After the swap"),
       dl([
-        ...(cut && swap.view === "holyrood" && Math.abs(r.uk) >= 50e6 ? [["UK taxes raised in Scotland (Westminster's budget, not Holyrood's)", money(-r.uk, { sign: true })]] : []),
+        ...(cut && swap.view === "holyrood" && Math.abs(r.uk) >= 50e6 ? [[el("span", {}, "Change in UK taxes (corporation, capital gains, inheritance)", el("span", { class: "sub" }, "Westminster's budget, not Holyrood's")), money(-r.uk, { sign: true })]] : []),
         [!dcut && r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total + dcut - short)],
         ...(swap.view === "full" ? [[short ? "Deficit after the swap (grows by the gap)" : "Deficit after the swap", `${money(deficitAfter)} (${pctGdp(deficitAfter)})`]] : []),
       ])));
