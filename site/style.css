@@ -239,8 +239,7 @@ html{scroll-padding-top:60px}
 /* intro figure: land part vs building part */
 .splitfig .ground{fill:var(--soil)}
 .splitfig .landpart{fill:var(--lvt)}
-.splitfig .near rect,.splitfig .near path{fill:var(--ink3);opacity:.55}
-.splitfig .near .win{fill:var(--bg);opacity:1}
+.splitfig .near rect,.splitfig .near path{fill:none;stroke:var(--ink3);stroke-width:1.3;stroke-linejoin:round}
 .splitfig .flow{fill:none;stroke:var(--lvt);stroke-width:1.6;stroke-dasharray:3 3}
 .splitfig .tip{fill:var(--lvt)}
 .splitfig .home rect{fill:var(--home)}
@@ -261,6 +260,7 @@ html{scroll-padding-top:60px}
 .splitfig .pnote{margin:4px 0 0;font-size:.78rem;color:var(--ink3);line-height:1.3}
 .splitfig .home .hub,.splitfig .home .blade{fill:var(--roof)}
 @media (max-width:380px){.splitfig .ptitle{font-size:.76rem}.splitfig .panels{gap:12px}}
-.splitfig .wind{fill:none;stroke:var(--ink3);stroke-width:1.6;stroke-linecap:round}
+.splitfig .wind{fill:none;stroke:var(--ink3);stroke-width:1.5;stroke-linecap:round}
 .splitfig .rock{fill:var(--rock)}
 .splitfig .ore path{fill:var(--ore)}
+.outchip{border:1.5px solid var(--ink3);background:transparent}
