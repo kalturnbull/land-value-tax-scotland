@@ -37,3 +37,15 @@
     mark();
   }
 }
+
+// beta explanation: also opens on tap or click, closes on Escape or a tap elsewhere
+{
+  const tip = document.querySelector(".tip");
+  if (tip) {
+    const btn = tip.querySelector(".tipbtn");
+    const set = (open) => { tip.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); set(!tip.classList.contains("open")); });
+    document.addEventListener("click", (e) => { if (!tip.contains(e.target)) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  }
+}
