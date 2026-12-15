@@ -1,5 +1,0 @@
-# Exact versions, so a new release can't change the build without review. Dependabot proposes updates.
-openpyxl==3.1.5
-shapely==2.2.0
-markdown==3.11.4
-py7zr==0.22.0  # only for pipeline/epc_summary.py
