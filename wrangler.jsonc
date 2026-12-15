@@ -1,0 +1,14 @@
+// Cloudflare Workers static-assets config: serves the committed site/ folder as it is, with no Worker script.
+// The Worker in the Cloudflare dashboard must have this exact name, or Workers Builds refuses to deploy.
+// Build settings there: production branch main, build command empty, deploy command `npx wrangler deploy`.
+{
+  "name": "landvaluetax-scot",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    // unknown paths get site/404.html with a 404 status
+    "not_found_handling": "404-page",
+    // /methodology serves methodology.html, matching the canonical links and sitemap
+    "html_handling": "auto-trailing-slash"
+  }
+}
