@@ -272,10 +272,15 @@ html{scroll-padding-top:60px}
 .splitfig .ore path{fill:var(--ore)}
 .nearchip{background:var(--near)}
 .doc h1{max-width:none;font-size:clamp(2rem,4vw,2.8rem)}
-/* intro on wide screens: the text keeps a readable measure on the left, and the drawings sit beside it on the right */
+/* intro: on narrow screens the drawings sit between the paragraphs they illustrate (flex order);
+   from 1000px wide the text is one column with a readable measure and the drawings stack beside it */
+.site-header>.wrap{display:flex;flex-direction:column}
+.introtext,.introfigs{display:contents}
+.o0{order:0}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}
 @media (min-width:1000px){
-  .site-header>.wrap{display:flow-root}
-  .site-header h1{max-width:24ch}
-  .site-header .lvtfig{float:right;clear:right;width:calc(100% - 36rem - 56px);max-width:620px;margin:0 0 24px 56px}
-  .site-header .lede,.site-header .byline{max-width:36rem}
+  .site-header>.wrap{display:grid;grid-template-columns:minmax(0,36rem) minmax(0,1fr);column-gap:56px;align-items:start}
+  .introtext,.introfigs{display:block}
+  .site-header h1{max-width:none}
+  .introfigs .lvtfig{max-width:none;margin:0 0 20px}
+  .introfigs .lvtfig:first-child{margin-top:6px}
 }
