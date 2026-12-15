@@ -119,9 +119,15 @@ tr.total td{font-weight:700}
 .uplift output{float:right;font-weight:650}
 .uplift input[type=range]{width:100%;accent-color:var(--accent)}
 .bignum{font-family:var(--serif);font-size:2.4rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
-.swapres dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.9rem;margin:10px 0 0}
-.swapres dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.swapres dl{display:grid;grid-template-columns:1fr auto;gap:4px 0;font-size:.9rem;margin:10px 0 0}
+.swapres dd{margin:0;padding-left:12px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .swapres dt{color:var(--ink2)}
+.swapres dt .sub{display:block;font-size:.8rem;color:var(--ink3)}
+.swaphead{font-size:.8rem;font-weight:650;color:var(--ink);margin:18px 0 0;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.swapres .key{color:var(--ink);font-weight:650}
+.swapres .total{border-top:1px solid var(--ink3);padding-top:5px;margin-top:2px;color:var(--ink);font-weight:650}
+.swapres .swaphead + dl{margin-top:6px}
+.swapres .snapshot{margin:14px 0 0}
 .verdict{margin:12px 0 0;font-size:.92rem;padding:4px 12px;border-left:3px solid var(--accent)}
 .swapbars{margin-top:18px}
 .swapbars .row{margin:10px 0}

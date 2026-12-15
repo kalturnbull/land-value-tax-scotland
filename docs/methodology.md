@@ -161,7 +161,7 @@ The 'Swap other taxes for a land value tax' section works at Scotland level. You
 
 Revenue adds up as follows: £27.8bn of devolved taxes, £51.0bn of UK taxes and the £2.7bn VAT refunds item make the £81.6bn of taxes. North Sea revenue adds £3.2bn and non-tax revenue £13.6bn, for £98.3bn in all. Non-tax revenue is mostly the gross operating surplus of public bodies and public corporations such as Scottish Water (£9.8bn), plus interest and dividends (£3.5bn).
 
-GERS measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The differences are small and do not affect the conclusions.
+GERS measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The tax swap uses the council-level figures for these two taxes, so its amounts match the headline and the map, which need figures for each council and GERS does not give them. The £14m difference is booked with the VAT refunds as an accounting entry, so total revenue stays at the GERS figure.
 
 ### Rent Scotland already collects
 
@@ -198,7 +198,7 @@ The site therefore lets you choose what share of each £1 of tax cut becomes ext
 
 The 'Where the money goes' panel shows total managed expenditure for Scotland in 2025-26 from GERS (£123.6bn), by function and split between devolved spending (Scottish Government, councils and devolved public bodies, £75.1bn) and reserved spending by UK Government bodies (£48.5bn). With revenue of £98.3bn, including a geographical share of North Sea revenue, GERS estimates a net fiscal balance of −£25.3bn, or −10.9% of Scottish GDP, against −4.2% for the UK as a whole.
 
-It is there for context only: a land value tax changes how money is raised, not how much is spent, so the site has no spending sliders.
+It is there for context only: a land value tax changes how money is raised, not how much is spent. Whether government spending could be more efficient matters, but it is a separate debate, so the site has no spending sliders.
 
 GERS is an official statistic, but it is contested. It describes Scotland's public finances as part of the UK: some reserved spending (such as defence and debt interest) and some revenue (such as corporation tax and North Sea revenue) are allocated to Scotland by population or modelled estimates rather than measured, and the figures say nothing directly about how finances would look under different constitutional arrangements. The site takes no position on that debate.
 

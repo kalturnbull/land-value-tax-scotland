@@ -46,7 +46,7 @@ const description = "Estimated yearly land rent and land value for each of Scotl
 const jsonld = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: "Land value tax for Scotland", inLanguage: "en-GB" },
+    { "@type": "WebSite", "@id": `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: "Land Value Tax for Scotland", inLanguage: "en-GB" },
     {
       "@type": "Dataset",
       name: "Land value tax estimates for Scotland's council areas",
