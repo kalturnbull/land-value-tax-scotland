@@ -4,6 +4,8 @@ An open, interactive estimate of how much a Georgist land value tax could raise 
 
 **Status: beta.** Council-area level only. Estimates, not tax bills. See [the methodology](docs/methodology.md) before quoting any number.
 
+Built by Kal Turnbull with help from [Claude Code](https://claude.com/claude-code), which is why many commits credit Claude as a co-author.
+
 ## What it shows
 
 - The estimated annual rental value of land in each council area (homes, non-domestic property, farmland, other rural land, and vacant and derelict land in towns), with cautious, central and generous estimates.
