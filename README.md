@@ -25,6 +25,7 @@ pipeline/build.py          builds site/data/model.json and data/processed/counci
 pipeline/render_docs.py    turns docs/methodology.md into site/methodology.html
 pipeline/prerender.mjs     writes the default figures, council table and sources into site/index.html,
                            so they can be read without JavaScript; also writes structured data and site/sitemap.xml
+pipeline/share_image.mjs   draws site/share.png (link preview) and site/apple-touch-icon.png from the site's CSS and drawings
 site/                      the static website (no framework, no tracking)
 site/fonts/                Source Serif 4 and Public Sans (SIL Open Font License, licences alongside), served from the site itself
 ```
@@ -38,6 +39,7 @@ python pipeline/epc_summary.py  # optional: refresh EPC floor areas (needs py7zr
 python pipeline/build.py
 python pipeline/render_docs.py
 node pipeline/prerender.mjs     # needs Playwright: npm i --no-save playwright && npx playwright install chromium
+node pipeline/share_image.mjs   # optional: redraw the link preview image and home-screen icon
 cd site && python -m http.server  # then open http://localhost:8000
 ```
 
