@@ -60,6 +60,7 @@ If you change the address, update `ORIGIN` in `pipeline/prerender.mjs`, the cano
 - Every number traces back to a published source or a stated assumption.
 - Ranges, not false precision.
 - No estimates below neighbourhood (data zone) level, and never for individual properties.
+- Let the numbers speak. Outside the introduction, which is the author's own case for a land value tax, the site states what the model does and doesn't include rather than weighing in on debates it doesn't measure.
 
 ## Links and sources
 
