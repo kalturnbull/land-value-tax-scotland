@@ -381,7 +381,9 @@
 
   // ---------- tax swap (Scotland-wide, GERS 2025-26)
   const G = model.gers.lines;
-  const swap = { view: "holyrood", cuts: Object.fromEntries(G.map((l) => [l.id, 0])), upliftOn: false, uplift: 0.5, deficit: 0 };
+  // starts with council tax and business rates replaced, as in the headline figures and the map
+  const START_CUTS = { council_tax: 1, ndr: 1 };
+  const swap = { view: "holyrood", cuts: Object.fromEntries(G.map((l) => [l.id, START_CUTS[l.id] || 0])), upliftOn: false, uplift: 0.5, deficit: 0 };
   // GERS deficit and GDP, for the Independent Scotland view's deficit slider
   const GERS_SPEND = model.gers.spending.reduce((s, x) => s + x.devolved + x.reserved, 0);
   const GERS_DEFICIT = GERS_SPEND - G.reduce((s, l) => s + l.amount, 0);
@@ -460,7 +462,7 @@
       dl([
         ["Taxes cut", money(cut)],
         ["Taxes cut per person", money(cut / pop)],
-        [cutFrac.council_tax < 1 || cutFrac.ndr < 1 ? "Land rent available (rises as you cut council tax and business rates)" : "Land rent available", money(r.gross)],
+        [cutFrac.council_tax < 1 || cutFrac.ndr < 1 ? "Land rent a year, all of it (rises as you cut council tax and business rates)" : "Land rent a year, all of it", money(r.gross)],
         ...(r.added > 1e6 ? [["of which extra rent once council tax and business rates go", money(r.added)]] : []),
         ...(k ? [["of which extra rent from other tax cuts", money(k * (cut - cutProperty))]] : []),
         ...(dcut ? [["Deficit to close", money(dcut)]] : []),
@@ -503,9 +505,9 @@
   $("deficit").addEventListener("input", () => { swap.deficit = +$("deficit").value / 100; $("deficitOut").textContent = `${$("deficit").value}%`; renderSwap(); });
   $("upliftOn").addEventListener("change", () => { swap.upliftOn = $("upliftOn").checked; $("uplift").disabled = !swap.upliftOn; renderSwap(); });
   $("uplift").addEventListener("input", () => { swap.uplift = +$("uplift").value / 100; $("upliftOut").textContent = `${$("uplift").value}%`; renderSwap(); });
-  const setAll = (v) => { for (const l of G) if (adjustable(l)) swap.cuts[l.id] = v; renderTaxList(); renderSwap(); };
+  const setAll = (v) => { for (const l of G) if (adjustable(l)) swap.cuts[l.id] = v === "start" ? START_CUTS[l.id] || 0 : v; renderTaxList(); renderSwap(); };
   $("cutAll").addEventListener("click", () => setAll(1));
-  $("cutNone").addEventListener("click", () => { swap.deficit = 0; $("deficit").value = "0"; $("deficitOut").textContent = "0%"; setAll(0); });
+  $("cutNone").addEventListener("click", () => { swap.deficit = 0; $("deficit").value = "0"; $("deficitOut").textContent = "0%"; setAll("start"); });
   renderTaxList();
 
 
