@@ -112,13 +112,13 @@
     lph: { label: "Land value per home (sale price)", get: (c, r) => r.lph, fmt: money },
   };
 
-  // ---------- colour (validated reference ramps: blue sequential; blue/red diverging, grey midpoint)
+  // ---------- colour: sand-to-peat sequential for land values; terracotta (shortfall) to teal (surplus) diverging, sand midpoint
   const theme = document.documentElement.dataset.theme;
   const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  const SEQ = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
-  const NEG = ["#b52a2b", "#ec4647", "#f3a0a0"]; // strongest first
-  const POS = ["#9dc8f7", "#338ced", "#0f4a96"];
-  const MID = dark ? "#383838" : "#efefef";
+  const SEQ = ["#f1e6c6", "#e2cc93", "#cca862", "#ab823f", "#86602b", "#5e411c", "#3a2810"];
+  const NEG = ["#9c3d17", "#d0773f", "#efc3a2"]; // strongest first
+  const POS = ["#b9dcd7", "#4f9f97", "#155e58"];
+  const MID = dark ? "#4a5254" : "#e6dfcf";
   function scale(values, diverging) {
     if (diverging) {
       const m = Math.max(...values.map(Math.abs)) || 1;
@@ -239,7 +239,7 @@
     );
   }
 
-  const COLORS3 = ["#2370cd", "#ec8a3a", "#3c9a5f", "#8a5cc2"];
+  const COLORS3 = dark ? ["#c9c4b8", "#b9a27a", "#7aa35f", "#a98bb5"] : ["#3d4a4f", "#b9a27a", "#4f7a3a", "#7a5a86"]; // homes, non-domestic, farmland, vacant
   function renderDetail(res) {
     const d = $("detail");
     const c = C.find((x) => x.code === state.selected);
@@ -388,7 +388,7 @@
   const GERS_GDP = GERS_DEFICIT / (-model.gers.net_fiscal_balance_pct_gdp / 100);
   const GERS_INTEREST = model.gers.spending.filter((x) => x.function === "Public sector debt interest").reduce((s, x) => s + x.devolved + x.reserved, 0);
   const pctGdp = (v) => `${((100 * v) / GERS_GDP).toFixed(1)}% of GDP`;
-  const SWAP_COL = { holyrood: "#2370cd", uk: "#ec8a3a", lvt: "#3c9a5f", other: dark ? "#6b6b66" : "#b9b9b2" };
+  const SWAP_COL = dark ? { holyrood: "#7fa7cc", uk: "#d6a25e", lvt: "#7aa35f", other: "#4a5356" } : { holyrood: "#2b4f73", uk: "#c08a3e", lvt: "#4f7a3a", other: "#d6d0c3" };
   const adjustable = (l) => l.group === "holyrood" || (swap.view === "full" && l.group === "uk");
   const VIEWNOTE = {
     holyrood: "Taxes the Scottish Parliament controls. Holyrood could already replace council tax and business rates with a local land value tax collected by councils. Using one to cut income tax is harder: it would need Westminster's agreement, or councils raising more so the Scottish Government could give them less.",
@@ -454,7 +454,7 @@
     const deficitAfter = GERS_DEFICIT - dcut + short;
     $("swapresult").replaceChildren(el("div", { class: "swapres" },
       el("div", { class: "k note" }, "Land value tax needed a year"),
-      el("div", { class: "bignum" }, !tgt ? "–" : r.share <= 1 ? money(r.needed) : "Not enough"),
+      el("div", { class: "bignum" }, !tgt ? "£0" : r.share <= 1 ? money(r.needed) : "Not enough"),
       el("div", { class: "note" }, !tgt ? "" : lo.share > 1 && hi.share > 1 ? "More than all land rent, on every valuation" : `${r.share <= 1 ? pct(r.share) : "Over 100%"} of land rent (${sharePct(lo.share)} cautious, ${sharePct(hi.share)} generous)`),
       el("p", { class: "verdict" }, verdict),
       dl([
@@ -525,7 +525,7 @@
     const rest = S.filter((x) => !main.includes(x.function));
     rows.push({ function: "Everything else", devolved: rest.reduce((s, x) => s + x.devolved, 0), reserved: rest.reduce((s, x) => s + x.reserved, 0) });
     const max = Math.max(...rows.map((x) => x.devolved + x.reserved));
-    const DEV = "#2370cd", RES = "#ec8a3a";
+    const DEV = SWAP_COL.holyrood, RES = SWAP_COL.uk;
     // plain names for two of GERS's technical spending categories (the methodology lists the official names)
     const PLAIN = { "Social protection": "Pensions, benefits and social care", "Public order and safety": "Police, courts, prisons and fire services", "Accounting adjustments": "Accounting adjustments (mostly wear and tear on public assets)", "Public sector debt interest": "Interest on debt" };
     $("spendbars").replaceChildren(
