@@ -71,4 +71,13 @@ If you change the address, update `ORIGIN` in `pipeline/prerender.mjs`, the cano
 
 ## Licences
 
-Code: to be chosen (MIT suggested). Data: Contains public sector information licensed under the Open Government Licence v3.0. Boundaries: Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024. Farmland prices are cited from Strutt & Parker and the Scottish Land Commission.
+- **Code** (everything in `pipeline/`, and the HTML, CSS and JavaScript in `site/`): MIT, see [LICENSE](LICENSE).
+- **Data** in `data/raw/`, `data/manual/` and `data/processed/`: Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Each file's publisher is listed in `pipeline/sources.json` or in the file's header.
+- **Boundaries**: Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
+- **Fonts** in `site/fonts/`: SIL Open Font License 1.1, licences alongside.
+- **Written content** (the introduction, explainers and methodology text): © Kal Turnbull.
+- Farmland prices are cited from Strutt & Parker and the Scottish Land Commission, with links in the methodology's sources list.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) to report a problem privately.
