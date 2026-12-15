@@ -26,6 +26,9 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python pipeline/build.py
       - run: python pipeline/render_docs.py
+      # write the default figures, table and sources into index.html for search engines and link previews
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node pipeline/prerender.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
