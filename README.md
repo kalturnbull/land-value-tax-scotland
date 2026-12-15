@@ -31,7 +31,7 @@ site/                      the static website (no framework, no tracking)
 To rebuild locally:
 
 ```sh
-pip install -r pipeline/requirements.txt
+pip install -r requirements.txt
 python pipeline/fetch.py        # optional: refresh the official files
 python pipeline/epc_summary.py  # optional: refresh EPC floor areas (needs py7zr; ~3 GB unpacked, temporary)
 python pipeline/build.py
@@ -47,7 +47,7 @@ Cloudflare (a Worker with static assets, configured in `wrangler.jsonc`) serves 
 The site is set up for https://landvaluetax.scot. Each page names its canonical address there, `site/robots.txt` and `site/sitemap.xml` point search engines to it, and `site/_headers` keeps Cloudflare's `workers.dev` and `pages.dev` addresses out of search results and sets the security headers (a strict Content Security Policy: the site loads nothing from other websites, so keep any new script or style in the repo). After a week of HTTPS working on every address, raise `Strict-Transport-Security` to `max-age=31536000`. Settings made outside the repo:
 
 - Redirect www.landvaluetax.scot to landvaluetax.scot (301, keeping the path), and always use HTTPS.
-- Cloudflare Worker `landvaluetax-scot`, Settings > Build: production branch `main`, build command empty, deploy command `npx wrangler deploy`. Every push to `main` deploys `site/` as committed. Keep `requirements.txt` and `package.json` out of the repo root, or Cloudflare's build will try to install them. Custom domains landvaluetax.scot and www.landvaluetax.scot under Settings > Domains & Routes.
+- Cloudflare Worker `landvaluetax-scot`, Settings > Build: production branch `main`, build command empty, deploy command `npx wrangler deploy`. Custom domains landvaluetax.scot and www.landvaluetax.scot under Settings > Domains & Routes.
 - Add the domain to Google Search Console and Bing Webmaster Tools and submit the sitemap.
 
 If you change the address, update `ORIGIN` in `pipeline/prerender.mjs`, the canonical and social tags at the top of `site/index.html` and `pipeline/render_docs.py`, and `site/robots.txt`.
