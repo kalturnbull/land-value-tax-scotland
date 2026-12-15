@@ -161,7 +161,7 @@ The 'Swap other taxes for a land value tax' section works at Scotland level. You
 
 Revenue adds up as follows: £27.8bn of devolved taxes, £51.0bn of UK taxes and the £2.7bn VAT refunds item make the £81.6bn of taxes. North Sea revenue adds £3.2bn and non-tax revenue £13.6bn, for £98.3bn in all. Non-tax revenue is mostly the gross operating surplus of public bodies and public corporations such as Scottish Water (£9.8bn), plus interest and dividends (£3.5bn).
 
-GERS measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The differences are small and do not affect the conclusions.
+GERS measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The tax swap uses the council-level figures for these two taxes, so its amounts match the headline and the map, which need figures for each council and GERS does not give them. The £14m difference is booked with the VAT refunds as an accounting entry, so total revenue stays at the GERS figure.
 
 ### Rent Scotland already collects
 

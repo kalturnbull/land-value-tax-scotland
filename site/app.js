@@ -31,6 +31,17 @@
 
   // ---------- the model
   const K = A.knock_on;
+  // council tax and business rates use the councils' own figures, as the headline and map do, so the
+  // tax swap's amounts match them; GERS's total is kept by booking the small difference as an accounting entry
+  {
+    const L = model.gers.lines, own = { council_tax: (c) => c.council_tax, ndr: (c) => c.ndr_income };
+    let diff = 0;
+    for (const [id, f] of Object.entries(own)) {
+      const l = L.find((x) => x.id === id), v = model.councils.reduce((s, c) => s + f(c), 0);
+      diff += l.amount - v; l.amount = v;
+    }
+    L.push({ id: "basis_difference", label: "Difference between GERS and council figures for council tax and business rates", amount: diff, group: "accounting", kind: "other" });
+  }
   const GL = Object.fromEntries(model.gers.lines.map((l) => [l.id, l.amount]));
   // Scotland-wide land share of house prices and each council's share of land value, by scenario,
   // used to share out the taxes charged on land prices (LBTT, capital gains tax, inheritance tax)
@@ -253,7 +264,7 @@
     const lo = calc(c, "low"), hi = calc(c, "high");
     const parts = Object.entries(r.parts);
     const sum = parts.reduce((a, [, v]) => a + v, 0) || 1;
-    const dl = (rows) => el("dl", {}, ...rows.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
+    const dl = (rows, cls) => el("dl", cls ? { class: cls } : {}, ...rows.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
     d.replaceChildren(
       el("h2", {}, c.name),
       el("p", { class: "sub" }, `${c.population.toLocaleString("en-GB")} people · ${c.dwellings.toLocaleString("en-GB")} homes · ${Math.round(c.area_ha / 100).toLocaleString("en-GB")} km²`),
@@ -425,7 +436,7 @@
     if (swap.view === "holyrood") rows.push(el("div", { class: "fixedrow" }, el("span", {}, "UK taxes such as VAT and National Insurance (you can cut these in the Independent Scotland view)"), el("span", {}, money(sumBy((l) => l.group === "uk")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "North Sea revenue"), el("span", {}, money(sumBy((l) => l.group === "northsea")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Non-tax revenue (such as Scottish Water's operating surplus, interest and dividends)"), el("span", {}, money(sumBy((l) => l.group === "nontax")))));
-    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "VAT refunds to public bodies (an accounting entry)"), el("span", {}, money(sumBy((l) => l.group === "accounting")))));
+    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Accounting entries (VAT refunds to public bodies, and GERS counting council tax and business rates slightly differently)"), el("span", {}, money(sumBy((l) => l.group === "accounting")))));
     list.replaceChildren(...rows);
   }
   function renderSwap() {
@@ -446,7 +457,7 @@
     const r = need(state.scenario), lo = need("low"), hi = need("high");
     const total = G.reduce((s, l) => s + l.amount, 0);
     const pop = C.reduce((s, c) => s + c.population, 0);
-    const dl = (rows) => el("dl", {}, ...rows.flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)]));
+    const dl = (rows) => el("dl", {}, ...rows.flatMap(([a, b, cls]) => [el("dt", cls ? { class: cls } : {}, a), el("dd", cls ? { class: cls } : {}, b)]));
     const short = Math.max(tgt - r.avail, 0);
     const what = cut && dcut ? `replace these cuts in full and close ${money(dcut)} of the deficit` : dcut ? `close ${money(dcut)} of the deficit` : "replace these cuts in full";
     let verdict;
@@ -459,14 +470,23 @@
       el("div", { class: "bignum" }, !tgt ? "£0" : r.share <= 1 ? money(r.needed) : "Not enough"),
       el("div", { class: "note" }, !tgt ? "" : lo.share > 1 && hi.share > 1 ? "More than all land rent, on every valuation" : `${r.share <= 1 ? pct(r.share) : "Over 100%"} of land rent (${sharePct(lo.share)} cautious, ${sharePct(hi.share)} generous)`),
       el("p", { class: "verdict" }, verdict),
+      ...(tgt ? [
+        el("h4", { class: "swaphead" }, "What the land value tax must raise"),
+        dl([
+          [el("span", {}, "Taxes cut", el("span", { class: "sub" }, `${money(cut / pop)} per person`)), money(cut)],
+          ...(dcut ? [["Deficit to close", money(dcut)]] : []),
+          ...(Math.abs(r.knock) >= 1e6 ? [[`${r.knock > 0 ? "Plus" : "Less"} other ${swap.view === "holyrood" ? "devolved " : ""}taxes on land that ${r.knock > 0 ? "shrink" : "grow"}`, money(Math.abs(r.knock))]] : []),
+          ["Needed", money(r.share <= 1 ? r.needed : tgt + r.knock), "total"],
+        ]),
+        el("h4", { class: "swaphead" }, "What it can draw on"),
+        dl([
+          [el("span", {}, cutFrac.council_tax < 1 || cutFrac.ndr < 1 ? "Land rent a year (rises as you cut council tax and business rates)" : "Land rent a year",
+            ...[r.added > 1e6 ? `including ${money(r.added)} extra once council tax and business rates go` : "", k ? `including ${money(k * (cut - cutProperty))} extra from other tax cuts` : ""].filter(Boolean).map((t) => el("span", { class: "sub" }, t))), money(r.gross)],
+          ...(r.share <= 1 ? [["Share needed", pct(r.share), "key"]] : [["Share needed", "Over 100%", "key"], [el("span", { class: "neg" }, "Gap"), el("span", { class: "neg" }, money(short))]]),
+        ]),
+      ] : []),
+      el("h4", { class: "swaphead" }, "After the swap"),
       dl([
-        ["Taxes cut", money(cut)],
-        ["Taxes cut per person", money(cut / pop)],
-        [cutFrac.council_tax < 1 || cutFrac.ndr < 1 ? "Land rent a year, all of it (rises as you cut council tax and business rates)" : "Land rent a year, all of it", money(r.gross)],
-        ...(r.added > 1e6 ? [["of which extra rent once council tax and business rates go", money(r.added)]] : []),
-        ...(k ? [["of which extra rent from other tax cuts", money(k * (cut - cutProperty))]] : []),
-        ...(dcut ? [["Deficit to close", money(dcut)]] : []),
-        ...(tgt ? [[swap.view === "holyrood" ? "Other devolved taxes on land" : "Other taxes on land", money(-r.knock, { sign: true })]] : []),
         ...(cut && swap.view === "holyrood" && Math.abs(r.uk) >= 50e6 ? [["UK taxes raised in Scotland (Westminster's budget, not Holyrood's)", money(-r.uk, { sign: true })]] : []),
         [!dcut && r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total + dcut - short)],
         ...(swap.view === "full" ? [[short ? "Deficit after the swap (grows by the gap)" : "Deficit after the swap", `${money(deficitAfter)} (${pctGdp(deficitAfter)})`]] : []),
@@ -489,7 +509,7 @@
         el("div", { class: "bar", role: "img", "aria-label": `${name}: ` + segs.filter((x) => x[1] > 0).map((x) => `${x[0]} ${money(x[1])}`).join(", ") },
           ...segs.filter((x) => x[1] > 0).map(([lab, v, col]) => { const s = el("span", { class: col === "gap" ? "gap" : "", style: `width:${(100 * v) / barMax}%` + (col === "gap" ? "" : `;background:${col}`) }); s.title = `${lab} ${money(v)}`; return s; })))),
       el("div", { class: "keyrow" }, ...[["Devolved taxes", SWAP_COL.holyrood], ["UK taxes", SWAP_COL.uk], ["Land value tax", SWAP_COL.lvt], ["Other revenue", SWAP_COL.other], ["Shortfall", "gap"]].map(([k2, c2]) => el("span", {}, el("i", c2 === "gap" ? { class: "gap" } : { style: `background:${c2}` }), k2))),
-      el("p", { class: "note" }, `Figures from GERS ${model.gers.year}, which counts council tax and business rates slightly differently from the map, so results here can differ a little from the headline figures.`),
+      el("p", { class: "note" }, `Figures from GERS ${model.gers.year}, except council tax and business rates, which use the councils' own figures so they match the headline and the map.`),
     );
   }
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
