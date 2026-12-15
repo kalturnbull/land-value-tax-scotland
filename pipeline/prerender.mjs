@@ -59,7 +59,7 @@ const jsonld = {
       spatialCoverage: { "@type": "Place", name: "Scotland" },
       dateModified: built,
       keywords: ["land value tax", "LVT", "Georgism", "Scotland", "council tax", "business rates", "land value"],
-      isBasedOn: model.sources.map((s) => s.page),
+      isBasedOn: [...new Set([...model.sources.map((s) => s.page), model.gers.source])],
       measurementTechnique: `${ORIGIN}/methodology`,
       distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/data/model.json` }],
       isPartOf: { "@id": `${ORIGIN}/#website` },

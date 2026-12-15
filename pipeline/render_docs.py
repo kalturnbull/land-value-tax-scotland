@@ -66,6 +66,7 @@ page = f"""<!DOCTYPE html>
 {body}
 </article></main>
 <script src="nav.js"></script>
+<script src="back.js"></script>
 </body>
 </html>
 """

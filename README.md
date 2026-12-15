@@ -60,6 +60,14 @@ If you change the address, update `ORIGIN` in `pipeline/prerender.mjs`, the cano
 - Every number traces back to a published source or a stated assumption.
 - Ranges, not false precision.
 - No estimates below neighbourhood (data zone) level, and never for individual properties.
+- Let the numbers speak. Outside the introduction, which is the author's own case for a land value tax, the site states what the model does and doesn't include rather than weighing in on debates it doesn't measure.
+
+## Links and sources
+
+- The list of sources at the end of `docs/methodology.md` is the only list of sources. Each entry has an anchor (`src-…`) and links to the original.
+- In the methodology, a short citation such as "(Oates, 1969)" links to its entry, and a mention of another section links to that section.
+- The home page links only into the methodology. Where a section needs a pointer to the method, it ends with a link whose text is the methodology heading, with class `mlink` (shown with a trailing arrow, and "(methodology)" for screen readers). Where a link inside a sentence already goes to that section, the trailing link is dropped. A named source such as GERS links to its entry in the sources list, and the footer links to the whole list. External links appear only in the methodology's sources list.
+- `pipeline/sources.json` lists the files the pipeline downloads. It is not shown to readers.
 
 ## Licences
 

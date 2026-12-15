@@ -17,6 +17,10 @@
   };
   const pct = (x) => `${Math.round(x * 100)}%`;
   const sharePct = (x) => (x > 1 ? "over 100%" : pct(x));
+  // the site's standard link to a methodology section: the section's heading, styled with a trailing arrow (.mlink),
+  // and "(methodology)" for screen readers
+  const mlink = (anchor, text) => el("a", { class: "mlink", href: `methodology.html#${anchor}` }, text, el("span", { class: "vh" }, " (methodology)"));
+  const more = (anchor, heading) => [" ", mlink(anchor, heading)];
   function el(tag, attrs = {}, ...kids) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -304,6 +308,7 @@
         ["Council-owned homes (not taxed)", pct(c.la_share)],
         ["Housing association homes", pct(c.ha_share)],
       ]),
+      el("p", { class: "note" }, mlink("step-1-homes-residual-valuation", "How each part is estimated")),
     );
   }
 
@@ -354,6 +359,7 @@
       : `At these settings, ${nSur} ${nSur === 1 ? "council has" : "councils have"} a surplus and ${nShort} a shortfall.`;
     $("utilnote").hidden = !state.replaceNDR;
     $("utilnote").textContent = `Council figures leave out ${money(UTILITIES)} of business rates on national networks such as electricity, gas and rail. These are charged nationally, so they are counted only in the Scotland total.`;
+    $("utilnote").append(...more("step-6-existing-taxes-it-could-replace", "Step 6: Existing taxes it could replace"));
     updateSwipeHint();
   }
   function updateSwipeHint() {
@@ -522,19 +528,23 @@
         el("div", { class: "bar", role: "img", "aria-label": `${name}: ` + segs.filter((x) => x[1] > 0).map((x) => `${x[0]} ${money(x[1])}`).join(", ") },
           ...segs.filter((x) => x[1] > 0).map(([lab, v, col]) => { const s = el("span", { class: col === "gap" ? "gap" : "", style: `width:${(100 * v) / barMax}%` + (col === "gap" ? "" : `;background:${col}`) }); s.title = `${lab} ${money(v)}`; return s; })))),
       el("div", { class: "keyrow" }, ...[["Devolved taxes", SWAP_COL.holyrood], ["UK taxes", SWAP_COL.uk], ["Land value tax", SWAP_COL.lvt], ["Other revenue", SWAP_COL.other], ["Shortfall", "gap"]].map(([k2, c2]) => el("span", {}, el("i", c2 === "gap" ? { class: "gap" } : { style: `background:${c2}` }), k2))),
-      el("p", { class: "note" }, `Figures from GERS ${model.gers.year}, except council tax and business rates, which use the councils' own figures so they match the headline and the map.`),
+      el("p", { class: "note" }, "Figures from ", el("a", { href: "methodology.html#src-gers" }, `GERS ${model.gers.year}`), `, except council tax and business rates, which use the councils' own figures so they match the headline and the map.`),
     );
   }
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
     swap.view = b.dataset.view;
     document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-    $("viewnote").textContent = VIEWNOTE[swap.view];
+    showViewNote();
     $("deficitbox").hidden = swap.view !== "full";
     renderTaxList(); renderSwap();
   }));
-  $("viewnote").textContent = VIEWNOTE.holyrood;
-  $("deficithint").textContent = `Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)} (GERS), of which ${money(GERS_INTEREST)} is interest on debt. The UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU asks its members to stay below 3%. Most countries run some deficit, so closing all of it is not the only sensible aim. `;
-  $("deficithint").append(el("a", { href: "methodology.html#the-deficit-in-the-independent-scotland-view" }, "Why"));
+  function showViewNote() {
+    // the Independent Scotland view is covered by the swap intro's link, so only the Holyrood view adds one
+    $("viewnote").replaceChildren(VIEWNOTE[swap.view], ...(swap.view === "holyrood" ? more("who-could-bring-in-a-land-value-tax-today", "Who could bring in a land value tax today") : []));
+  }
+  showViewNote();
+  $("deficithint").replaceChildren(`Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)}, the size of Scotland's economy (`, el("a", { href: "methodology.html#src-gers" }, "GERS"), `), of which ${money(GERS_INTEREST)} is interest on debt. The UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU asks its members to stay below 3%. Most countries run some deficit, so closing all of it is not the only sensible aim.`);
+  $("deficithint").append(...more("the-deficit-in-the-independent-scotland-view", "The deficit in the Independent Scotland view"));
   $("deficit").addEventListener("input", () => { swap.deficit = +$("deficit").value / 100; $("deficitOut").textContent = `${$("deficit").value}%`; renderSwap(); });
   $("upliftOn").addEventListener("change", () => { swap.upliftOn = $("upliftOn").checked; $("uplift").disabled = !swap.upliftOn; renderSwap(); });
   $("uplift").addEventListener("input", () => { swap.uplift = +$("uplift").value / 100; $("upliftOut").textContent = `${$("uplift").value}%`; renderSwap(); });
@@ -553,7 +563,7 @@
     $("spendstats").replaceChildren(
       stat("Public spending for Scotland", money(spend), `${money(spend / C.reduce((s, c) => s + c.population, 0))} per person`),
       stat("Revenue raised in Scotland", money(revenue), "Including a geographical share of North Sea revenue"),
-      stat("Deficit (spending minus revenue)", money(spend - revenue), `${-model.gers.net_fiscal_balance_pct_gdp}% of GDP (UK as a whole: ${-model.gers.uk_net_fiscal_balance_pct_gdp}%)`),
+      stat("Deficit (spending minus revenue)", money(spend - revenue), `${-model.gers.net_fiscal_balance_pct_gdp}% of GDP, the size of Scotland's economy (UK as a whole: ${-model.gers.uk_net_fiscal_balance_pct_gdp}%)`),
     );
     const main = ["Social protection", "Health", "Education and training", "Public sector debt interest", "Accounting adjustments", "Defence", "Public order and safety", "Transport"];
     const rows = S.filter((x) => main.includes(x.function)).sort((p, q) => q.devolved + q.reserved - p.devolved - p.reserved);
@@ -577,12 +587,33 @@
   const f = $("sources");
   f.replaceChildren(
     el("h2", {}, "Sources and licences"),
-    el("p", {}, `Built ${new Date(model.generated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} from official open data. Contains public sector information licensed under the Open Government Licence v3.0. Boundaries: Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024. Farmland prices: Strutt & Parker Scottish Farmland Market Review (February 2026) and Scottish Land Commission Rural Land Market Data Report 2025.`),
-    el("ul", {}, ...model.sources.map((s) => el("li", {}, el("a", { href: s.page }, s.title), ` (${s.publisher})`)), el("li", {}, el("a", { href: model.gers.source }, `Government Expenditure and Revenue Scotland ${model.gers.year}`), " (Scottish Government)")),
+    el("p", {}, `Built ${new Date(model.generated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} from official open data. Every source is listed, with a link to the original, in `, el("a", { href: "methodology.html#sources" }, "the methodology's list of sources"), "."),
+    el("p", {}, "Contains public sector information licensed under the Open Government Licence v3.0. Boundaries: Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024. Farmland prices: Strutt & Parker Scottish Farmland Market Review (February 2026) and Scottish Land Commission Rural Land Market Data Report 2025."),
     el("p", {}, "This is an independent site for public information, currently in beta. It is not affiliated with the Scottish Government or any public body."),
   );
 
   read();
+  // "Back to where you were" on the methodology page: remember where the reader was when they followed a link there
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="methodology.html"]');
+    if (!a) return;
+    sessionStorage.setItem("lvt-from-home", String(Date.now()));
+    sessionStorage.setItem("lvt-return", JSON.stringify({ y: scrollY, selected: state.selected }));
+  });
+  // coming back without the browser's page cache (or from a new tab via the button): put the reader back
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  const back = sessionStorage.getItem("lvt-return");
+  if (back && ((nav && nav.type === "back_forward") || sessionStorage.getItem("lvt-restore"))) {
+    sessionStorage.removeItem("lvt-restore");
+    try {
+      const b = JSON.parse(back);
+      if (b.selected && C.some((c) => c.code === b.selected)) { state.selected = b.selected; render(); }
+      requestAnimationFrame(() => scrollTo(0, b.y || 0));
+    } catch { /* ignore a damaged entry */ }
+    sessionStorage.removeItem("lvt-return");
+  }
+  // restored from the browser's page cache: the page is already where the reader left it
+  addEventListener("pageshow", (e) => { if (e.persisted) sessionStorage.removeItem("lvt-return"); });
   // sections filled in by script (such as the sources footer) didn't exist when the browser first jumped to a #link
   if (/^#[\w-]+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView();
 })();
