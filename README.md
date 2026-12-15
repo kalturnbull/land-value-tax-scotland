@@ -23,6 +23,8 @@ data/manual/               small tables transcribed by hand, each with its sourc
 pipeline/assumptions.json  every valuation assumption, with its evidence
 pipeline/build.py          builds site/data/model.json and data/processed/councils.csv
 pipeline/render_docs.py    turns docs/methodology.md into site/methodology.html
+pipeline/prerender.mjs     writes the default figures, council table and sources into site/index.html,
+                           so they can be read without JavaScript; also writes structured data and site/sitemap.xml
 site/                      the static website (no framework, no tracking)
 ```
 
@@ -34,10 +36,21 @@ python pipeline/fetch.py        # optional: refresh the official files
 python pipeline/epc_summary.py  # optional: refresh EPC floor areas (needs py7zr; ~3 GB unpacked, temporary)
 python pipeline/build.py
 python pipeline/render_docs.py
+node pipeline/prerender.mjs     # needs Playwright: npm i --no-save playwright && npx playwright install chromium
 cd site && python -m http.server  # then open http://localhost:8000
 ```
 
 The `Build and deploy site` workflow publishes `site/` to GitHub Pages on every push to `main`. The `Fetch source data` workflow can be run by hand to refresh `data/raw/`.
+
+## Hosting and search
+
+The site is set up for https://landvaluetax.scot. Each page names its canonical address there, `site/robots.txt` and `site/sitemap.xml` point search engines to it, and `site/_headers` keeps a Cloudflare Pages `pages.dev` address out of search results. Settings made outside the repo:
+
+- Redirect www.landvaluetax.scot to landvaluetax.scot (301, keeping the path), and always use HTTPS.
+- Once Cloudflare serves the site, turn off the `Build and deploy site` workflow (or GitHub Pages) so there is only one copy.
+- Add the domain to Google Search Console and Bing Webmaster Tools and submit the sitemap.
+
+If you change the address, update `ORIGIN` in `pipeline/prerender.mjs`, the canonical and social tags at the top of `site/index.html` and `pipeline/render_docs.py`, and `site/robots.txt`.
 
 ## Principles
 

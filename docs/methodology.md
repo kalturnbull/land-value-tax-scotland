@@ -16,6 +16,7 @@ This page explains, in plain English, how the map's numbers are produced, where 
 
 ## Words used on this page
 
+- **Land value tax (LVT):** a yearly tax on the value of land alone, not the buildings on it. It is also called a site value tax or site value rating. It is most associated with the economist Henry George, whose ideas are known as Georgism.
 - **Land rent:** the yearly rent a site could earn if it were bare. This is what a land value tax charges.
 - **Land value:** what the bare site would sell for. Land rent is roughly land value times a yield.
 - **Yield:** a year's rent as a share of the sale price. A 4% yield means a site worth £100,000 rents for £4,000 a year.
@@ -353,17 +354,17 @@ The range is still wide. Better floor areas improve the pattern between councils
 
 All Crown copyright, used under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), except where noted.
 
-- National Records of Scotland, *Households and dwellings in Scotland, 2025*.
+- National Records of Scotland, [*Households and dwellings in Scotland, 2025*](https://nrscotland.gov.uk/publications/households-and-dwellings-in-scotland-2025/).
 - National Records of Scotland, *Mid-2025 population estimates*.
 - HM Land Registry, Registers of Scotland and ONS, *UK House Price Index*, December 2025.
-- Scottish Government, *Council Tax datasets*: chargeable dwellings September 2025; Council Tax by band 2025-26.
-- Scottish Government, *Council Tax Collection Statistics 2025-26*.
-- Scottish Government, *Non-domestic rates income statistics*, August 2026 update.
-- Scottish Government, *Non-domestic rates revaluation 2026 statistics*.
-- Scottish Government, *Results from the Scottish Agricultural Census: June 2025*.
+- Scottish Government, [*Council Tax datasets*](https://www.gov.scot/publications/council-tax-datasets/): chargeable dwellings September 2025; Council Tax by band 2025-26.
+- Scottish Government, [*Council Tax Collection Statistics 2025-26*](https://www.gov.scot/publications/council-tax-collection-statistics-2025-26/).
+- Scottish Government, [*Non-domestic rates income statistics*](https://www.gov.scot/publications/non-domestic-rates-income-statistics/), August 2026 update.
+- Scottish Government, [*Non-domestic rates revaluation 2026 statistics*](https://www.gov.scot/publications/non-domestic-rates-revaluation-2026-statistics/).
+- Scottish Government, [*Results from the Scottish Agricultural Census: June 2025*](https://www.gov.scot/publications/results-from-the-scottish-agricultural-census-june-2025/).
 - Scottish Government, *Domestic Energy Performance Certificates*, data.gov.scot, current certificates Q4 2016 to Q3 2026. Non-address fields only, under the Open Government Licence v3.0; addresses are not used or stored.
-- Scottish Government, *Scottish House Condition Survey: Local Authority Analysis 2022-2024*.
-- Scottish Government, *Housing statistics: stock by tenure*, 2025.
+- Scottish Government, [*Scottish House Condition Survey: Local Authority Analysis 2022-2024*](https://www.gov.scot/publications/scottish-house-condition-survey-local-authority-tables-2022-2024/).
+- Scottish Government, [*Housing statistics: stock by tenure*](https://www.gov.scot/publications/housing-statistics-stock-by-tenure/), 2025.
 - Scottish Government, *Non-domestic rates revaluation 2026 statistics*, additional tables (gross bills by council, property class and core description).
 - Scottish Government, *Revaluation and reform of council tax in Scotland: design considerations and potential impacts* (2025), section 5 (cited).
 - Bond, S., Denny, K., Hall, J. and McCluskey, W. (1996), 'Who pays business rates?', *Fiscal Studies* 17(1) (cited).
@@ -372,9 +373,9 @@ All Crown copyright, used under the [Open Government Licence v3.0](https://www.n
 - OECD (2010), *Tax Policy Reform and Economic Growth*, OECD Tax Policy Studies No. 20 (cited).
 - Oates, W. and Schwab, R. (1997), 'The impact of urban land taxation: the Pittsburgh experience', *National Tax Journal* 50(1) (cited).
 - Drayton, E., Levell, P. and Sturrock, D. (2024), *The determinants of local housing supply in England*, IFS working paper (cited).
-- Scottish Government, *Scottish Vacant and Derelict Land Survey 2025*.
+- Scottish Government, [*Scottish Vacant and Derelict Land Survey 2025*](https://www.gov.scot/publications/scottish-vacant-and-derelict-land-survey-2025/).
 - Office for National Statistics, *Local Authority Districts (December 2024) Boundaries UK BUC*. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
-- Scottish Government, *Government Expenditure and Revenue Scotland 2025-26*.
+- Scottish Government, [*Government Expenditure and Revenue Scotland 2025-26*](https://www.gov.scot/publications/government-expenditure-revenue-scotland-2025-26/).
 - Crown Estate Scotland, *Annual Report and Accounts to 31 March 2025* (cited).
 - Scotland Act 1998, section 80B and Schedule 5 (Head A1, fiscal policy, which excepts local taxes to fund local authority expenditure); Visitor Levy (Scotland) Act 2024; Scotland Act 1998 (Specification of Devolved Tax) (Building Safety) Order 2024.
 - Scottish Government, *Fiscal framework outturn report: 2026*, and *Scottish Budget 2025 to 2026: Scottish Government borrowing*.
