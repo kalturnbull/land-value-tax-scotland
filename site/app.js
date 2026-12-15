@@ -490,7 +490,8 @@
         ...(cut && swap.view === "holyrood" && Math.abs(r.uk) >= 50e6 ? [[el("span", {}, "Change in UK taxes (corporation, capital gains, inheritance)", el("span", { class: "sub" }, "Westminster's budget, not Holyrood's")), money(-r.uk, { sign: true })]] : []),
         [!dcut && r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total + dcut - short)],
         ...(swap.view === "full" ? [[short ? "Deficit after the swap (grows by the gap)" : "Deficit after the swap", `${money(deficitAfter)} (${pctGdp(deficitAfter)})`]] : []),
-      ])));
+      ]),
+      el("p", { class: "note snapshot" }, "These figures are a snapshot. Over time, cutting taxes on work and business and bringing idle land into use would likely raise land rents, so the share needed could fall. We haven't counted this.")));
     // compact summary pinned under the sliders on phones and tablets
     $("swapsticky").replaceChildren(...(tgt
       ? [(r.share <= 1 ? el("span", {}, "Land value tax needed ", el("b", {}, money(r.needed)), ` (${pct(r.share)} of land rent)`) : el("span", {}, "Land value tax needed ", el("b", {}, "over 100%"), " of land rent")), el("span", {}, dcut ? `Taxes cut ${money(cut)}, deficit cut ${money(dcut)}` : `Taxes cut ${money(cut)}`), el("span", { class: r.share <= 1 ? "" : "neg" }, r.share <= 1 ? "Fully replaced" : `Gap ${money(short)}`)]

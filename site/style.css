@@ -127,6 +127,7 @@ tr.total td{font-weight:700}
 .swapres .key{color:var(--ink);font-weight:650}
 .swapres .total{border-top:1px solid var(--ink3);padding-top:5px;margin-top:2px;color:var(--ink);font-weight:650}
 .swapres .swaphead + dl{margin-top:6px}
+.swapres .snapshot{margin:14px 0 0}
 .verdict{margin:12px 0 0;font-size:.92rem;padding:4px 12px;border-left:3px solid var(--accent)}
 .swapbars{margin-top:18px}
 .swapbars .row{margin:10px 0}

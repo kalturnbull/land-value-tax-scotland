@@ -198,7 +198,7 @@ The site therefore lets you choose what share of each £1 of tax cut becomes ext
 
 The 'Where the money goes' panel shows total managed expenditure for Scotland in 2025-26 from GERS (£123.6bn), by function and split between devolved spending (Scottish Government, councils and devolved public bodies, £75.1bn) and reserved spending by UK Government bodies (£48.5bn). With revenue of £98.3bn, including a geographical share of North Sea revenue, GERS estimates a net fiscal balance of −£25.3bn, or −10.9% of Scottish GDP, against −4.2% for the UK as a whole.
 
-It is there for context only: a land value tax changes how money is raised, not how much is spent, so the site has no spending sliders.
+It is there for context only: a land value tax changes how money is raised, not how much is spent. Whether government spending could be more efficient matters, but it is a separate debate, so the site has no spending sliders.
 
 GERS is an official statistic, but it is contested. It describes Scotland's public finances as part of the UK: some reserved spending (such as defence and debt interest) and some revenue (such as corporation tax and North Sea revenue) are allocated to Scotland by population or modelled estimates rather than measured, and the figures say nothing directly about how finances would look under different constitutional arrangements. The site takes no position on that debate.
 
