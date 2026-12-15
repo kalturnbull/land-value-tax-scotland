@@ -272,3 +272,10 @@ html{scroll-padding-top:60px}
 .splitfig .ore path{fill:var(--ore)}
 .nearchip{background:var(--near)}
 .doc h1{max-width:none;font-size:clamp(2rem,4vw,2.8rem)}
+/* intro on wide screens: the text keeps a readable measure on the left, and the drawings sit beside it on the right */
+@media (min-width:1000px){
+  .site-header>.wrap{display:flow-root}
+  .site-header h1{max-width:24ch}
+  .site-header .lvtfig{float:right;clear:right;width:calc(100% - 36rem - 56px);max-width:620px;margin:0 0 24px 56px}
+  .site-header .lede,.site-header .byline{max-width:36rem}
+}
