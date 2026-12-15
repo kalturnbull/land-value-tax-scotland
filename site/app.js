@@ -17,6 +17,8 @@
   };
   const pct = (x) => `${Math.round(x * 100)}%`;
   const sharePct = (x) => (x > 1 ? "over 100%" : pct(x));
+  // "More in the methodology: <heading>", the site's standard link to a methodology section
+  const more = (anchor, heading) => [" More in the methodology: ", el("a", { href: `methodology.html#${anchor}` }, heading)];
   function el(tag, attrs = {}, ...kids) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -304,6 +306,7 @@
         ["Council-owned homes (not taxed)", pct(c.la_share)],
         ["Housing association homes", pct(c.ha_share)],
       ]),
+      el("p", { class: "note" }, "How each part is estimated: ", el("a", { href: "methodology.html#step-1-homes-residual-valuation" }, "Steps 1 to 6 of the methodology")),
     );
   }
 
@@ -354,6 +357,7 @@
       : `At these settings, ${nSur} ${nSur === 1 ? "council has" : "councils have"} a surplus and ${nShort} a shortfall.`;
     $("utilnote").hidden = !state.replaceNDR;
     $("utilnote").textContent = `Council figures leave out ${money(UTILITIES)} of business rates on national networks such as electricity, gas and rail. These are charged nationally, so they are counted only in the Scotland total.`;
+    $("utilnote").append(...more("step-6-existing-taxes-it-could-replace", "Step 6: Existing taxes it could replace"));
     updateSwipeHint();
   }
   function updateSwipeHint() {
@@ -522,19 +526,24 @@
         el("div", { class: "bar", role: "img", "aria-label": `${name}: ` + segs.filter((x) => x[1] > 0).map((x) => `${x[0]} ${money(x[1])}`).join(", ") },
           ...segs.filter((x) => x[1] > 0).map(([lab, v, col]) => { const s = el("span", { class: col === "gap" ? "gap" : "", style: `width:${(100 * v) / barMax}%` + (col === "gap" ? "" : `;background:${col}`) }); s.title = `${lab} ${money(v)}`; return s; })))),
       el("div", { class: "keyrow" }, ...[["Devolved taxes", SWAP_COL.holyrood], ["UK taxes", SWAP_COL.uk], ["Land value tax", SWAP_COL.lvt], ["Other revenue", SWAP_COL.other], ["Shortfall", "gap"]].map(([k2, c2]) => el("span", {}, el("i", c2 === "gap" ? { class: "gap" } : { style: `background:${c2}` }), k2))),
-      el("p", { class: "note" }, `Figures from GERS ${model.gers.year}, except council tax and business rates, which use the councils' own figures so they match the headline and the map.`),
+      el("p", { class: "note" }, `Figures from GERS ${model.gers.year}, except council tax and business rates, which use the councils' own figures so they match the headline and the map.`, ...more("swapping-other-taxes-for-a-land-value-tax", "Swapping other taxes for a land value tax")),
     );
   }
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
     swap.view = b.dataset.view;
     document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-    $("viewnote").textContent = VIEWNOTE[swap.view];
+    showViewNote();
     $("deficitbox").hidden = swap.view !== "full";
     renderTaxList(); renderSwap();
   }));
-  $("viewnote").textContent = VIEWNOTE.holyrood;
-  $("deficithint").textContent = `Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)} (GERS), of which ${money(GERS_INTEREST)} is interest on debt. The UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU asks its members to stay below 3%. Most countries run some deficit, so closing all of it is not the only sensible aim. `;
-  $("deficithint").append(el("a", { href: "methodology.html#the-deficit-in-the-independent-scotland-view" }, "Why"));
+  function showViewNote() {
+    $("viewnote").replaceChildren(VIEWNOTE[swap.view], ...(swap.view === "holyrood"
+      ? more("who-could-bring-in-a-land-value-tax-today", "Who could bring in a land value tax today")
+      : more("swapping-other-taxes-for-a-land-value-tax", "Swapping other taxes for a land value tax")));
+  }
+  showViewNote();
+  $("deficithint").textContent = `Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)} (GERS), of which ${money(GERS_INTEREST)} is interest on debt. The UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU asks its members to stay below 3%. Most countries run some deficit, so closing all of it is not the only sensible aim.`;
+  $("deficithint").append(...more("the-deficit-in-the-independent-scotland-view", "The deficit in the Independent Scotland view"));
   $("deficit").addEventListener("input", () => { swap.deficit = +$("deficit").value / 100; $("deficitOut").textContent = `${$("deficit").value}%`; renderSwap(); });
   $("upliftOn").addEventListener("change", () => { swap.upliftOn = $("upliftOn").checked; $("uplift").disabled = !swap.upliftOn; renderSwap(); });
   $("uplift").addEventListener("input", () => { swap.uplift = +$("uplift").value / 100; $("upliftOut").textContent = `${$("uplift").value}%`; renderSwap(); });

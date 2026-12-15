@@ -16,7 +16,7 @@ This page explains, in plain English, how the map's numbers are produced, where 
 
 ## Words used on this page
 
-- **Land value tax (LVT):** a yearly tax on the value of land alone, not the buildings on it. It is also called a site value tax or site value rating. It is most associated with the economist Henry George, whose ideas are known as Georgism.
+- **Land value tax (LVT):** a yearly tax on the value of land alone, not the buildings on it. It is also called a site value tax or site value rating. It is most associated with the economist Henry George, whose ideas are known as Georgism. In *Progress and Poverty* (1879) he argued that it could replace all other taxes, which became known as the 'single tax'.
 - **Land rent:** the yearly rent a site could earn if it were bare. This is what a land value tax charges.
 - **Land value:** what the bare site would sell for. Land rent is roughly land value times a yield.
 - **Yield:** a year's rent as a share of the sale price. A 4% yield means a site worth £100,000 rents for £4,000 a year.
@@ -48,7 +48,7 @@ Council tax billed in 2025-26 was £3.39bn and business rates bills after relief
 
 These settings control the headline figures, the map and the council table.
 
-- **Share of land rent collected:** 0 to 100%. 100% means the tax takes all of the land's yearly rent, the full Georgist idea. It starts at 90%, the level many Georgists propose: most of the rent goes to the public, while land keeps a small selling price. The headline figures give the share that exactly replaces the selected taxes (52% on the central estimate with both taxes replaced).
+- **Share of land rent collected:** 0 to 100%. 100% means the tax takes all of the land's yearly rent, the full Georgist idea. It starts at 90%: most of the rent goes to the public, while land keeps a small selling price, so it can still be bought and sold. Georgists usually propose collecting most but not all of the rent; Lars Doucet, for example, suggests about 85% (*Does Georgism work?*, Astral Codex Ten, 2021). There is no single agreed figure. The headline figures give the share that exactly replaces the selected taxes (52% on the central estimate with both taxes replaced).
 - **Valuation assumptions:** cautious, central or generous. Cautious uses low land values throughout, generous high ones.
 - **Tax-free land value per home:** each taxable home's first slice of land value, up to this amount, is not taxed. It uses the council's average land value per home.
 - **Exempt farmland and rural land:** removes Steps 3 and 4 from the tax base. Vacant and derelict land in towns stays in.
@@ -197,7 +197,7 @@ Points to bear in mind:
 
 Off by default and clearly labelled on the site.
 
-Georgists argue that taxes on wages, trade and buildings are ultimately borne partly by landowners: a business or household can only pay so much for a location, so the more they pay in other taxes, the less they can pay in rent. Remove those taxes and competition for good locations pushes land rents up. Some Georgist writers take this to its limit as 'all taxes come out of rent' (for example Mason Gaffney, *The Hidden Taxable Capacities of Land*, 2009, and Fred Harrison's work for the Land Research Trust), which would mean cutting £1 of other taxes adds £1 to land rent.
+Georgists argue that taxes on wages, trade and buildings are ultimately borne partly by landowners: a business or household can only pay so much for a location, so the more they pay in other taxes, the less they can pay in rent. Remove those taxes and competition for good locations pushes land rents up. Some Georgist writers take this to its limit as 'all taxes come out of rent' (for example Mason Gaffney, 'The hidden taxable capacity of land: enough and to spare', 2009, and Fred Harrison's work for the Land Research Trust), which would mean cutting £1 of other taxes adds £1 to land rent.
 
 Mainstream evidence supports a partial version of this for property taxes. Business rates in the UK are largely passed back to property owners through lower rents over time (Bond, Denny, Hall and McCluskey, *Who pays business rates?*, Fiscal Studies, 1996; Mirrlees Review, *Tax by Design*, 2011, chapter 16). For taxes on wages the evidence supports a smaller effect, which the site counts in the knock-on effects above. For taxes on spending and profits it is much less certain and is disputed.
 
@@ -229,7 +229,7 @@ The main page lists benefits of a land value tax beyond replacing other taxes. H
 - **Empty and derelict land comes into use.** The direction is widely accepted, but the size of the effect is uncertain. Holding land idle costs the same as using it, so owners have a reason to develop, let or sell. Scotland has 8,591 hectares of derelict and urban vacant land (*Scottish Vacant and Derelict Land Survey 2025*). Evidence from US cities that taxed land more heavily than buildings, such as Pittsburgh, suggests more building followed (Oates and Schwab, 1997, *National Tax Journal*), but other changes happened at the same time, so the effect is disputed.
 - **Land gets cheaper to buy.** Well established: see Who pays, below. How much prices fall depends on the share of land rent collected. Buyers pay less up front and pay the tax instead. Today's owners take a one-off loss.
 - **It's fairer than council tax.** Well evidenced. Council tax bands are still based on 1991 values. In Scotland a Band H home pays 882/240, or about 3.7 times, the charge for a Band A home, although Band H started at £212,000 and Band A ended at £27,000 in 1991. A land value tax would use current values. How fair a switch is for people who own valuable land but have low incomes depends on deferral and relief schemes, which this site does not model.
-- **It's hard to avoid.** Widely accepted. Land can't be moved or hidden, and ownership in Scotland is registered. It does need an up-to-date land valuation, which doesn't exist yet (see What would make this more accurate).
+- **It's hard to avoid.** Widely accepted. Land can't be moved or hidden, and almost all of Scotland's land is on a public register of who owns it: in April 2025 the map-based Land Register covered 57% of the land mass, and most of the rest is recorded in the older Register of Sasines, which is harder to search (Registers of Scotland, *Land mass coverage in Scotland*). It does need an up-to-date land valuation, which doesn't exist yet (see What would make this more accurate).
 - **The overall boost to the economy is contested.** Supporters argue that replacing taxes on work and trade with a land value tax would bring large gains. Mainstream estimates are more modest and depend on which taxes are replaced.
 
 ## Who pays: can the tax be passed on?
@@ -287,7 +287,7 @@ The site's revenue figures do not depend on who ends up paying. They estimate th
 
 ## How this compares with earlier work
 
-The Scottish Land Commission's 2018 research report, *Land Value Tax Policy Options for Scotland*, set out options for a land value tax and how it could be administered. It used a residual model for residential development land but did not publish a total land value for Scotland, so there is no official figure to benchmark against directly. Its figures for existing taxes (about £2.1bn of council tax billed and a £2.8bn non-domestic rates base in 2016-17) are consistent with the growth to today's £3.4bn and £3.1bn. Benchmarking these totals against an independent estimate is a priority before public launch.
+The Scottish Land Commission's 2018 research report, *Investigation of Potential Land Value Tax Policy Options for Scotland* (Hughes, McCluskey, Sayce, Shepherd and Wyatt, University of Reading), set out options for a land value tax and how it could be administered. It used a residual model for residential development land but did not publish a total land value for Scotland, so there is no official figure to benchmark against directly. Its figures for existing taxes (about £2.1bn of council tax billed and a £2.8bn non-domestic rates base in 2016-17) are consistent with the growth to today's £3.4bn and £3.1bn. Benchmarking these totals against an independent estimate is a priority while the site is in beta.
 
 ## What would make this more accurate
 
@@ -391,6 +391,17 @@ All Crown copyright, used under the [Open Government Licence v3.0](https://www.n
 - Gibbons, S. and Manning, A. (2006), 'The incidence of UK housing benefit: evidence from the 1990s reforms', *Journal of Public Economics* 90(4-5) (cited).
 - Brewer, M., Browne, J., Emmerson, C., Hood, A. and Joyce, R., *The curious incidence of rent subsidies: evidence of heterogeneity from administrative data*, Institute for Fiscal Studies (cited).
 - George, H. (1879), *Progress and Poverty* (cited).
+- Smith, A. (1776), *The Wealth of Nations*, Book V, Chapter 2 (cited).
+- Oates, W. (1969), 'The effects of property taxes and local public spending on property values', *Journal of Political Economy* 77(6) (cited).
+- Palmon, O. and Smith, B. (1998), 'New evidence on property tax capitalization', *Journal of Political Economy* 106(5) (cited).
+- Høj, A., Jørgensen, M. and Schou, P. (2018), 'Land tax changes and full capitalisation', *Fiscal Studies* 39(2) (cited).
+- Regeneris Consulting (2016), research on the economic incidence of business rates, for the British Property Federation, British Council for Offices and British Council of Shopping Centres (cited).
+- Gaffney, M. (2009), 'The hidden taxable capacity of land: enough and to spare', *International Journal of Social Economics* 36(4) (cited).
+- Doucet, L. (2021), *Does Georgism work?*, a series of guest posts on Astral Codex Ten (cited).
+- HM Revenue and Customs, *Property rental income statistics* (cited).
+- Registers of Scotland, *Land mass coverage in Scotland* (cited).
+- Hughes, C., McCluskey, W., Sayce, S., Shepherd, E. and Wyatt, P. (2018), *Investigation of Potential Land Value Tax Policy Options for Scotland*, for the Scottish Land Commission (cited).
+- Scottish Land Commission (2026), *A five-year route to modernising land tax administration* (cited).
 - Scottish Government, [*Scottish Vacant and Derelict Land Survey 2025*](https://www.gov.scot/publications/scottish-vacant-and-derelict-land-survey-2025/).
 - Office for National Statistics, *Local Authority Districts (December 2024) Boundaries UK BUC*. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
 - Scottish Government, [*Government Expenditure and Revenue Scotland 2025-26*](https://www.gov.scot/publications/government-expenditure-revenue-scotland-2025-26/).
