@@ -1,13 +1,13 @@
 :root{
   --bg:#f7f7f5; --surface:#ffffff; --ink:#1d1d1b; --ink2:#55554f; --ink3:#7a7a72; --rule:#e2e2dc;
   --accent:#1b64be; --focus:#257de0;
-  --soil:#ddd3ad; --weed:#97b97a; --home:#a3a39b; --roof:#55554f; --old:#9a9a92; --lvt:#3c9a5f;
+  --soil:#ddd3ad; --weed:#97b97a; --home:#a3a39b; --roof:#55554f; --old:#9a9a92; --lvt:#3c9a5f; --water:#9cc3e0;
   --font: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme=light]){ --bg:#121212; --surface:#191919; --ink:#ececea; --ink2:#b9b9b2; --ink3:#8f8f88; --rule:#2e2e2c; --accent:#6aabf1; --focus:#84b9f3; --soil:#4d4634; --weed:#4f6b3c; --home:#6b6b66; --roof:#b9b9b2; --old:#77776f; --lvt:#3c9a5f; }
+  :root:not([data-theme=light]){ --bg:#121212; --surface:#191919; --ink:#ececea; --ink2:#b9b9b2; --ink3:#8f8f88; --rule:#2e2e2c; --accent:#6aabf1; --focus:#84b9f3; --soil:#4d4634; --weed:#4f6b3c; --home:#6b6b66; --roof:#b9b9b2; --old:#77776f; --lvt:#3c9a5f; --water:#3d6180; }
 }
-:root[data-theme=dark]{ --bg:#121212; --surface:#191919; --ink:#ececea; --ink2:#b9b9b2; --ink3:#8f8f88; --rule:#2e2e2c; --accent:#6aabf1; --focus:#84b9f3; --soil:#4d4634; --weed:#4f6b3c; --home:#6b6b66; --roof:#b9b9b2; --old:#77776f; --lvt:#3c9a5f; }
+:root[data-theme=dark]{ --bg:#121212; --surface:#191919; --ink:#ececea; --ink2:#b9b9b2; --ink3:#8f8f88; --rule:#2e2e2c; --accent:#6aabf1; --focus:#84b9f3; --soil:#4d4634; --weed:#4f6b3c; --home:#6b6b66; --roof:#b9b9b2; --old:#77776f; --lvt:#3c9a5f; --water:#3d6180; }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -261,3 +261,6 @@ html{scroll-padding-top:60px}
 .splitfig .pnote{margin:4px 0 0;font-size:.78rem;color:var(--ink3);line-height:1.3}
 .splitfig .home .hub,.splitfig .home .blade{fill:var(--roof)}
 @media (max-width:380px){.splitfig .ptitle{font-size:.76rem}.splitfig .panels{gap:12px}}
+.splitfig .water{fill:var(--water)}
+.splitfig .wave{fill:none;stroke:var(--bg);stroke-width:1.2;stroke-linecap:round}
+.splitfig .wind{fill:none;stroke:var(--ink3);stroke-width:1.6;stroke-linecap:round}
