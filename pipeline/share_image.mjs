@@ -9,26 +9,28 @@ import { dirname, join } from "node:path";
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const html = readFileSync(join(SITE, "index.html"), "utf8");
-// the two drawings from the intro figure, as on the page
-const panels = html.slice(html.indexOf('<div class="panels">'), html.indexOf('<div class="splitrows">'));
+// the intro's two drawings, joined into one landscape: location on the left, natural resources on the right
+const svgs = [...html.slice(html.indexOf('<div class="panels">'), html.indexOf('<div class="splitrows">')).matchAll(/<svg[^>]*>([\s\S]*?)<\/svg>/g)].map((m) => m[1]);
+// the right drawing's ground sits 10 units higher, so it is moved down to line up; rock runs under both
+const land = `<svg viewBox="0 10 340 92" aria-hidden="true">
+<rect class="rock" x="0" y="84" width="340" height="18"/><rect class="ground" x="0" y="76" width="340" height="8"/>
+<g class="drawn">${svgs[0]}</g><g class="drawn" transform="translate(170 10)">${svgs[1]}</g></svg>`;
 
 const share = `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><base href="file://${SITE}/">
 <link rel="stylesheet" href="style.css"><style>
 html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--bg)}
-.card{box-sizing:border-box;width:1200px;height:630px;padding:56px 72px 48px;display:grid;grid-template-columns:520px 1fr;gap:56px;align-items:center}
-.kick{font:700 17px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 22px}
-.card h1{font-size:62px;line-height:1.04;margin:0 0 24px;max-width:none}
-.sub{font:400 23px/1.4 var(--font);color:var(--ink2);margin:0 0 30px}
-.url{font:600 20px/1 var(--font);color:var(--ink);border-top:2px solid var(--ink);padding-top:16px;margin:0;display:inline-block}
-.splitfig .panels{gap:28px}
-.splitfig .ptitle{font-size:19px;margin:0 0 14px}
-.splitfig .pnote{display:none}
-.legend{display:flex;flex-direction:column;gap:12px;margin-top:30px;font:400 19px/1.3 var(--font);color:var(--ink2)}
-.legend span{display:flex;gap:12px;align-items:center}.legend .chip{width:20px;height:20px;margin:0}
+.card{box-sizing:border-box;width:1200px;height:630px;padding:52px 72px 0;display:flex;flex-direction:column}
+.kick{font:700 22px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.card h1{font-size:60px;line-height:1.04;margin:0 0 18px;max-width:none;letter-spacing:-.02em}
+.sub{font:400 26px/1.3 var(--font);color:var(--ink2);margin:0}
+.sub b{color:var(--ink);font-weight:650}
+.land{flex:1;display:flex;align-items:flex-end;margin:0 -72px}
+.land .drawn .ground,.land .drawn .rock{display:none}
+.land svg{display:block;width:100%;height:auto;overflow:visible}
 </style></head><body><div class="card">
-<div><p class="kick">Land Value Tax for Scotland</p><h1>What could a land value tax raise for Scotland?</h1>
-<p class="sub">Open estimates for all 32 councils, built from official data.</p><p class="url">landvaluetax.scot</p></div>
-<div class="lvtfig splitfig">${panels}<div class="legend"><span><i class="chip landchip"></i>The land: taxed</span><span><i class="chip homechip"></i>What's built on it: not taxed</span></div></div>
+<p class="kick">Land Value Tax for Scotland</p><h1>What could a land value tax raise for Scotland?</h1>
+<p class="sub">Open estimates for all 32 councils &middot; <b>landvaluetax.scot</b></p>
+<div class="land splitfig">${land}</div>
 </div></body></html>`;
 
 // home-screen icon: the favicon's house on its land, square and full-bleed (phones round the corners themselves)
