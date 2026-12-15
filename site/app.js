@@ -593,6 +593,27 @@
   );
 
   read();
+  // "Back to where you were" on the methodology page: remember where the reader was when they followed a link there
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="methodology.html"]');
+    if (!a) return;
+    sessionStorage.setItem("lvt-from-home", String(Date.now()));
+    sessionStorage.setItem("lvt-return", JSON.stringify({ y: scrollY, selected: state.selected }));
+  });
+  // coming back without the browser's page cache (or from a new tab via the button): put the reader back
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  const back = sessionStorage.getItem("lvt-return");
+  if (back && ((nav && nav.type === "back_forward") || sessionStorage.getItem("lvt-restore"))) {
+    sessionStorage.removeItem("lvt-restore");
+    try {
+      const b = JSON.parse(back);
+      if (b.selected && C.some((c) => c.code === b.selected)) { state.selected = b.selected; render(); }
+      requestAnimationFrame(() => scrollTo(0, b.y || 0));
+    } catch { /* ignore a damaged entry */ }
+    sessionStorage.removeItem("lvt-return");
+  }
+  // restored from the browser's page cache: the page is already where the reader left it
+  addEventListener("pageshow", (e) => { if (e.persisted) sessionStorage.removeItem("lvt-return"); });
   // sections filled in by script (such as the sources footer) didn't exist when the browser first jumped to a #link
   if (/^#[\w-]+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView();
 })();
