@@ -177,12 +177,22 @@
     p.addEventListener("click", (e) => { if (e.pointerType !== "mouse") hideTip(); select(c.code); revealDetail(); });
     p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(c.code); } });
     p.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") showTip(c, e); });
-    p.addEventListener("focus", () => showTip(c, null));
-    p.addEventListener("pointerleave", hideTip);
-    p.addEventListener("blur", hideTip);
+    p.addEventListener("pointerenter", () => ring(hotRing, c.code));
+    p.addEventListener("focus", () => { showTip(c, null); ring(hotRing, c.code); });
+    p.addEventListener("pointerleave", () => { hideTip(); ring(hotRing, document.activeElement === p ? c.code : null); });
+    p.addEventListener("blur", () => { hideTip(); ring(hotRing, null); });
     svg.append(p);
     paths.set(c.code, p);
   }
+  // outlines for the selected and hovered or focused council are drawn last, above every council,
+  // so neighbours drawn later can't cover part of the outline (moving the path itself would change the tab order)
+  const mkRing = (cls) => { const r = document.createElementNS(NS, "path"); r.setAttribute("class", `ring ${cls}`); r.setAttribute("aria-hidden", "true"); svg.append(r); return r; };
+  const selRing = mkRing("selring"), hotRing = mkRing("hotring");
+  function ring(r, code) {
+    if (code) r.setAttribute("d", paths.get(code).getAttribute("d")); else r.removeAttribute("d");
+    r.style.display = code ? "" : "none";
+  }
+  ring(selRing, null); ring(hotRing, null);
   // fit viewBox to the drawn shapes
   requestAnimationFrame(() => {
     const b = svg.getBBox();
@@ -219,6 +229,7 @@
       p.setAttribute("aria-label", `${c.name}: ${m.label} ${m.fmt(vals[i])}`);
       p.classList.toggle("sel", state.selected === c.code);
     });
+    ring(selRing, state.selected);
     renderLegend(sc, m);
     $("mapnote").hidden = !m.diverging;
     renderStats(res);

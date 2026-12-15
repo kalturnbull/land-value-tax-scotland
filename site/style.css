@@ -47,9 +47,10 @@ select{max-width:100%;font:inherit;padding:4px 8px;border-radius:3px;border:1px 
 .mapwrap{position:relative}
 #map{width:100%;height:auto;display:block;margin-top:8px;max-height:78vh}
 #map path{stroke:var(--surface);stroke-width:1.2;stroke-linejoin:round;cursor:pointer;transition:opacity .15s}
-#map path:hover,#map path:focus{stroke:var(--ink);stroke-width:2;outline:none}
+#map path:focus{outline:none}
+#map path.ring{fill:none;stroke:var(--ink);stroke-width:2;pointer-events:none}
+#map path.selring{stroke-width:2.6}
 #map rect.inset{fill:none;stroke:var(--ink3);stroke-width:1;stroke-dasharray:3 3}
-#map path.sel{stroke:var(--ink);stroke-width:2.6}
 .tooltip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--rule);box-shadow:0 2px 8px rgba(0,0,0,.1);border-radius:3px;padding:8px 10px;font-size:.85rem;min-width:170px;z-index:2}
 .tooltip .tv{font-family:var(--serif);font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums}
 .tooltip .tn{color:var(--ink2)}
