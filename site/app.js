@@ -601,6 +601,7 @@
     el("p", {}, `Built ${new Date(model.generated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} from official open data. Every source is listed, with a link to the original, in `, el("a", { href: "methodology.html#sources" }, "the methodology's list of sources"), "."),
     el("p", {}, "Contains public sector information licensed under the Open Government Licence v3.0. Boundaries: Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2024. Farmland prices: Strutt & Parker Scottish Farmland Market Review (February 2026) and Scottish Land Commission Rural Land Market Data Report 2025."),
     el("p", {}, "This is an independent site for public information, currently in beta. It is not affiliated with the Scottish Government or any public body."),
+    el("p", {}, "The code and data pipeline are open source ", el("a", { href: "https://github.com/kalturnbull/land-value-tax-scotland" }, "on GitHub"), ". Corrections and suggestions are welcome."),
   );
 
   read();
