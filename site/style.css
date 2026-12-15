@@ -1,12 +1,13 @@
 :root{
   --bg:#f7f7f5; --surface:#ffffff; --ink:#1d1d1b; --ink2:#55554f; --ink3:#7a7a72; --rule:#e2e2dc;
   --accent:#1b64be; --focus:#257de0;
+  --soil:#ddd3ad; --weed:#97b97a; --home:#6b6b65; --roof:#6b6b65; --near:#c9c9c1; --old:#9a9a92; --lvt:#3c9a5f; --rock:#8f8670; --ore:#f2c94c;
   --font: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme=light]){ --bg:#121212; --surface:#191919; --ink:#ececea; --ink2:#b9b9b2; --ink3:#8f8f88; --rule:#2e2e2c; --accent:#6aabf1; --focus:#84b9f3; }
+  :root:not([data-theme=light]){ --bg:#121212; --surface:#191919; --ink:#ececea; --ink2:#b9b9b2; --ink3:#8f8f88; --rule:#2e2e2c; --accent:#6aabf1; --focus:#84b9f3; --soil:#4d4634; --weed:#4f6b3c; --home:#b4b4ac; --roof:#b4b4ac; --near:#4a4a46; --old:#77776f; --lvt:#3c9a5f; --rock:#38322a; --ore:#e3b341; }
 }
-:root[data-theme=dark]{ --bg:#121212; --surface:#191919; --ink:#ececea; --ink2:#b9b9b2; --ink3:#8f8f88; --rule:#2e2e2c; --accent:#6aabf1; --focus:#84b9f3; }
+:root[data-theme=dark]{ --bg:#121212; --surface:#191919; --ink:#ececea; --ink2:#b9b9b2; --ink3:#8f8f88; --rule:#2e2e2c; --accent:#6aabf1; --focus:#84b9f3; --soil:#4d4634; --weed:#4f6b3c; --home:#b4b4ac; --roof:#b4b4ac; --near:#4a4a46; --old:#77776f; --lvt:#3c9a5f; --rock:#38322a; --ore:#e3b341; }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -209,3 +210,54 @@ html{scroll-padding-top:60px}
 @media (max-width:520px){.taxrow{grid-template-columns:minmax(0,1fr) 64px}.taxrow .tl{grid-column:1 / -1}}
 .tablesummary{margin:.3em 0 0}
 #tabletoggle{margin:8px 0 4px}
+/* intro figure: two plots */
+.lvtfig{max-width:560px;margin:14px 0 18px;padding:14px 16px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.lvtgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:center}
+.lvtfig .plot{align-self:stretch;display:flex;flex-direction:column}
+.lvtfig svg{display:block;width:100%;height:auto}
+.lvtfig .soil{fill:var(--soil)}
+.lvtfig .weed{fill:var(--weed)}
+.lvtfig .home rect{fill:var(--home)}
+.lvtfig .home path{fill:var(--roof)}
+.lvtfig .home .door{fill:var(--bg)}
+.lvtfig .pname{margin:4px 0 0;line-height:1.25;font-size:.88rem;font-weight:600;text-align:center}
+.lvtfig .same{grid-column:1 / -1;margin:6px 0 0;font-size:.8rem;color:var(--ink3);text-align:center}
+.lvtfig .rowh{grid-column:1 / -1;margin:12px 0 4px;font-size:.85rem;font-weight:600;border-top:1px solid var(--rule);padding-top:8px}
+.lvtfig .rowh span{font-weight:400;color:var(--ink3)}
+.lvtfig .cell{display:flex;align-items:center;gap:6px;min-height:18px}
+.lvtfig .fbar{display:block;height:16px;border-radius:3px}
+.lvtfig .fbar.old{background:var(--old)}
+.lvtfig .fbar.lvt{background:var(--lvt)}
+.lvtfig .fbar.zero{width:2px;border-radius:0}
+.lvtfig .fv{font-size:.82rem;color:var(--ink2);white-space:nowrap}
+.lvtfig figcaption{margin-top:10px;font-size:.82rem;color:var(--ink2)}
+.lvtfig .pname span{font-weight:400;font-size:.8rem;color:var(--ink3)}
+/* intro figure: land part vs building part */
+.splitfig .ground{fill:var(--soil)}
+.splitfig .landpart{fill:var(--lvt)}
+.splitfig .near rect,.splitfig .near path{fill:var(--near)}
+.splitfig .near .win{fill:var(--bg)}
+.splitfig .flow{fill:none;stroke:var(--lvt);stroke-width:1.6;stroke-dasharray:3 3}
+.splitfig .tip{fill:var(--lvt)}
+.splitfig .home rect{fill:var(--home)}
+.splitfig .home path{fill:var(--roof)}
+.splitfig .home .door{fill:var(--bg)}
+.splitrows{margin-top:10px;border-top:1px solid var(--rule)}
+.srow2{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;padding:8px 0 0}
+.srow2 p{margin:0;font-size:.86rem;color:var(--ink2);line-height:1.4}
+.srow2 strong{color:var(--ink)}
+.srow2 .dest{display:block;color:var(--ink);font-weight:600;margin-top:2px}
+.chip{display:block;width:14px;height:14px;border-radius:3px;margin-top:3px}
+.landchip{background:var(--lvt)}
+.homechip{background:var(--home)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.splitfig .panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.splitfig svg{overflow:visible}
+.splitfig .ptitle{margin:-6px 0 10px;font-size:.86rem;font-weight:650;color:var(--ink);white-space:nowrap}
+.splitfig .pnote{margin:4px 0 0;font-size:.78rem;color:var(--ink3);line-height:1.3}
+.splitfig .home .hub,.splitfig .home .blade{fill:var(--roof)}
+@media (max-width:380px){.splitfig .ptitle{font-size:.76rem}.splitfig .panels{gap:12px}}
+.splitfig .wind{fill:none;stroke:var(--near);stroke-width:2;stroke-linecap:round}
+.splitfig .rock{fill:var(--rock)}
+.splitfig .ore path{fill:var(--ore)}
+.nearchip{background:var(--near)}
