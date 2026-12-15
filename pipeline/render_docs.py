@@ -23,14 +23,14 @@ page = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How the estimates are made · Land value tax for Scotland</title>
+<title>How the estimates are made · Land Value Tax for Scotland</title>
 <meta name="description" content="{DESCRIPTION}">
 <link rel="canonical" href="https://landvaluetax.scot/methodology">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Land value tax for Scotland">
+<meta property="og:site_name" content="Land Value Tax for Scotland">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://landvaluetax.scot/methodology">
-<meta property="og:title" content="How the estimates are made · Land value tax for Scotland">
+<meta property="og:title" content="How the estimates are made · Land Value Tax for Scotland">
 <meta property="og:description" content="{DESCRIPTION}">
 <meta property="og:image" content="https://landvaluetax.scot/share.png">
 <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@ page = f"""<!DOCTYPE html>
 <body id="top">
 <nav class="topnav" aria-label="Site">
   <div class="wrap topnav-in">
-    <a class="brand" href="index.html#top">Land value tax for Scotland</a>
+    <a class="brand" href="index.html#top">Land Value Tax for Scotland</a>
     <button type="button" class="menubtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <ul class="navlinks" id="navlinks">
       <li><a href="index.html#explore">Map</a></li>
