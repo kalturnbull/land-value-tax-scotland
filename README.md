@@ -61,6 +61,13 @@ If you change the address, update `ORIGIN` in `pipeline/prerender.mjs`, the cano
 - Ranges, not false precision.
 - No estimates below neighbourhood (data zone) level, and never for individual properties.
 
+## Links and sources
+
+- The list of sources at the end of `docs/methodology.md` is the only list of sources. Each entry has an anchor (`src-…`) and links to the original.
+- In the methodology, a short citation such as "(Oates, 1969)" links to its entry, and a mention of another section links to that section.
+- The home page links only into the methodology. A section ends with "More in the methodology: _section heading_", a named source such as GERS links to its entry in the sources list, and the footer links to the whole list. External links appear only in the methodology's sources list.
+- `pipeline/sources.json` lists the files the pipeline downloads. It is not shown to readers.
+
 ## Licences
 
 Code: to be chosen (MIT suggested). Data: Contains public sector information licensed under the Open Government Licence v3.0. Boundaries: Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024. Farmland prices are cited from Strutt & Parker and the Scottish Land Commission.
