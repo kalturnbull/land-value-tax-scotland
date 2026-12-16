@@ -262,20 +262,26 @@
     const stat = (k, v, s) => el("div", { class: "stat" }, el("div", { class: "k" }, k), el("div", { class: "v" }, v), el("div", { class: "s" }, s));
     const N = Object.fromEntries(SCEN.map((sc) => [sc, shareNeeded(t[sc].replaced, sc)]));
     const n = N[state.scenario];
-    const range = `${sharePct(N.low.x)} cautious, ${sharePct(N.high.x)} generous`;
     const needLine = !cur.replaced ? "Extra revenue"
       : n.x <= 1
-        ? `Breaks even at about ${pct(n.x)} of land rent (${range}).`
-        : `Even taking all land rent would fall ${money(cur.replaced - n.net1)} short (${range}).`;
+        ? `Breaks even at ${pct(n.x)} of land rent.`
+        : `Even taking all land rent would fall ${money(cur.replaced - n.net1)} short.`;
     $("stats").replaceChildren(
-      stat("Land rent a year", money(cur.base), `Range ${money(t.low.base)} to ${money(t.high.base)}` + (cur.uplift ? `. Includes ${money(cur.uplift)} of extra rent once the replaced taxes are scrapped` : "")),
+      stat("Land rent a year", money(cur.base), `Range ${money(t.low.base)} to ${money(t.high.base)}` + (cur.uplift ? `, including ${money(cur.uplift)} once the replaced taxes go` : "")),
       stat(`Land value tax at ${Math.round(state.share * 100)}% of land rent`, money(cur.revenue), `${money(cur.revenue / pop)} per person a year`),
       stat("Taxes replaced", money(cur.replaced), cur.replaced ? [state.replaceCT && "Council tax", state.replaceNDR && "business rates"].filter(Boolean).join(" and ").replace(/^b/, "B") + `, ${model.council_tax_year}` : "None selected"),
-      stat("Net change", money(cur.net, { sign: true }), (cur.knock >= 0 ? `After taking off the taxes replaced and ${money(cur.knock)} less from other taxes on land. ` : `After taking off the taxes replaced, and adding ${money(-cur.knock)} more from other taxes on land. `) + needLine),
+      stat("Net change", money(cur.net, { sign: true }), (cur.knock >= 0 ? `After the taxes replaced, and ${money(cur.knock)} less from other taxes on land. ` : `After the taxes replaced, and ${money(-cur.knock)} more from other taxes on land. `) + needLine),
     );
   }
 
   const COLORS3 = dark ? ["#c9c4b8", "#b9a27a", "#7aa35f", "#a98bb5"] : ["#3d4a4f", "#b9a27a", "#4f7a3a", "#7a5a86"]; // homes, non-domestic, farmland, vacant
+  // the council panel is redrawn on every slider move, so remember whether its inputs list was opened
+  let inputsOpen = false;
+  function inputsBox(...kids) {
+    const box = el("details", inputsOpen ? { class: "inputs", open: "" } : { class: "inputs" }, ...kids);
+    box.addEventListener("toggle", () => { inputsOpen = box.open; });
+    return box;
+  }
   function renderDetail(res) {
     const d = $("detail");
     const c = C.find((x) => x.code === state.selected);
@@ -304,8 +310,7 @@
       el("h3", {}, "Where the land value tax comes from"),
       el("div", { class: "bar", role: "img", "aria-label": parts.map(([k, v]) => `${k} ${money(v)}`).join(", ") }, ...parts.map(([, v], i) => [v, COLORS3[i]]).filter(([v]) => v > 0).map(([v, col]) => el("span", { style: `width:${(100 * v) / sum}%;background:${col}` }))),
       el("div", { class: "keyrow" }, ...parts.map(([k, v], i) => el("span", {}, el("i", { style: `background:${COLORS3[i]}` }), `${k} ${money(v)}`))),
-      el("h3", {}, "Inputs"),
-      dl([
+      inputsBox(el("summary", {}, "Show inputs"), dl([
         ["Average house price", money(c.avg_price)],
         ["Land value per home (est.)", money(r.lph)],
         ["Land share of price", pct(r.lph / c.avg_price)],
@@ -318,7 +323,7 @@
         ["Vacant and derelict land in towns", `${c.vacant_derelict_ha.toLocaleString("en-GB")} ha`],
         ["Council-owned homes (not taxed)", pct(c.la_share)],
         ["Housing association homes", pct(c.ha_share)],
-      ]),
+      ])),
       el("p", { class: "note" }, mlink("step-1-homes-residual-valuation", "How each part is estimated")),
     );
   }
@@ -369,7 +374,7 @@
       : !nSur ? `At these settings, all ${C.length} councils have a shortfall.`
       : `At these settings, ${nSur} ${nSur === 1 ? "council has" : "councils have"} a surplus and ${nShort} a shortfall.`;
     $("utilnote").hidden = !state.replaceNDR;
-    $("utilnote").textContent = `Council figures leave out ${money(UTILITIES)} of business rates on national networks such as electricity, gas and rail. These are charged nationally, so they are counted only in the Scotland total.`;
+    $("utilnote").textContent = `The Scotland total includes ${money(UTILITIES)} of business rates on national networks (electricity, gas, rail) that no single council collects.`;
     $("utilnote").append(...more("step-6-existing-taxes-it-could-replace", "Step 6: Existing taxes it could replace"));
     updateSwipeHint();
   }
@@ -426,13 +431,12 @@
   const GERS_SPEND = model.gers.spending.reduce((s, x) => s + x.devolved + x.reserved, 0);
   const GERS_DEFICIT = GERS_SPEND - G.reduce((s, l) => s + l.amount, 0);
   const GERS_GDP = GERS_DEFICIT / (-model.gers.net_fiscal_balance_pct_gdp / 100);
-  const GERS_INTEREST = model.gers.spending.filter((x) => x.function === "Public sector debt interest").reduce((s, x) => s + x.devolved + x.reserved, 0);
   const pctGdp = (v) => `${((100 * v) / GERS_GDP).toFixed(1)}% of GDP`;
   const SWAP_COL = dark ? { holyrood: "#7fa7cc", uk: "#d6a25e", lvt: "#7aa35f", other: "#4a5356" } : { holyrood: "#2b4f73", uk: "#c08a3e", lvt: "#4f7a3a", other: "#d6d0c3" };
   const adjustable = (l) => l.group === "holyrood" || (swap.view === "full" && l.group === "uk");
   const VIEWNOTE = {
-    holyrood: "Taxes the Scottish Parliament controls. Holyrood could already replace council tax and business rates with a local land value tax collected by councils. Using one to cut income tax is harder: it would need Westminster's agreement, or councils raising more so the Scottish Government could give them less.",
-    full: "Every tax raised in Scotland, as if Scotland set them all: the full Georgist idea of taxing land instead of work, trade and buildings. It's a what-if using today's taxes, not a forecast of an independent Scotland's budget, which would depend on choices such as defence, pensions and its share of UK debt.",
+    holyrood: "Taxes Holyrood controls. It could already replace council tax and business rates with a land value tax collected by councils; using one to cut income tax is harder.",
+    full: "Every tax raised in Scotland, as if Scotland set them all. A what-if on today's taxes, not a forecast of an independent Scotland's budget.",
   };
   // plainer names for some GERS revenue lines
   const TAXNAME = {
@@ -462,8 +466,8 @@
     rows.push(el("div", { class: "taxgroup" }, "Kept as they are"));
     if (swap.view === "holyrood") rows.push(el("div", { class: "fixedrow" }, el("span", {}, "UK taxes such as VAT and National Insurance (you can cut these in the Independent Scotland view)"), el("span", {}, money(sumBy((l) => l.group === "uk")))));
     rows.push(el("div", { class: "fixedrow" }, el("span", {}, "North Sea revenue"), el("span", {}, money(sumBy((l) => l.group === "northsea")))));
-    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Non-tax revenue (such as Scottish Water's operating surplus, interest and dividends)"), el("span", {}, money(sumBy((l) => l.group === "nontax")))));
-    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Accounting entries (VAT refunds to public bodies, and GERS counting council tax and business rates slightly differently)"), el("span", {}, money(sumBy((l) => l.group === "accounting")))));
+    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Non-tax revenue (such as Scottish Water's surplus)"), el("span", {}, money(sumBy((l) => l.group === "nontax")))));
+    rows.push(el("div", { class: "fixedrow" }, el("span", {}, "Accounting entries (such as VAT refunds to public bodies)"), el("span", {}, money(sumBy((l) => l.group === "accounting")))));
     list.replaceChildren(...rows);
   }
   function renderSwap() {
@@ -520,7 +524,7 @@
         [!dcut && r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total + dcut - short)],
         ...(swap.view === "full" ? [[short ? "Deficit after the swap (grows by the gap)" : "Deficit after the swap", `${money(deficitAfter)} (${pctGdp(deficitAfter)})`]] : []),
       ]),
-      el("p", { class: "note snapshot" }, "These figures are mostly a snapshot. They count land rents rising as council tax, business rates and income tax are cut, but not other changes: cutting taxes on business and bringing idle land into use would likely raise land rents further, so the share needed could fall.")));
+      el("p", { class: "note snapshot" }, "Mostly a snapshot: effects such as idle land coming into use aren't counted, and would likely lower the share needed.")));
     // compact summary pinned under the sliders on phones and tablets
     $("swapsticky").replaceChildren(...(tgt
       ? [(r.share <= 1 ? el("span", {}, "Land value tax needed ", el("b", {}, money(r.needed)), ` (${pct(r.share)} of land rent)`) : el("span", {}, "Land value tax needed ", el("b", {}, "over 100%"), " of land rent")), el("span", {}, dcut ? `Taxes cut ${money(cut)}, deficit cut ${money(dcut)}` : `Taxes cut ${money(cut)}`), el("span", { class: r.share <= 1 ? "" : "neg" }, r.share <= 1 ? "Fully replaced" : `Gap ${money(short)}`)]
@@ -554,7 +558,7 @@
     $("viewnote").replaceChildren(VIEWNOTE[swap.view], ...(swap.view === "holyrood" ? more("who-could-bring-in-a-land-value-tax-today", "Who could bring in a land value tax today") : []));
   }
   showViewNote();
-  $("deficithint").replaceChildren(`Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)}, the size of Scotland's economy (`, el("a", { href: "methodology.html#src-gers" }, "GERS"), `), of which ${money(GERS_INTEREST)} is interest on debt. The UK as a whole runs ${-model.gers.uk_net_fiscal_balance_pct_gdp}% of GDP, and the EU asks its members to stay below 3%. Most countries run some deficit, so closing all of it is not the only sensible aim.`);
+  $("deficithint").replaceChildren(`Today's deficit is ${money(GERS_DEFICIT)}, ${pctGdp(GERS_DEFICIT)} (`, el("a", { href: "methodology.html#src-gers" }, "GERS"), `). Most countries run some deficit, so closing all of it isn't the only sensible aim.`);
   $("deficithint").append(...more("the-deficit-in-the-independent-scotland-view", "The deficit in the Independent Scotland view"));
   $("deficit").addEventListener("input", () => { swap.deficit = +$("deficit").value / 100; $("deficitOut").textContent = `${$("deficit").value}%`; renderSwap(); });
   $("upliftOn").addEventListener("change", () => { swap.upliftOn = $("upliftOn").checked; $("uplift").disabled = !swap.upliftOn; renderSwap(); });
