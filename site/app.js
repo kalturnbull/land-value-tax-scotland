@@ -496,12 +496,12 @@
     let verdict;
     if (!tgt) verdict = swap.view === "full" ? "Move a slider to cut a tax or close part of the deficit." : "Move a slider to cut a tax.";
     else if (r.share <= 1) verdict = `A land value tax raising ${money(r.needed)} a year, ${pct(r.share)} of Scotland's land rent, would ${what}` + (swap.view === "holyrood" ? `, keeping Holyrood's revenue the same.` : dcut ? `.` : `, keeping total revenue the same.`);
-    else verdict = `Not enough land rent. Even taking all of it (${money(r.gross)} a year` + (r.gross - r.avail >= 50e6 ? `, or ${money(r.avail)} after other taxes on land shrink` : "") + `) leaves a gap of ${money(short)} a year` + (swap.view === "full" ? `, which would add to the deficit.` : ` that Holyrood would have to fill some other way.`);
+    else verdict = `These cuts are bigger than today's land rent. Even taking all of it (${money(r.gross)} a year` + (r.gross - r.avail >= 50e6 ? `, or ${money(r.avail)} after other taxes on land shrink` : "") + `) leaves a gap of ${money(short)} a year` + (swap.view === "full" ? `, which would add to the deficit.` : ` that Holyrood would have to fill some other way.`);
     const deficitAfter = GERS_DEFICIT - dcut + short;
     $("swapresult").replaceChildren(el("div", { class: "swapres" },
       el("div", { class: "k note" }, "Land value tax needed a year"),
-      el("div", { class: "bignum" }, !tgt ? "£0" : r.share <= 1 ? money(r.needed) : "Not enough"),
-      el("div", { class: "note" }, !tgt ? "" : lo.share > 1 && hi.share > 1 ? "More than all land rent, on every valuation" : `${r.share <= 1 ? pct(r.share) : "Over 100%"} of land rent (${sharePct(lo.share)} cautious, ${sharePct(hi.share)} generous)`),
+      el("div", { class: "bignum" }, !tgt ? "£0" : r.share <= 1 ? money(r.needed) : "Not enough today"),
+      el("div", { class: "note" }, !tgt ? "" : r.share <= 1 ? `${pct(r.share)} of land rent (${sharePct(lo.share)} cautious, ${sharePct(hi.share)} generous)` : lo.share > 1 && hi.share > 1 ? `Needs ${money(tgt + r.knock)}; today's land rent is ${money(r.gross)}, on every valuation` : `Needs ${money(tgt + r.knock)}: over 100% of land rent (${sharePct(lo.share)} cautious, ${sharePct(hi.share)} generous)`),
       el("p", { class: "verdict" }, verdict),
       ...(tgt ? [
         el("h4", { class: "swaphead" }, "What the land value tax must raise"),
@@ -524,7 +524,7 @@
         [!dcut && r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total + dcut - short)],
         ...(swap.view === "full" ? [[short ? "Deficit after the swap (grows by the gap)" : "Deficit after the swap", `${money(deficitAfter)} (${pctGdp(deficitAfter)})`]] : []),
       ]),
-      el("p", { class: "note snapshot" }, "Mostly a snapshot: effects such as idle land coming into use aren't counted, and would likely lower the share needed.")));
+      el("p", { class: "note snapshot" }, "A snapshot: land rent and spending both change with policy, and effects such as idle land coming into use aren't counted.")));
     // compact summary pinned under the sliders on phones and tablets
     $("swapsticky").replaceChildren(...(tgt
       ? [(r.share <= 1 ? el("span", {}, "Land value tax needed ", el("b", {}, money(r.needed)), ` (${pct(r.share)} of land rent)`) : el("span", {}, "Land value tax needed ", el("b", {}, "over 100%"), " of land rent")), el("span", {}, dcut ? `Taxes cut ${money(cut)}, deficit cut ${money(dcut)}` : `Taxes cut ${money(cut)}`), el("span", { class: r.share <= 1 ? "" : "neg" }, r.share <= 1 ? "Fully replaced" : `Gap ${money(short)}`)]
