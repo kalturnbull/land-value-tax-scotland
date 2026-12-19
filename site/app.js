@@ -267,9 +267,9 @@
         ? `Breaks even at ${pct(n.x)} of land rent.`
         : `Even taking all land rent would fall ${money(cur.replaced - n.net1)} short.`;
     $("stats").replaceChildren(
-      stat("Land rent a year", money(cur.base), `Range ${money(t.low.base)} to ${money(t.high.base)}` + (cur.uplift ? `, including ${money(cur.uplift)} once the replaced taxes go` : "")),
+      stat("Land rent a year today", money(cur.base), `Range ${money(t.low.base)} to ${money(t.high.base)}` + (cur.uplift ? `, including ${money(cur.uplift)} once the replaced taxes go` : "")),
       stat(`Land value tax at ${Math.round(state.share * 100)}% of land rent`, money(cur.revenue), `${money(cur.revenue / pop)} per person a year`),
-      stat("Taxes replaced", money(cur.replaced), cur.replaced ? [state.replaceCT && "Council tax", state.replaceNDR && "business rates"].filter(Boolean).join(" and ").replace(/^b/, "B") + `, ${model.council_tax_year}` : "None selected"),
+      stat("Taxes replaced (today's bills)", money(cur.replaced), cur.replaced ? [state.replaceCT && "Council tax", state.replaceNDR && "business rates"].filter(Boolean).join(" and ").replace(/^b/, "B") + `, ${model.council_tax_year}` : "None selected"),
       stat("Net change", money(cur.net, { sign: true }), (cur.knock >= 0 ? `After the taxes replaced, and ${money(cur.knock)} less from other taxes on land. ` : `After the taxes replaced, and ${money(-cur.knock)} more from other taxes on land. `) + needLine),
     );
   }
