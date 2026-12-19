@@ -192,6 +192,15 @@ Revenue adds up as follows: £27.8bn of devolved taxes, £51.0bn of UK taxes and
 
 [GERS](#src-gers) measures council tax and non-domestic rates on a slightly different accounting basis from the council-level figures used in the map (£3.30bn and £3.18bn, against £3.39bn billed and £3.08bn contributable). The tax swap uses the council-level figures for these two taxes, so its amounts match the headline and the map, which need figures for each council and GERS does not give them. The £14m difference is booked with the VAT refunds as an accounting entry, so total revenue stays at the GERS figure.
 
+### Why the gap isn't fixed
+
+When a swap needs more than all of Scotland's land rent, the gap compares two 2025-26 figures: today's land rent and what today's taxes raise. Policy can move both.
+
+- **Spending sets how much is needed.** Public spending for Scotland is about 53% of GDP (£123.6bn, [GERS](#src-gers)). Land rent is about 6 to 7%. In the 1880s, when Henry George was writing, UK government spending was about 6 to 8% of GDP ([IMF, *Public Finances in Modern History*](#src-imf-pfmh)).
+- **Land rent moves with policy, in both directions.** Transport, schools and other local services raise it. In simple models, land rent equals spending on such services (the Henry George theorem, [Arnott and Stiglitz, 1979](#src-arnott-stiglitz)), so cutting them would lower it too. Pensions and benefits, the biggest item at £36.5bn, add little to land rent. Tight planning makes house prices rise faster as incomes grow ([Hilber and Vermeulen, 2016](#src-hilber-vermeulen)). That adds to land rent, but it also raises the cost of living, so freeing up planning could lower both land rent and some of what public spending has to cover. Cutting other taxes raises it (see [Knock-on effects](#knock-on-effects)).
+- **Holyrood's taxes also depend on its funding deal.** How much they must raise is set by the Fiscal Framework and the block grant, as well as by devolved spending.
+- **It still has a narrower base.** A land value tax falls only on land rent, which is much smaller than wages or spending. At anything like today's spending, it could not replace every tax.
+
 ### Rent Scotland already collects
 
 Some public revenue already works like a charge on land or natural resources. None of it is a land value tax, and it is kept as it is in the swap:
@@ -451,5 +460,8 @@ Each short citation on this page links to its entry here, and each entry links t
 - <span id="src-brewer"></span>Brewer, M., Browne, J., Emmerson, C., Hood, A. and Joyce, R. (2019), ['The curious incidence of rent subsidies: evidence of heterogeneity from administrative data'](https://doi.org/10.1016/j.jue.2019.103198), *Journal of Urban Economics* 114, 103198.
 - <span id="src-banzhaf"></span>Banzhaf, H. S. and Lavery, N. (2010), ['Can the land tax help curb urban sprawl? Evidence from growth patterns in Pennsylvania'](https://ideas.repec.org/a/eee/juecon/v67y2010i2p169-179.html), *Journal of Urban Economics* 67(2), 169-179.
 - <span id="src-oates-schwab"></span>Oates, W. and Schwab, R. (1997), ['The impact of urban land taxation: the Pittsburgh experience'](https://doi.org/10.1086/NTJ41789240), *National Tax Journal* 50(1), 1-21.
+- <span id="src-arnott-stiglitz"></span>Arnott, R. and Stiglitz, J. (1979), ['Aggregate land rents, expenditure on public goods, and optimal city size'](https://doi.org/10.2307/1884466), *Quarterly Journal of Economics* 93(4), 471-500.
+- <span id="src-hilber-vermeulen"></span>Hilber, C. and Vermeulen, W. (2016), ['The impact of supply constraints on house prices in England'](https://doi.org/10.1111/ecoj.12213), *Economic Journal* 126(591), 358-405.
+- <span id="src-imf-pfmh"></span>International Monetary Fund, *Public Finances in Modern History* database, government expenditure as a share of GDP, via [Our World in Data](https://ourworldindata.org/grapher/historical-gov-spending-gdp).
 - <span id="src-gaffney"></span>Gaffney, M. (2009), ['The hidden taxable capacity of land: enough and to spare'](https://doi.org/10.1108/03068290910947930), *International Journal of Social Economics* 36(4), 328-411.
 - <span id="src-doucet"></span>Doucet, L. (2021), [*Does Georgism work?*](https://www.astralcodexten.com/p/does-georgism-work-is-land-really), a series of guest posts on Astral Codex Ten.

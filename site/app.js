@@ -524,7 +524,7 @@
         [!dcut && r.share <= 1 ? "Total revenue (unchanged)" : "Total revenue after the swap", money(total + dcut - short)],
         ...(swap.view === "full" ? [[short ? "Deficit after the swap (grows by the gap)" : "Deficit after the swap", `${money(deficitAfter)} (${pctGdp(deficitAfter)})`]] : []),
       ]),
-      el("p", { class: "note snapshot" }, "A snapshot: land rent and spending both change with policy, and effects such as idle land coming into use aren't counted.")));
+      el("p", { class: "note snapshot" }, "A snapshot: land rent and spending both change with policy, and effects such as idle land coming into use aren't counted.", ...more("why-the-gap-isnt-fixed", "Why the gap isn't fixed"))));
     // compact summary pinned under the sliders on phones and tablets
     $("swapsticky").replaceChildren(...(tgt
       ? [(r.share <= 1 ? el("span", {}, "Land value tax needed ", el("b", {}, money(r.needed)), ` (${pct(r.share)} of land rent)`) : el("span", {}, "Land value tax needed ", el("b", {}, "over 100%"), " of land rent")), el("span", {}, dcut ? `Taxes cut ${money(cut)}, deficit cut ${money(dcut)}` : `Taxes cut ${money(cut)}`), el("span", { class: r.share <= 1 ? "" : "neg" }, r.share <= 1 ? "Fully replaced" : `Gap ${money(short)}`)]
