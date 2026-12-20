@@ -180,7 +180,7 @@ On the central estimate, at the 52% needed to replace council tax and business r
 
 Income tax on landlords and LBTT are devolved. Corporation tax, capital gains tax and inheritance tax go to Westminster. The map and council table count both, as GERS does for revenue raised in Scotland. In the tax swap's "What Holyrood could do now" view, only the devolved changes count against Holyrood's budget, and the change in UK taxes is shown separately. Income tax paid by unincorporated businesses (sole traders and partnerships) is treated as UK tax here; for Scottish taxpayers it is partly devolved, but the amount is small.
 
-The headline figures, the map, the council table and details, and the tax swap all include both effects. In the tax swap, part 1 scales with how much of council tax, business rates and taxes on earnings is cut, and part 2 leaves out any tax that is already cut. The optional land rent uplift below then applies only to the other taxes cut, so nothing is counted twice.
+The headline figures, the map, the council table and details, and the tax swap all include both effects. In the tax swap, part 1 scales with how much of council tax, business rates and taxes on earnings is cut, and part 2 leaves out any tax that is already cut. The optional land rent uplift below then applies only to the other taxes cut, or replaces the share for taxes on earnings, so nothing is counted twice.
 
 ## Swapping other taxes for a land value tax
 
@@ -232,7 +232,7 @@ Georgists argue that taxes on wages, trade and buildings are ultimately borne pa
 
 Mainstream evidence supports a partial version of this for property taxes. Business rates in the UK are largely passed back to property owners through lower rents over time ([Bond, Denny, Hall and McCluskey, 1996](#src-bond); [Mirrlees Review, 2011](#src-mirrlees), chapter 16). For taxes on wages the evidence supports a smaller effect, which the site counts in the knock-on effects above. For taxes on spending and profits it is much less certain and is disputed.
 
-The site therefore lets you choose what share of each £1 of tax cut becomes extra land rent (0 to 100%, 50% when switched on). The extra rent is added to the land rent available to tax. Higher land rents also mean higher rents for tenants. The site counts them only as revenue. Council tax, business rates, income tax and National Insurance are left out of this switch, because the knock-on effects above already cover them. Treat results with this switched on as an illustration of the Georgist argument, not a forecast.
+The site therefore lets you choose what share of each £1 of tax cut becomes extra land rent (0 to 100%, 50% when switched on). The extra rent is added to the land rent available to tax. Higher land rents also mean higher rents for tenants. The site counts them only as revenue. Council tax and business rates are left out, because the knock-on effects above already cover them. For income tax and National Insurance, a setting above their knock-on share (10% on the central estimate) replaces it, so at 100% the switch shows the full 'all taxes come out of rent' case. Treat results with this switched on as an illustration of the Georgist argument, not a forecast.
 
 ## Public spending context
 

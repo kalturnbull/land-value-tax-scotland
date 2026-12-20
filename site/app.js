@@ -64,6 +64,7 @@
     return [sc, Object.fromEntries(C.map((c) => [c.code, w(c) / total]))];
   }));
   // o.earnCut: pounds of taxes on earnings (income tax, National Insurance) cut across Scotland in the tax swap
+  // o.earnK: the optional land rent uplift's share; where higher, it replaces the knock-on share for taxes on earnings
   function calc(c, scenario = state.scenario, o = {}) {
     const s = c.scenarios[scenario];
     const y = A.residential.rent_yield[scenario];
@@ -78,7 +79,7 @@
     const upND = K.capitalisation.non_domestic_rates[scenario] * c.ndr_market * rnd;
     // knock-on part 1b: with more take-home pay, tenants and buyers bid part of a cut in taxes on earnings into rents,
     // where homes are slow to be built; again only homes let at market rents or owner-occupied
-    const upIT = K.capitalisation.earnings_taxes[scenario] * (o.earnCut || 0) * EARN_W[scenario][c.code];
+    const upIT = Math.max(K.capitalisation.earnings_taxes[scenario], o.earnK || 0) * (o.earnCut || 0) * EARN_W[scenario][c.code];
     const exemptPerHome = Math.min(s.land_per_home, state.allowance);
     const resLand = Math.max(s.residential[1] * priv - exemptPerHome * y * c.dwellings * priv, 0);
     const resRent = resLand + upCT + upIT;
@@ -483,7 +484,7 @@
     const tgt = cut + dcut;
     const need = (sc) => {
       // Holyrood view: only devolved taxes count against Holyrood's budget; UK tax changes are shown separately
-      const n = shareNeeded(tgt, sc, { rct: cutFrac.council_tax, rnd: cutFrac.ndr, earnCut, cut: cutFrac, devolvedOnly: swap.view === "holyrood" }, k * cutOther);
+      const n = shareNeeded(tgt, sc, { rct: cutFrac.council_tax, rnd: cutFrac.ndr, earnCut, earnK: k, cut: cutFrac, devolvedOnly: swap.view === "holyrood" }, k * cutOther);
       const share = tgt ? n.x : 0, used = Math.min(share, 1);
       return { avail: n.net1, gross: n.base, added: n.base - n.base0 - n.earnUp - k * cutOther, earnUp: n.earnUp, share, needed: used * n.base, knock: tgt ? n.knockAt(used) : 0, uk: tgt && swap.view === "holyrood" ? n.ukAt(used) : 0 };
     };
