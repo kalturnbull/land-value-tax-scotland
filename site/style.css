@@ -1,15 +1,15 @@
 :root{
   --bg:#f4f1e9; --surface:#fbfaf6; --ink:#1b2427; --ink2:#465156; --ink3:#626b6f; --rule:#d8d1c1; --accent:#0f5b66; --focus:#0f5b66;
-  --soil:#d9cba0; --weed:#7f9a5a; --home:#3d4a4f; --roof:#3d4a4f; --near:#b9b2a2; --old:#8d877b; --lvt:#4f7a3a; --rock:#7a6a52; --ore:#d9a63a; --neg:#9c3d17;
+  --soil:#d9cba0; --weed:#7f9a5a; --rubble:#a19886; --rubble2:#7f776a; --brick:#b0664b; --brick2:#8a4a36; --home:#3d4a4f; --roof:#3d4a4f; --near:#b9b2a2; --old:#8d877b; --lvt:#4f7a3a; --rock:#7a6a52; --ore:#d9a63a; --neg:#9c3d17;
   --font:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
 @font-face{font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/public-sans.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/source-serif-4.woff2) format("woff2")}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme=light]){ --bg:#141a1c; --surface:#192124; --ink:#e9e5dc; --ink2:#b8b5ad; --ink3:#929089; --rule:#2f3a3d; --accent:#7fc4c9; --focus:#7fc4c9; --soil:#4a4231; --weed:#4d6136; --home:#c9c4b8; --roof:#c9c4b8; --near:#4f5557; --old:#77736a; --lvt:#7aa35f; --rock:#3a3226; --ore:#e3b341; --neg:#e08a5f; }
+  :root:not([data-theme=light]){ --bg:#141a1c; --surface:#192124; --ink:#e9e5dc; --ink2:#b8b5ad; --ink3:#929089; --rule:#2f3a3d; --accent:#7fc4c9; --focus:#7fc4c9; --soil:#4a4231; --weed:#4d6136; --rubble:#7e786c; --rubble2:#5f5a51; --brick:#94573f; --brick2:#6f3f2e; --home:#c9c4b8; --roof:#c9c4b8; --near:#4f5557; --old:#77736a; --lvt:#7aa35f; --rock:#3a3226; --ore:#e3b341; --neg:#e08a5f; }
 }
-:root[data-theme=dark]{ --bg:#141a1c; --surface:#192124; --ink:#e9e5dc; --ink2:#b8b5ad; --ink3:#929089; --rule:#2f3a3d; --accent:#7fc4c9; --focus:#7fc4c9; --soil:#4a4231; --weed:#4d6136; --home:#c9c4b8; --roof:#c9c4b8; --near:#4f5557; --old:#77736a; --lvt:#7aa35f; --rock:#3a3226; --ore:#e3b341; --neg:#e08a5f; }
+:root[data-theme=dark]{ --bg:#141a1c; --surface:#192124; --ink:#e9e5dc; --ink2:#b8b5ad; --ink3:#929089; --rule:#2f3a3d; --accent:#7fc4c9; --focus:#7fc4c9; --soil:#4a4231; --weed:#4d6136; --rubble:#7e786c; --rubble2:#5f5a51; --brick:#94573f; --brick2:#6f3f2e; --home:#c9c4b8; --roof:#c9c4b8; --near:#4f5557; --old:#77736a; --lvt:#7aa35f; --rock:#3a3226; --ore:#e3b341; --neg:#e08a5f; }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--font);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
@@ -234,6 +234,10 @@ html{scroll-padding-top:60px}
 .lvtfig svg{display:block;width:100%;height:auto}
 .lvtfig .soil{fill:var(--soil)}
 .lvtfig .weed{fill:var(--weed)}
+.lvtfig .rubble{fill:var(--rubble)}
+.lvtfig .rubble2{fill:var(--rubble2)}
+.lvtfig .brick{fill:var(--brick)}
+.lvtfig .brick2{fill:var(--brick2)}
 .lvtfig .home rect{fill:var(--home)}
 .lvtfig .home path{fill:var(--roof)}
 .lvtfig .home .door{fill:var(--bg)}
