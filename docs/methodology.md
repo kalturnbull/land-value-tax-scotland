@@ -311,6 +311,8 @@ The site's revenue figures do not depend on who ends up paying. They estimate th
 
 **Where to see this on the site.** The map's net change view uses one rate across Scotland and compares what each council's land would raise with the council tax and business rates collected there today (see the [note under the map](index.html#mapnote)). The figures are about where the tax base is, not about who pays: a land value tax falls on landowners, while council tax falls on occupiers, so tenants can gain even where their council's figure is positive (see [Who pays](#who-pays-can-the-tax-be-passed-on)). The tax swap works at Scotland level, so it shows a national land value tax, or the middle route.
 
+**What decides which councils come out ahead.** Mostly house prices. Building costs are similar across Scotland, so where homes sell for well above what they would cost to rebuild, the land under them is worth far more, while council tax rises only a little with value. Business land raises roughly what business rates raise today in every council, because both follow rents (partly because this site assumes the same land share of rent everywhere). So a council's share of commercial property makes little difference to its figure. Farmland adds a little in rural areas.
+
 ## What the estimates do not do
 
 - **No individual properties.** Every figure is a council-area total or average. Nothing here is, or should be read as, a tax bill for any home, business or farm.
